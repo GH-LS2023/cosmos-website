@@ -1,0 +1,53 @@
+name: 官网检查与发布
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cosmos-website-production
+  cancel-in-progress: false
+
+jobs:
+  verify-and-publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Check complete site and publication safeguards
+        run: |
+          python3 maintenance/site.py check
+          python3 -m unittest discover -s maintenance/tests -v
+          python3 maintenance/site.py build
+      - name: Configure restricted website publisher
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          PUBLISH_KEY: ${{ secrets.COSMOS_DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.COSMOS_DEPLOY_KNOWN_HOSTS }}
+        run: |
+          umask 077
+          printf '%s\n' "$PUBLISH_KEY" > "$RUNNER_TEMP/cosmos-key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$RUNNER_TEMP/cosmos-known-hosts"
+      - name: Publish and verify public website
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          COSMOS_SSH_KEY_FILE: ${{ runner.temp }}/cosmos-key
+          COSMOS_KNOWN_HOSTS_FILE: ${{ runner.temp }}/cosmos-known-hosts
+          COSMOS_SSH_TARGET: ${{ vars.COSMOS_SSH_TARGET }}
+        run: python3 maintenance/deploy.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          name: publication-${{ github.sha }}
+          path: maintenance/output/publication.json
+          retention-days: 30
+      - name: Remove runner credentials
+        if: always()
+        run: rm -f "$RUNNER_TEMP/cosmos-key" "$RUNNER_TEMP/cosmos-known-hosts"

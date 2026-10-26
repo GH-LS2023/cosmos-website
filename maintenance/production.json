@@ -1,0 +1,1947 @@
+{
+  "schemaVersion": 1,
+  "adoptedAt": "2026-10-26",
+  "originalRelease": "/var/www/cosmosebike-com/releases/20261020-seo-verification-01/site",
+  "originalContentSha256": "d79f16444bbbddc61d0df8af07448cc9aa7e78139f0357ae793c40cf79e295de",
+  "originalFiles": {
+    "404.html": "25de48c5f4a808d8f6839db8d310e0a327dca4fe0be7f6c1eec038ba9ca46a1f",
+    "_astro/EnglishLayout.DSVIU0dw.css": "96e459886314bba4cd06e263f437cf462a7816af1296167682a7da9f2e69fc2c",
+    "_astro/Layout.DCLdtNnZ.css": "b0aaaaca89b1aec7361951df559b21780d76e0eea081065cfcac2941321edc0d",
+    "_astro/SiteDialogs.astro_astro_type_script_index_0_lang.j_KpSyoC.js": "e55a074255e07fdc28927fb5ae93ace1dbee3949ab8b23a52612e75001558654",
+    "_astro/_..CNnDZsCP.css": "18b30545f7b06c0686da16aad318da2f594696d6f4449d5ca83a92425ed78e6a",
+    "_astro/about.Dcs83s4z.css": "debbf6b0c21852ce5faf52f1f66d3a15868c07f694f1b099bc40490a8cb6fe6a",
+    "_astro/index.D12PJsYS.css": "5902687aafccc2d687031b8851f3ec7b1ddba236bdcf67762c14aeff4d893f86",
+    "_astro/inter-cyrillic-ext-wght-normal.BOeWTOD4.woff2": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd",
+    "_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075",
+    "_astro/inter-greek-ext-wght-normal.DlzME5K_.woff2": "6e9e020a25f9b56d418f2c085b1d3c09725a4da23fe693a5b463064606732190",
+    "_astro/inter-greek-wght-normal.CkhJZR-_.woff2": "1be3448e292fbf05ffe176fe1e43f135013d50b1e7d324ad1a558f623d3bb6f6",
+    "_astro/inter-latin-ext-wght-normal.DO1Apj_S.woff2": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+    "_astro/inter-latin-wght-normal.Dx4kXJAl.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+    "_astro/inter-vietnamese-wght-normal.CBcvBZtf.woff2": "5c66f9e07e90c6d4ac4922cc68d60de26c17b1858e677fb5e603fce3952b3ff2",
+    "_astro/noto-sans-sc-100-wght-normal.DrqXJETY.woff2": "ad5f29028d5699a59688d807fda531f23cb2c1ecd7815495853bbae8e75b8646",
+    "_astro/noto-sans-sc-101-wght-normal.c94LAl5p.woff2": "e189b81fc22ca6afcf03a1fcbf8fad93e8272a502d4b23241900113d9ddbe51a",
+    "_astro/noto-sans-sc-102-wght-normal.C1RtbCZr.woff2": "941c0c2971fc1d6d1e36c3d40d74e6a133ad02f58f0bc3a9cb265d8a60f3eb31",
+    "_astro/noto-sans-sc-103-wght-normal.DGHo20nu.woff2": "bafbd591af6493fface8ee91ca8701cd227f18b1636c5a380c1dbd84cd79b92d",
+    "_astro/noto-sans-sc-104-wght-normal.CJT2ioDJ.woff2": "b0bf80ced89dd61bc3c1427c23203b44413dfef6aafb50da905ab28a7937a923",
+    "_astro/noto-sans-sc-105-wght-normal.BFoiJwz2.woff2": "8d8b4e6f4a00621d2be4279e9ba4b07cded89ab6d4018d9b87d2116867ead335",
+    "_astro/noto-sans-sc-106-wght-normal.D6uUHw3w.woff2": "bae74acc629d2e7484c66fd9bb0614df5bf3e98c39811d9e7e9222845a1c4b62",
+    "_astro/noto-sans-sc-107-wght-normal.kFQzJDLH.woff2": "a42eff5010de7b0d6922a14734dd06c9b495655ac6e4397506f44c8e3eaee10c",
+    "_astro/noto-sans-sc-108-wght-normal.7aXvqIa2.woff2": "91882203459867be07157e9c8d433372b65cd4ce484fda26b97b05ed2cf6290d",
+    "_astro/noto-sans-sc-109-wght-normal.CnjNbNmw.woff2": "a91f8b038e5ce10805a173a293484c8c49552c275cf901cdf21324d6dca3ed17",
+    "_astro/noto-sans-sc-110-wght-normal.D2JBr045.woff2": "bbca9081655c45233a25c4cca030c47ebcf2e156eeedd48110836658adb31fa0",
+    "_astro/noto-sans-sc-111-wght-normal.ClFr5QXM.woff2": "372be010ac0e87cb12065a861da39821104a43d68345a62ca95d3d3e2fb2c269",
+    "_astro/noto-sans-sc-112-wght-normal.CiZxJMyY.woff2": "34a4580239eae8dc54b726a1e1e9fec266e74225b112063ed93b412d54b97ccd",
+    "_astro/noto-sans-sc-113-wght-normal.OgQXOX6x.woff2": "614ab8f616352583f92cc2130fe8812c5aaaa8560b3828de45eefb318be7b503",
+    "_astro/noto-sans-sc-114-wght-normal.CRH9SDZu.woff2": "cf7b8344807a316e8db054500a2b44ad9346ffa00763fec203ab5aa1c99ff602",
+    "_astro/noto-sans-sc-115-wght-normal.BN__2iBG.woff2": "fb29957c7adccb9a89e34fb28d3d1c7d12bd7401f80c0dba6e1c9e5259cb3262",
+    "_astro/noto-sans-sc-116-wght-normal.vdFVzbO2.woff2": "a98dc5a726f82141f74a827c443e120709a12fe737fabacf2530927a275fce0d",
+    "_astro/noto-sans-sc-117-wght-normal.Dsz3vkzU.woff2": "d94b5af0c14838af99bf9855f91e851878726558531ddef5bd2100b70dfbe90c",
+    "_astro/noto-sans-sc-118-wght-normal.BPEb0gM9.woff2": "76c9ddb85ae4578cccd35ae4f6e6bbffaa2c8c2aec0fea17d3c17c84a3c6f7d1",
+    "_astro/noto-sans-sc-119-wght-normal.BfzSEbFz.woff2": "b3b2374881f4cd93f239820dfd91f0fde8d52f8f92ba2888f7ab9cba21e4d7eb",
+    "_astro/noto-sans-sc-21-wght-normal.DIu_1ZBI.woff2": "c1409c43e55ecff21bd7eee9327e71a6f4c66449842861b368dcdfe14445aab3",
+    "_astro/noto-sans-sc-22-wght-normal.VXjdYcT-.woff2": "77037ed42ff4e7b0e5cc296cabe4f0580d1d518239a4a067c00ff8097f60819f",
+    "_astro/noto-sans-sc-23-wght-normal.4HrHKhpL.woff2": "38d0df21ac374e938a5c885f50a80b7be2dbab9a34803462a4f2c6c6fa777128",
+    "_astro/noto-sans-sc-24-wght-normal.B58DWgHS.woff2": "8fa21e7e457acf3e8ca2e0561d5df4dd26cf0824a27a721c2b831b202e88e195",
+    "_astro/noto-sans-sc-25-wght-normal.C3Jm6l7O.woff2": "f760b7a3871d214d421b378faa2e27a763bc632000f983964a837f2323665f1d",
+    "_astro/noto-sans-sc-26-wght-normal.YNOygvr_.woff2": "be8386e7bd7facfe78886db838ece2fac15056ef9ea6c48d631054460cd37c6f",
+    "_astro/noto-sans-sc-27-wght-normal.BP2pEGQH.woff2": "4895abcaddbd162e48a212dd75c270d3ba1706519f527dff5fd7ec47dfa64dfd",
+    "_astro/noto-sans-sc-28-wght-normal.BWPKDbtH.woff2": "82540b6201a9b9ade19206b3e6e9ba65038e6ab5d8b61952352d87b92978f967",
+    "_astro/noto-sans-sc-29-wght-normal.45aVmHn_.woff2": "ff21d8fcc60ce39145c09da40c66f190dbb52b4b5ae6de1861dcaf15f87ef497",
+    "_astro/noto-sans-sc-30-wght-normal.B8_s30jZ.woff2": "1f76f6ffded00b9ead063038ebfd5019ad334ffeb7035dda3aa33f4dd1bb7adc",
+    "_astro/noto-sans-sc-31-wght-normal.DW0t445S.woff2": "e6c25be1bb08a63a0f4cd0cea425fc90b65df538be8505e3cf4010bec2853b64",
+    "_astro/noto-sans-sc-32-wght-normal.ShbWPcei.woff2": "0cda750d7d04a4e12e4b2ea1d78c0a3ec430b5c07e02b87064e809ff75d76998",
+    "_astro/noto-sans-sc-33-wght-normal.BOTZYTjM.woff2": "b9732b5606bd87c51942e5f56270d26495f2bc22a157493725417af2c70c265e",
+    "_astro/noto-sans-sc-34-wght-normal.BF1rqDSt.woff2": "38aa326b4c84902a342b4225a452a7ca3ac32ebf40792663d7db2013c22bee9d",
+    "_astro/noto-sans-sc-35-wght-normal.Bosspiyr.woff2": "bd98226c8e0aa80876366386a23e909087df5d6b570f48b2366a8849a3ca137b",
+    "_astro/noto-sans-sc-36-wght-normal.CtU9CyKw.woff2": "0db1ca695a491d372060eba39ae66b1816457e8992698fbaacd35cc0f7786658",
+    "_astro/noto-sans-sc-37-wght-normal.ghDiyiuv.woff2": "8df409a4e0a237c21db73608de96e2ae49c53de50826098d050a0e2cca867836",
+    "_astro/noto-sans-sc-38-wght-normal.4Nz8k_dt.woff2": "672d2d994994a3c39072fbbc4a40f0e25424ab2ff36ec63f3b55849d1ab8a650",
+    "_astro/noto-sans-sc-39-wght-normal.Ddtm1XVC.woff2": "272d6d0e153f56e8ab7d9412ca1e8581c06ce371641cf863859a0ab01751c1ea",
+    "_astro/noto-sans-sc-40-wght-normal.BVn4-kgX.woff2": "5b9ef1ed48420aa7b9da1fbc18c4a4dfd3d4edf1c6b8aab89cf12b40913335a3",
+    "_astro/noto-sans-sc-41-wght-normal.CZqajZnl.woff2": "30aee47f660fd88a68fee63052ce8f3746e78e606813de686b710692d7610529",
+    "_astro/noto-sans-sc-42-wght-normal.CQ4lY28u.woff2": "ec0014830db682b682120085e07476df857d016fa7bb1b4bb3dfe82113819a10",
+    "_astro/noto-sans-sc-43-wght-normal.psppu0d8.woff2": "43df2b5dad9bb8353549d68023297605443f251f1f846a9cb2e5363b84aacd0b",
+    "_astro/noto-sans-sc-44-wght-normal.cbKJlTUe.woff2": "acaa6195041b1a928d35c7e80365a4e653ffc5cba556c0a1443ee3a561228eb8",
+    "_astro/noto-sans-sc-45-wght-normal.MKIEVRIC.woff2": "8cdb9903f770db21bd3d17eab6a1dd7d302b47f7eab059b2ff814d9593ce2526",
+    "_astro/noto-sans-sc-46-wght-normal.CErGc6Mt.woff2": "6590d0a6fe94571cfb84a6d9536e0f58b6a6164643ffa339d3c1788835c96147",
+    "_astro/noto-sans-sc-47-wght-normal.C5Kgg1_m.woff2": "b05afdd32b3bf722adac4b2c936a3c3390fb4b6b8adc20a132a0b42cb9c23e83",
+    "_astro/noto-sans-sc-48-wght-normal.DFMjDDY6.woff2": "c9585f7d070700be0435c1014761af37cd512faa68ffc33341d1e4634abed682",
+    "_astro/noto-sans-sc-49-wght-normal.B7l_3BZr.woff2": "4943895a4dfa5dcf427429a13e1c56bb3fd344c1dd7b1ad927b9d6743e358ac0",
+    "_astro/noto-sans-sc-5-wght-normal.DI846rD9.woff2": "e64f57937e3ae4feb9dd073d6a5257a74fda82575060718a162c95c8c09ef2ae",
+    "_astro/noto-sans-sc-50-wght-normal.C5KfAmFp.woff2": "13e51063d7743cfe2d533620860719890426ef12f6fe036d50b3c1a8f41508e7",
+    "_astro/noto-sans-sc-51-wght-normal.C2bq6hC8.woff2": "fd4df1f02c2cb4d7db99d2d35225561f9695483f5f829e0f6667adac4bbe7ff6",
+    "_astro/noto-sans-sc-52-wght-normal.P18e_Y0j.woff2": "06999a39c4c3a7ea279822ec42aeaf7e2f99d4047e4f8b7c48254158b7e293fa",
+    "_astro/noto-sans-sc-53-wght-normal.Bgkuo2tF.woff2": "767b7b9864658d91d81787ebeac555cb9d67ec920002845061516dd87fa1b95f",
+    "_astro/noto-sans-sc-54-wght-normal.DL5lmlUd.woff2": "4cd00537a46f6f1acaf2762a59176e059062d7259217a8a85a589df775531ea6",
+    "_astro/noto-sans-sc-55-wght-normal.BV_Oy6IF.woff2": "0118ec5d8c30b1971a59ec5982f3eeee3e687a40ef5b79108e99e5d82fa67aa9",
+    "_astro/noto-sans-sc-56-wght-normal.B4L7Hj8f.woff2": "a3e4a78929826930956ef1e3b3c1c329815d75c88f67296c4ffeac203e2cb544",
+    "_astro/noto-sans-sc-57-wght-normal.DU8YBsDj.woff2": "7623501009e4a6db7c2d5a635f57099da3e78de33fa85cccdf8d3c1596064ccb",
+    "_astro/noto-sans-sc-58-wght-normal.CE0BKS9u.woff2": "56ae1a59a32e4a258336c6d100d5288f3d1ece6f9e4f2bb3ec0548c289ede761",
+    "_astro/noto-sans-sc-59-wght-normal.Azv2Ku9_.woff2": "7a377a40e99fd9bc3b1eb38517f08c4ac09520437bed24c3d3a39e2b64ff0ee9",
+    "_astro/noto-sans-sc-6-wght-normal.ozUCEY9O.woff2": "17e15c4f0a5bfd92e65a65d285833633f2cc8d4a51a8ba6a2080663989123d7e",
+    "_astro/noto-sans-sc-60-wght-normal.C1lngC61.woff2": "3657f66babdf6aff2d2ca3cbadf7bcdce820bda6be7c765d909afee8e74dad5c",
+    "_astro/noto-sans-sc-61-wght-normal.BxWkGF5M.woff2": "23919a2eb11d25dd3a78c020ecc337c9c72b8ca760412f5b4cd567cc43b776ba",
+    "_astro/noto-sans-sc-62-wght-normal.CXXMAq-5.woff2": "a901edf25bc1cfae0fc4c474fce9f8783e93a46b9e88a1cb1cb1301feb1cbdb2",
+    "_astro/noto-sans-sc-63-wght-normal.4La5uKvS.woff2": "92f56f713cc0b62f1cbbbc3533b957cff5d2db2abdb4b45a173564011d217ddc",
+    "_astro/noto-sans-sc-64-wght-normal.CbIuD2Eg.woff2": "4929c9f39a5a4bd941050c7358e1556e57cef901b8c75503453e62c23ede281c",
+    "_astro/noto-sans-sc-65-wght-normal.BGqvKda2.woff2": "8daa61282fb62a111c17f896b12429a43a3d60bd5f2eceb8c5a4f7d57a26d83c",
+    "_astro/noto-sans-sc-66-wght-normal.BvNozWOY.woff2": "6479166925eb462be1a74ad446099719e8021949abf5c3eafefd9ad290836b9c",
+    "_astro/noto-sans-sc-67-wght-normal.CC-WRBV-.woff2": "a6b0e11c4c761ffda2e693d037f1384af67b6a338f81a8c0fcd7aa4eea9a177c",
+    "_astro/noto-sans-sc-68-wght-normal.c0FjfUaj.woff2": "65b77f1fe9d68dae692578370f64b50ace8469fcf737b34d8b4cdfabed344f23",
+    "_astro/noto-sans-sc-69-wght-normal.D596Jjl2.woff2": "b34f765cbbf4d02e71cc0d3ea9d488ad4a9da2bcea08f4c84a74e6ec82877f06",
+    "_astro/noto-sans-sc-70-wght-normal.ColEcmtJ.woff2": "a99d55c00e4f95b79ccc545fcd5464428edb7127670eaed421003473fd4ede7f",
+    "_astro/noto-sans-sc-71-wght-normal.ChZfXpdg.woff2": "3298bed30dc8d23323c0ba9cab32aa4088d39f5316d126b5cbdabd56884a5f01",
+    "_astro/noto-sans-sc-72-wght-normal.D1VyfEG3.woff2": "6597209ca97077267b65fc072819325eb5a6d3787791d193cc481b3a71fb1b76",
+    "_astro/noto-sans-sc-73-wght-normal.DwSJRYPJ.woff2": "e7ac1d4930eabd781b541d961576a89b49580cdf336ca2413e0eb7709b41e72a",
+    "_astro/noto-sans-sc-74-wght-normal.Cte7o1QG.woff2": "1f0287be83a28e7ac104beb7f1b12ea6c0f327dd2dcd50033fb11c4aba123734",
+    "_astro/noto-sans-sc-75-wght-normal.B0qL41rF.woff2": "d9a4bb7bcc2be578e52835906301f04f6caf285ffcd299065521830529532fd6",
+    "_astro/noto-sans-sc-76-wght-normal.BPLMO_2x.woff2": "5a019946bcadcec6e510d2786b1a490a8ca4442c849e3fbf6251bdc06a7e1f47",
+    "_astro/noto-sans-sc-77-wght-normal.Dkbi3pye.woff2": "7c445e85d04f5319eda4b07329a71f5e468fb7906547d34150b819916d2f6d31",
+    "_astro/noto-sans-sc-78-wght-normal.BFUXeSw6.woff2": "7d4afb70f641781cfe859e18b81b5b641fb76872fb44760e9314e76fa6b42e3f",
+    "_astro/noto-sans-sc-79-wght-normal.DoJG4UTB.woff2": "5798753a721bb4eccbf7d9ca923d2496524009a6c27c4bfc36e2b27f0251ee59",
+    "_astro/noto-sans-sc-80-wght-normal.BEFypWOO.woff2": "db887159ca6e46f3f2787f7a1037940805bb7db727fd3a7ee2bdf9fb47f74469",
+    "_astro/noto-sans-sc-81-wght-normal.ed_TZlfo.woff2": "71e5743bbd225b3d80426f1b9e1d45c61fa7265aa453e2d22181944ec52569ff",
+    "_astro/noto-sans-sc-82-wght-normal.DcxfR5OJ.woff2": "8c5094c3785fd04f84142ebc0362d835cce48e56b13e90d9900ddce5f9fe060f",
+    "_astro/noto-sans-sc-83-wght-normal.C9UjAcMM.woff2": "4a60a1ccba9052841d6f22a1d8d84a553184689b1de4c3dc6bcaa654c2c91ef6",
+    "_astro/noto-sans-sc-84-wght-normal.C7NxT478.woff2": "3ed54e59ef4758e3cf1f81d9dd5ac9197ba8a7071ec8c0d69e2d52b2a2826be6",
+    "_astro/noto-sans-sc-85-wght-normal.DBcDBu1n.woff2": "e87e0a1342e1778c69040e768b5ad1d615068cec94579ba0176a875cb4170bde",
+    "_astro/noto-sans-sc-86-wght-normal.CLJIoPpl.woff2": "6d3ac3e20959dbcb9c0f4fbe786a2fc4040f565577b35a13275959eec27a9ae0",
+    "_astro/noto-sans-sc-87-wght-normal.DYfJ-vGE.woff2": "0eeffd5daad5c17bba306e06e89e93ac563a497c806c0fa1d4c3a53a8ffa4225",
+    "_astro/noto-sans-sc-88-wght-normal.ClNDOCGW.woff2": "b1d9582dfa2684636af41b19f0e2b397f8200337e0302dcaac3638ad431b7000",
+    "_astro/noto-sans-sc-89-wght-normal.IQU_KQA8.woff2": "8b437aeb9e9fcb5aa31bd8565986f92cb7c43dbf1ac3763531b8b384fcda7290",
+    "_astro/noto-sans-sc-90-wght-normal.BWcrRNoG.woff2": "83b0a59e0a5e045a44b1819d98795bee83684f746844f6fc4ebf448db3d53d39",
+    "_astro/noto-sans-sc-91-wght-normal.CGekvDdH.woff2": "382f72b98d4bb9d7006109efa128aedf846904490b52a5d4f1db151a73718faf",
+    "_astro/noto-sans-sc-99-wght-normal.Q_IptJM5.woff2": "54e302c23f11a8fd518f0948183800ac954315067f0990eed41b9c91e55761ef",
+    "_astro/noto-sans-sc-cyrillic-wght-normal.CRA5_Pf1.woff2": "5932d441e7126669016ce303fb19247ff258622291f13069124eb9b91304bbf9",
+    "_astro/noto-sans-sc-latin-ext-wght-normal.CqPqLCfe.woff2": "e316201f3fc493d191136a3ea728d184227b9651aea2bb38e279c45ef58646a7",
+    "_astro/noto-sans-sc-latin-wght-normal.DYAKOyvl.woff2": "c1d919c8701a86ed7f33a8044f7c4e5675db2fce8b754091e97b2c0792f9782c",
+    "_astro/noto-sans-sc-vietnamese-wght-normal.y5SU35Rl.woff2": "cba3d00c8db989f0f0c3c7c48b1672468d9cb3c8c06514fc5cf1bb82ddccae7e",
+    "_astro/site.yUGmkS_o.css": "09bb6c3c785dda08c4a77a512074c37e2b95d27cd45c882a87550e0ed74af857",
+    "about/index.html": "955d2b52100a402feb14395d20c11e93a7d72135f2a996a17d6d64229aff41a4",
+    "analytics-choice.js": "b55abb5d735e00e9b93c441894a76e3106665806a3d3c7a45a3a6d097e9c1b22",
+    "analytics-privacy/index.html": "db461f4ea7ead0d8038bf87252bcce4c7156b837a2c40c2cd0b4445172bdbfb0",
+    "articles/index.html": "5950a0c7ac75a8cda83606b2ea1b61f689dd986be03790ef5dd09f5931176902",
+    "assets/about/alpine-road.png": "2034e11075479824fe2cf938d99f31a31fd8540fd68cc02d0caad544d35fbd8f",
+    "assets/about/avatar.jpg": "566fa97a39be8c6ff2974b281342b8298bfbf701658407c4a2590401a413407e",
+    "assets/about/highland-lake.png": "56f5a5f28dcc1bef483577f704b5351ac15113acf695a55ea43b176cb6b7966b",
+    "assets/about/plateau-dusk.png": "70bf82a3bf12edcf8f68a24cebdacdde5ed7c52676b7aa0f5d1d702fec993417",
+    "assets/about/riding-rest.jpg": "e9da175dd0c8b3b5082610f574425d065c8cd70ed081ae088717a1cfa52b8568",
+    "assets/about/two-riders.jpg": "6577aa035622f0343abbb5a14623220d1553d990340a9c6e0534a2c2047ef510",
+    "assets/about/water-crossing.jpg": "e1f60161fd0165b705b8e4d50e8af6e516cba3467d3f54cc7a4cef673024fd17",
+    "assets/editorial/a754d.png": "be4aa695dfc60f6c1be51c0f9665e98b033a482cf7477422842595a6bee9e444",
+    "assets/editorial/b90d9.png": "58e3d94092fe4d5082472250a78c3b5181f19cd6066920db0db63a3ace9b0d03",
+    "assets/editorial/ea0e9.png": "1149ab15c9b374b94b6e74fd6e0b8145281c4fff27e2edc6b00e38819bc18cd9",
+    "assets/en/brand-logo.svg": "425ce5bca729175c81190529785b0262e0d7914a4bb066986064748f962b02cc",
+    "assets/en/home-about.webp": "08a2425ab7ced50d7ab0ec32e7a12df8122529d884d1e12ee373107841a7c7d7",
+    "assets/en/home-contact.webp": "07885b6028cbf0004e07f5368742deb204b53b202686c811d1dcb49ae70fc155",
+    "assets/en/home-hero.webp": "a00f2f23dc8bdb1d0dab41a40b1e9fbeab819afcec6cd1aa5c747d14ae8709ca",
+    "assets/en/home-nomad-layer-2.webp": "436c12cdbf1aefade61530ba004d159133f869aa062349d234e406d7d090e4ff",
+    "assets/en/home-oi.webp": "dd65b0117bd8a09c98c2a9bc987f7b833ae93c42ae39de8d6252a1ab4c7501b0",
+    "assets/en/home-owner.webp": "944f8b0bcdbb392cc2c346fc0bbb720a56016aac0ab6b79f8fa9e8f80cbe8de2",
+    "assets/en/home-riding-base.webp": "b99787bd5bc58aba14d214f83a645c7a8bf96566b1608f5d11f74ae71cfe6f69",
+    "assets/en/home-riding-bike.webp": "a293f0bd11722893e31fbab7360041f289b90225885779082d783423122d809f",
+    "assets/en/home-vapor-logo.svg": "8375fb26d7892eb5cc4e807cf43169de6edc81d21aa1034f49a5283b50f9dbec",
+    "assets/en/nomad-color-1.webp": "3d0bc44f39c5b0f5ee9a87af04ec79d50a46b33ee820dcd9eb79acdb646c236a",
+    "assets/en/nomad-color-2.webp": "3e65151870d56d0f1604e08e737277ba7643e1073b9fd08da0b6ede7fa843f6d",
+    "assets/en/nomad-color-3.webp": "b73da23b7abbfda2b2c3231c4aca0be8f87107cd6479f504f6b2350c97cc30b4",
+    "assets/en/nomad-core.webp": "0905ca29f65cf0ef4fa94765056df49feb1362a74ec848ef7c2bfa741bb04d6d",
+    "assets/en/nomad-detail-1.webp": "0ada2627ddf04f2c3ed511b9a142028b83dbf6d18fd90b968197deb9224db40f",
+    "assets/en/nomad-detail-2.webp": "3b45e249060ae539c51782b8c9aad5e561d201531d66a0737097fa987c20e778",
+    "assets/en/nomad-detail-3.webp": "eb2630515a69cb6a8115be65ad7cf7a7736d970728f266ad8fc4d17c0136b4cb",
+    "assets/en/nomad-detail-4.webp": "d7a954ef6da2eac85cb34b41d6efa9d0d9f20e2731a9059b60fd015ba1a14c83",
+    "assets/en/nomad-geometry.webp": "41cf7726fe19ca41cfb259c1dc2638ecc0dbfafac2cf8b8334dcb5fc5e1a3201",
+    "assets/en/nomad-logo.svg": "4a137882d135c163db853faa385738c1edf18e914789da51db086bb20b7b6c71",
+    "assets/en/nomad-outro.webp": "2a01794833ef464b132bdec52fedfa2b5781fd78237e83e4cb23f6701d5c830f",
+    "assets/en/nomad-shimano-1.webp": "8f9fc9ff06cabd49d3ba3aa3e7c159dda03c3d7feafad921cf1a67b901da27b7",
+    "assets/en/nomad-shimano-2.webp": "04cc3bd39ac5e51b97ba4e0f9693b800efc67df90615ae675d485de6d99a52bd",
+    "assets/en/nomad-system-1.webp": "8b5feff43f8ff75dd0982261d027f4f6ea5bf733d68f50d6ab6668587c2432dd",
+    "assets/en/nomad-system-2.webp": "55535162de118461876dec0783760f0ad5b02acc69e86a17c3a2472b8cb59fd1",
+    "assets/en/nomad-system-3.webp": "e8a3d057f5ce2a3b15693ece3d3ee76abb262b5578491aa1ea2cd7a59384723b",
+    "assets/en/oi-champion.webp": "9327b30914688cb84f9bcc52e68a45a7cc218c2fd5aff3170f142c1d54e0c146",
+    "assets/en/oi-color-1.webp": "0e219a61ed18cb22ac2a37993ad0642f043ff9dbb75c26f1a8511c6bc442769d",
+    "assets/en/oi-color-2.webp": "f1a2ea3aa6666da36872cf599c67930a7ac89559118a98ffa23d9362b658130a",
+    "assets/en/oi-color-3.webp": "804390baf4bea9e28e24665622d4fbcdfef517b55a118d342d7d1070d2a955b0",
+    "assets/en/oi-color-4.webp": "e216e1175173da7533ad558047ed42b9c9588c7d85711e79b65264b0d8d0bc12",
+    "assets/en/oi-core-1.webp": "7247d6f760eb62497fd44fb87d165ff2157f78f7a8693d365c29a9e4e8b0124e",
+    "assets/en/oi-foundation-1.webp": "67c4104d47c9f893dc319dd4d8412338a20d7e0612f7bda411af4c53a161f805",
+    "assets/en/oi-foundation-10.webp": "e3c23fdcd3be3cf3391d7ba00ea40d31d40c8801e083bc0eed6a09127d66ece7",
+    "assets/en/oi-foundation-2.webp": "6bafadbfc6b6abcc868410423bae0b8d6b25c2c975d30ca85d1b7706a5e7cc06",
+    "assets/en/oi-foundation-3.webp": "ed74f32b89b616fd609eb835ffd22f9125b71c23d930a9df0d640d1d717f4dde",
+    "assets/en/oi-foundation-4.webp": "74b46f7685d57cdeb8fe478d3162085b83f1c876f2b20487cde8797aa4b46ac8",
+    "assets/en/oi-foundation-5.webp": "46ad6a16abccbf1e11a4de5ba71122baf59c90d27655b13dbbefe47968c1f0ed",
+    "assets/en/oi-foundation-6.webp": "0cb5787b3daf85d1cb2284ca8e0ae2bfe6a4f829e0b81750641ac4f26c6969dd",
+    "assets/en/oi-foundation-7.webp": "5f06dbf7dd470faa38d8a235d5d23fde5782bbb32659d6bbd276f42753f10049",
+    "assets/en/oi-foundation-8.webp": "44b8dcda6e54a1a9630732a81f8d8077f2beebac57590aefee3b50b0d898b1b9",
+    "assets/en/oi-foundation-9.webp": "82712781efbe28de298dcf9ebfbfb5cb352578bb2ac0c034623d104c80d4817d",
+    "assets/en/oi-frame.webp": "2a9d6eeafa2154671865a96fa56963483121e73110e38cc1086ed82f4508de48",
+    "assets/en/oi-geometry.webp": "791623be300d6e6b58d74cd7072107b41fa3c976f78671dd043f838a7351a6f4",
+    "assets/en/oi-hero.webp": "da15e5376f042b5d8e4f4661abd8a2dab35b3ec2bc6c5957a6fb1577571bdc2c",
+    "assets/en/oi-logo.svg": "8d795152ddcdfe7b5990932046f6d734c8b1c90ff45f5a495b217b986a4c1583",
+    "assets/en/oi-mounting-base.webp": "6dbc96360842a0f3114c0ebb9fdcda3d9d7bc10b72ad775731d75d0cc3657ab9",
+    "assets/en/oi-mounting-overlay.webp": "be40ab89e38b9c847e3e07c87358704d064bb854bd51b19ff4567f5971d0c3de",
+    "assets/en/oi-validation-1.webp": "afd14d9a1105381d492dd8dda4006bbfaf34be12594b30048cb24df679cbb560",
+    "assets/en/oi-validation-2.webp": "4d68c8942781b1d089fa7c8521eadc6026e9b650d524a1942d42eb4c0a96cc9a",
+    "assets/en/oi-validation-3.webp": "41c1d87426fb7cd6d76e6e877742b9d6ae6885160c2b6e18a17aec60db00f20f",
+    "assets/en/oi-validation-4.webp": "7d19a62f29e4b08936069e813b4fcab850898100c87a383e52e9c46a5a3926eb",
+    "assets/en/oi-validation-5.webp": "34004aead8cd4826334186ea94c4df83ae499c8c773cc4b53b2cd3c6500a5d46",
+    "assets/en/vapor-boundary-1.webp": "d8a6116af4db2c71ecbd247ed3fd3269555a17692b58f6f45426cd611090a6ba",
+    "assets/en/vapor-boundary-10.webp": "ae2ba9ca0dad0f5c7b75d256927c865a31ce270ad5b5f64fe092b1a3249f97f5",
+    "assets/en/vapor-boundary-11.webp": "5a30e195aacfd15dfb105caf84683a096c4cb9c21db09630b2fe1e255b511b6a",
+    "assets/en/vapor-boundary-12.webp": "b37358fa04502ed6c037d74e94b80f64d77b46c098ad03e434d841ef40949730",
+    "assets/en/vapor-boundary-2.webp": "652a17a8a95213d8628f0dcd4e9ab190f5cf635254c77e8a419180169c2fb2cc",
+    "assets/en/vapor-boundary-3.webp": "11987698d573120b68565fc74e69736f9b1b9f7ab394a64d04f43133ee3a6131",
+    "assets/en/vapor-boundary-4.webp": "3ea9714cb02895d2c378a6ef04c0e5f7a172045fd7d5f07990c11d7d73c21d86",
+    "assets/en/vapor-boundary-5.webp": "ebf456351fc314d5705a716d7f09e1aa57ae1c0649d65cd09c0237e236e964c9",
+    "assets/en/vapor-boundary-6.webp": "fe7ab26b87c205f20af4d2d5eb01b862a568fce38c51a8c7ef1c657f0562169f",
+    "assets/en/vapor-boundary-7.webp": "780e6e6f4fd9373e6799fb98d062c028c37ecc09e08b5c20492fd7f923b7b8a0",
+    "assets/en/vapor-boundary-8.webp": "fcd47795571f2776623a279140f9ff5c2ee90215fd8ad36c37202fa02a4778c6",
+    "assets/en/vapor-boundary-9.webp": "7c8daaa13eb95488c4f2b95b16137ee16240a4bb4f5bc1c3f6de0441c754ba18",
+    "assets/en/vapor-color-1.webp": "0748c80aef2dc089dd6c2c3136825a122d8b1887332963d2acb7660749d8b6d1",
+    "assets/en/vapor-color-2.webp": "3a20bda063c58af8d088a15ed0e34758dbb0f0088056e021bb1d6d2d2357f5c1",
+    "assets/en/vapor-color-3.webp": "8f15d5a990b2248098500f3baadf15339f18deb0af0f239e1ad3fa6c2cc01af6",
+    "assets/en/vapor-color-4.webp": "083017569b26a7f403cf585851b6f4261982d722c724b68fc2a7f3e1a97423b2",
+    "assets/en/vapor-color-5.webp": "3a8addbade90c78426128598dc0550071170b62acd1f5adb480b39be918d23af",
+    "assets/en/vapor-color-6.webp": "b50ec8c03dc5e343d43b8e9c9368f263dad60114a2e5d798e540f2926e6d4220",
+    "assets/en/vapor-color-7.webp": "bd952f62e13a2cffde755ae810c7f541fa9ec687bfa845d9430526e74f53c955",
+    "assets/en/vapor-core.webp": "ba5a42b15b887fdfa2da9b4f0e6df975385d2cde26dbc4279f88a316088d2c93",
+    "assets/en/vapor-detail-1.webp": "9e05de983d48ae4e77c09f50a904ce9913db0689f8ce0be63e46784e5dd4f56a",
+    "assets/en/vapor-detail-2.webp": "1ebedcbcce3df0a5ce5186d0daa2b88a00ea24ca1fb451bf740ed45eee1db274",
+    "assets/en/vapor-detail-3.webp": "012157042f8be297fef98f80c38007e8a374de622cdea3e61acfd11b3b34e6ac",
+    "assets/en/vapor-detail-4.webp": "f928119a516d38820c47b5fce3900a45eb7914b14e00d837ea681efc4413de94",
+    "assets/en/vapor-detail-5.webp": "8c1994203cf20d8a2762d1f9faa807b26ef3d413c5a22c341c185ac7d39d5157",
+    "assets/en/vapor-detail-6.webp": "ef42c1ae5d891f3eda128e496e8e8eab967cdff28e2fa94d458ce66ee4662835",
+    "assets/en/vapor-detail-7.webp": "61a3151d57976c5c86fc7be6f34323cec59c1e3f7d6040e824e7346367e3b7be",
+    "assets/en/vapor-detail-8.webp": "084a11929ab5e3e7f46a74b5b6fc630dbdcf64b8e84f5c65fba3c5b7c7b9ee21",
+    "assets/en/vapor-detail-9.webp": "4d1f8a91cc6e09f622f1a28d92bf2e6bb81ddbd3d4496f0404ad39f38b3c8510",
+    "assets/en/vapor-geometry.webp": "65252d16a30beadeb6dc713aa6245ba4869572649cc0b491def9e8fd4791148a",
+    "assets/en/vapor-logo.svg": "9ff8ccad6311d27b5f668e0c953d6b8368e669ac80338c8341746e3c28d3e242",
+    "assets/figma/20161-253.png": "ddbb84c1e4b85e0100e77b93f3073774f2aec123f69db9c6fe87e0a64b352be0",
+    "assets/figma/20161-256-original.png": "650d5f42ce33d57fc0842dbd37d8b47d2a861f0a25e7b22afdbe3ba82c64cfe7",
+    "assets/figma/20161-256.png": "19f1ca7fc4c7d169aaf4dd0e2741f0ee2f394bf3ed30da866067226da437cbd2",
+    "assets/figma/20161-259.png": "f664df22327f246158bf8400569f7e07d4aec00e0041be1c1fc6ac58506cfd1d",
+    "assets/figma/20161-262.png": "425d0a90da0c8f2bdfbe3f78957b143b23fa2dd6b1258d9af5c8711d177da108",
+    "assets/figma/20162-236.png": "31778288af72b1ba12aa46c8c76a4e56892eb576d536f8ca6b5c78461fbc5aa6",
+    "assets/figma/20163-312.png": "75aa86e18d2b6639a1bbff95da8450ce0e2bb499bf38a157c7e2b5d7d37108a2",
+    "assets/figma/20163-315.png": "c359cef38499cd1da909369b1a7361ccb7a49d371615ed0aeaa6351ec209c0d5",
+    "assets/figma/20163-318.png": "dd706e9ef86d3ace5f33a261d6e0a2b385ac313a3878bcafec1aa47fa393254d",
+    "assets/figma/20163-337.png": "852ad82f6ecae9f726483ca2c1b80ec619bc35f3c621c3f7c62106829f0de0c0",
+    "assets/figma/20163-428.png": "6637a8953743d7fb3f22055745f25bda836ef3d629512f3cff993baf3491828f",
+    "assets/figma/20163-431.png": "f186a0c1d61430bde97e0f7c6f14464508f8eab14de97475fe6bebc721eb846d",
+    "assets/figma/20163-434.png": "efeac7a5ba62f3208b04ddb71e4cb3f47e8ef4ee09ecfd1ec22c88c01a7a8772",
+    "assets/figma/20163-437.png": "86529ebd592b0ead8004a03dd06ee9ba47b7cede89d1391615c7650cfd1e4a20",
+    "assets/figma/20163-453.png": "dfa630462a1dd4772111b9a8096b859489fbcf545d2f9260e3f2113df6af8302",
+    "assets/figma/20230-355.png": "2c5372965aa68246caf92d72b9da0adf7a15ecc2fbc22c6278bf4ba9574ae925",
+    "assets/figma/20319-856.png": "c835684e50ceaad90154c0f54d48d50248e65c3c0559568727999e6c63b96199",
+    "assets/figma/20319-859.png": "8b3a3bfb74e76fc8ed538c3b9b9aa8631b8f3646e5faa1fe090066272b01fc21",
+    "assets/figma/20319-862.png": "b89eeddec5d7e8c3ef405dab814fad7e6f106d821ee415581d2980958ee580fc",
+    "assets/figma/20683-1061.png": "ecf4c1cac25ce66260e185cbdbb5c2eb542416e3fa1d6269c0ede88d480b216d",
+    "assets/figma/20683-1084.png": "bfcf4cdd30f857e75b1ca3b8e4ddf72dc4371a585b65d5830e960cf810c9d2b4",
+    "assets/figma/20683-1090.png": "7e6cb3db3818838cd62c10c0e940a5da3b8bcae63b9d001e80e473f6b7a92e17",
+    "assets/figma/20683-1096.png": "64e3730bb30f4ae07d267740c731e6d91e3091a573b65606115db58d9798342a",
+    "assets/figma/20683-1102.png": "c98c66d57187fba7ec2de2c299084140eac4e051ae11c48601bb8d3ecb2ffd8b",
+    "assets/figma/20683-1108.png": "7ef0b67bfa692d7d7208da45299b9fe01c10a27839caac2bbcef3a65f9f10987",
+    "assets/figma/20683-1114.png": "58bcbf5f1a58bb4e423948997ca8d533f9e4a5d0c252396ee318ebd3b2722128",
+    "assets/figma/20683-1120.png": "ed4021505e4d2ad03ed2f249d12eab822154cbb3922ecaae3c69d969a1cc2ae0",
+    "assets/figma/20683-1126.png": "4991c36b275537707fe23078c4b29521ea696df215a17f5a0687c5b8fc4508ce",
+    "assets/figma/20683-1135.png": "12005dbe26bd4c439d21f86cac4a973580d30930d193ce8be11f780b182c1a48",
+    "assets/figma/20683-1141.png": "2b7503a1c99a6090213032b63705944559d40b9d19161851d6ffe57c1b826b44",
+    "assets/figma/20683-1147.png": "b3c99e5275fe2cf38aa88d1562f510b27c09f6202a5dbc07cac2bef5865e11dc",
+    "assets/figma/20683-1153.png": "61b98c53408feabd5b3966d7f49b3edfce6e0576c18a071fbe316edfcde264ff",
+    "assets/figma/20683-1159.png": "256e324316e1e1a8f560638debf89eecf65ddd00c54ab810b2f52bc57c6cb7cb",
+    "assets/figma/20683-1165.png": "a66b079e7de87a6aed98b25bf3eb6ca5c1cf27dcae78f7019793265a105b977f",
+    "assets/figma/20683-1171.png": "1790a96889fcd3c6f13eef7076f79dd1d89dda2d9b06bd2947a0c90d83e7fdb8",
+    "assets/figma/20683-1177.png": "4e909d48c84a6897680bca296723fd7974ecd620f5db227cff7cddca255ddceb",
+    "assets/figma/20683-1183.png": "acc1403b24884f6830a441c2a9d77657012d15b2b2dc12d9353ceb8d9db634bc",
+    "assets/figma/20683-1189.png": "93c2d611534995d8522070b75239d911b336d6df57c83c5d1d2f5dc008e3b82e",
+    "assets/figma/20683-1195.png": "dcad1a6d585487856beb0d70a042d510ac1a05f1c105b5f25cc6cc88c6200794",
+    "assets/figma/20683-1201.png": "34a7db275ea11aa9ec55aa8c2b44cc2b6a4343906f90b035ce7437b3f7f30fbf",
+    "assets/figma/20683-1207.png": "72504636ced08433870003b811cce30de1d1c68c101a9b70063e9f856f0fd7e0",
+    "assets/figma/20683-1230.png": "456e9c00a2375f12f7533b692054d8ca7b6b5072cd9673b4f1ad4bfb463784da",
+    "assets/figma/20683-1236.png": "5ac65dc7dc8f8ea0731bfa4d22d300b44447d8440d1785b41e2638bbd578dc0c",
+    "assets/figma/20683-1242.png": "4d7d0bef2e7cd77199a9c994430f843ce2068e8c021af559cdef46345bb24a42",
+    "assets/figma/20683-1248.png": "03a38da3b385bd497d80505a966fd4600edf085f55c973bc432357d07eb9bf17",
+    "assets/figma/20683-1257.png": "3195c0c234e86a8d742e8bed537aaf2233b49304eb8510c23ccdd67cb1c43d0e",
+    "assets/figma/20683-1263.png": "1dc02018e021284cdfbb3aa0ea93ecf1655871bb530389da6f698b904649b32e",
+    "assets/figma/20683-1269.png": "605b564474116c6e5a1800d76ccd78e2b73df5452aebe768452dfb00d2e074f2",
+    "assets/figma/20683-1285.png": "17854fe1edbe2f1611289f2bb9a0beb5f8ea06e69ed0a2769ffd77c44801a4b5",
+    "assets/figma/20683-1287.png": "dbd344da8e47cb94065406e9c74c775b55a61f815b90f9037109cb5dfefcbc71",
+    "assets/figma/20683-1310.png": "09820588d48335d137db83785477170b5c3e6a61c8e64bb71d61aae2754bd354",
+    "assets/figma/20683-1316.png": "53ee14b09a6d578f13b5ec13b5e8d935ad150824480b4b358110d0530635cc33",
+    "assets/figma/20683-1322.png": "aa43482cec2f60d64b5e81434584fb473970eff4fbfa7f54fd125dc5c10c0898",
+    "assets/figma/20683-1328.png": "6dc2759f7c08f83fdfea25249a52c4fd52e2614f3fd8bc9219b1b15ab882ec4d",
+    "assets/figma/20683-1334.png": "aa9b45589a1ecacba5e2b13438146a6199b12bf437adb4fc62e5a05c7e75d0e6",
+    "assets/figma/20683-1352.png": "04b48b8c23a53a950535a733ac3c96c4e93eccb3515eb1edac14e0a47027e2ef",
+    "assets/figma/20683-1358.png": "ca92488f0da5edad3537144b29f4878338eccf40c83ceb3cb5f5bd7e1889cf6d",
+    "assets/figma/20683-1364.png": "e36d2a9e805494854dd2fe63eade95cbbe888ad3c2697673b38b580fd90c416f",
+    "assets/figma/20683-1370.png": "e280811d356cc6921ac0c5f95a022bd5cef60eba17542b0695ec34a181130023",
+    "assets/figma/20683-1376.png": "528538309d813d1702b4ac01fac8ef29ff8b3969ccfb24c93c7cb95a5affe703",
+    "assets/figma/20683-1382.png": "15b86c9ee79ab6b6fcaa813f1385336ddf6290c5008c09feaad8d558c37bba81",
+    "assets/figma/20683-1388.png": "8196a5e9236f65270a94b99a0210ba218ef4b5142580c640a3aac82342efccc6",
+    "assets/figma/20810-1302.png": "f1e736e586b02b37bcb8280af15336a38428345b23ec2dd2a22f21a7f08d2b4c",
+    "assets/figma/20810-1303.png": "3453420f2aa61384733a71a73777520c230bb52dd13fc61ae84dcd0fc2722639",
+    "assets/figma/20825-1302.png": "a17843eb562bfe378455921784c46eb10128d622a244c14038e25af7e2a515ff",
+    "assets/figma/brand-logo.svg": "425ce5bca729175c81190529785b0262e0d7914a4bb066986064748f962b02cc",
+    "assets/figma/nomad-hero.png": "e0923502082c99167751262d208ef0f6015f17cfc76f0d6cad36d0c22e047060",
+    "assets/figma/nomad-logo.svg": "4a137882d135c163db853faa385738c1edf18e914789da51db086bb20b7b6c71",
+    "assets/figma/nomad-shimano-composite.png": "7216804cb93a1a0df3b33684b0389ba7c55d0401d351dccd763cde04a5117cec",
+    "assets/figma/oi-hero.png": "fade3a1af094fdca62c19506fd9baa77b02bf1f5e6432c150c24d764a91291ab",
+    "assets/figma/oi-logo.svg": "8d795152ddcdfe7b5990932046f6d734c8b1c90ff45f5a495b217b986a4c1583",
+    "assets/figma/vapor-hero.png": "2f0a7edc84155154937050d0932df16f1c08c0e16f1287d0c07adeba31d2dd6c",
+    "assets/figma/vapor-logo.svg": "9ff8ccad6311d27b5f668e0c953d6b8368e669ac80338c8341746e3c28d3e242",
+    "assets/legacy-archive.css": "eff29db0d77a1e0f14fd9a4f90565e33127abac2be563f848bf5bc7d5bea567c",
+    "assets/purchase/bilibili.svg": "4b97d25030ed5c2522deb4735fd5d312031f87716ea17265073a6c955687bfad",
+    "assets/purchase/douyin.svg": "8f369d4b145ddedffe939149b6c95c1ca0d3d44b7088d2177aa6e626977f28c5",
+    "assets/purchase/jd.svg": "07aca10282ded46c6d875d03f4b164c404d9f2ac0d0206ecc86b7e0b40a74199",
+    "assets/purchase/taobao.svg": "e6a493fd314085aee4850999e9077b7d6228a449cf9cdfaa3fc1fd7a8ed847a6",
+    "assets/purchase/xiaohongshu.svg": "32cfd576ee57425f61361eb2797fe2afc725cdc081d265507bf97ac77e6a9dd8",
+    "assets/site/imgBBilibiliSvg.svg": "2ee018a58d3a8b4c0f2b0b4e075e75ff9f88e8f53b2f333415119c7d9a3a5313",
+    "assets/site/imgCosmosWebsiteLogoBrandCosmosworks.svg": "425ce5bca729175c81190529785b0262e0d7914a4bb066986064748f962b02cc",
+    "assets/site/imgCosmosWebsiteLogoProductNomad.svg": "4a137882d135c163db853faa385738c1edf18e914789da51db086bb20b7b6c71",
+    "assets/site/imgCosmosWebsiteLogoProductOi.svg": "8d795152ddcdfe7b5990932046f6d734c8b1c90ff45f5a495b217b986a4c1583",
+    "assets/site/imgCosmosWebsiteLogoProductVaporSuperLight.svg": "9ff8ccad6311d27b5f668e0c953d6b8368e669ac80338c8341746e3c28d3e242",
+    "assets/site/imgDouyinSvg.svg": "11de84a57d93702c5664ed2cf679939ff2f2f8cdf6e2c829ac0cb050613bd9e4",
+    "assets/site/imgGroup.svg": "b89de1e446a0f5965e0d6120cd21f3893f2bfacfa02da7ce7c9a5b6f82bf2662",
+    "assets/site/imgGroup1.svg": "b0cc430fbe66895a638197a7af47bcb0986310430eb82147381c9e2ce40440ec",
+    "assets/site/imgGroup2.svg": "9851e22bef1fc4c36d270f92611f8ab4821ecfb13ebe1dce1ea477698ce9bdb2",
+    "assets/site/imgGroup3.svg": "df896cfbee8e4f2db70b44304e3ff621ed44a8018ed0743cb94f726c341a2124",
+    "assets/site/imgImageEBikeVaporSuperLight.png": "58e3d94092fe4d5082472250a78c3b5181f19cd6066920db0db63a3ace9b0d03",
+    "assets/site/imgImagePlaceholder.png": "a536f07fed54cec19c5440321493669c316447d619ec5b5e3ad183ccedd01629",
+    "assets/site/imgInstagramSvg.svg": "7475f27c260126ecdc04747cfda39e1fb7926e500a5ef7297496be5ddd934272",
+    "assets/site/imgJdSvg.svg": "125fa515a6c6691f1be22b4e2d4d2bafe4cd930bf6875294c845fe0d57001aac",
+    "assets/site/imgLogoSvg.svg": "8375fb26d7892eb5cc4e807cf43169de6edc81d21aa1034f49a5283b50f9dbec",
+    "assets/site/imgMedia32.png": "b6765ad15c8c4df899806443a544f5bf3cf6942b7e76545415dd2781ee0e2bef",
+    "assets/site/imgMedia33.png": "1149ab15c9b374b94b6e74fd6e0b8145281c4fff27e2edc6b00e38819bc18cd9",
+    "assets/site/imgMedia34.png": "4e00d2d6182149c9405317ce96075ad9cb4e970c3403800675ca7424abe4141a",
+    "assets/site/imgSection.png": "596d9faf9098e65be7e465f7d7768d6f30b3aae40fd5f1b6d9803e81a16015b5",
+    "assets/site/imgSection1.png": "33a2b0407237e0b80a35af4c8b8bcad0f43d2bf9e4733c215184d9760dc27d1c",
+    "assets/site/imgSection2.png": "be4aa695dfc60f6c1be51c0f9665e98b033a482cf7477422842595a6bee9e444",
+    "assets/site/imgSection3.png": "e0923502082c99167751262d208ef0f6015f17cfc76f0d6cad36d0c22e047060",
+    "assets/site/imgTaobaoSvg.svg": "19088496361a776f33a49ac26a9ec6ca68274269e344901e1f9ea20d73363228",
+    "assets/site/imgUnion.svg": "4dc0d108b2b95472d6c80d5c54dc74741af2a953ffe1f26fa7af6b4afaef5dd6",
+    "assets/site/imgVector.svg": "1a02f04565f2355f8fbc53cefc30ce624072c02653a3214c0d222c63585bad0e",
+    "assets/site/imgWeChatSvg.svg": "607708777a10143b608c216714298a3449a4c81c26e0932bbedd1597a408ecc3",
+    "assets/site/imgXiaohongshuSvg.svg": "8f56e083f1c236d739ae552c5c35ee63eaf5ddfdb1262a8ea90d81b98eebc316",
+    "assets/site/imgXiaoyuzhouSvg.svg": "b165e1391537566ce0b8c663f07fd38ffd1b86e6888f4198913435d7c3095a4a",
+    "assets/site/imgYouTubeSvg.svg": "d732e503c14a3ea4cbfe359c61f39f2d49299a3b7f10ed3c8ada3b955adf1d9e",
+    "assets/site/node20337_866.png": "41e5c8fc53a9dc6a8fe6c9d7b3da7155c796dfddaa4906076710085cdcb36b07",
+    "assets/site/node20338_881.png": "84360c7c41594ebcee3fe6a099020cdc76e6215804157f5ff567dbea3be1daa0",
+    "assets/site/node20339_867.png": "00e17e76c7d8c71aa57e0073801e5dc50cafdf76ae8edf807d0353c800322885",
+    "assets/site/node20983_1306.png": "116bedb76a2b9eb6fd921e0f493fead5fc6568131e2fe84203a27a921ce168d0",
+    "assets/site/node20983_1325.png": "415ee63655c8c1fabb593442379b3ec879728d9d07dd84e3cb19f0d0182e2213",
+    "assets/site/node20983_1344.png": "75d8b2d5dc903532da77c0367dcc4f165a7b8e6a5bc95eea91fee95812af83c1",
+    "assets/site/node20983_1363.png": "4acdecec8362adcaaa5e87f889d217af5cc6e1ac6f54fb6e6a16cf31f454b292",
+    "assets/site/node20983_1382.png": "0e2e574ec740b0c6f8bd0a41a55a3690b369e6513484fddbc41076e13da2c464",
+    "assets/site/node20983_1401.png": "31aa84e89e4b873397ecbd9b155706ae58f79172a0cd062af0d5d940254753ad",
+    "assets/site/node20983_1420.png": "ec47bc14740d327a64775c50c8397d6d6cd82350e176c15df88022c04d63e581",
+    "assets/site/node20983_1439.png": "ae2b6e36069473e1bcfe28aa6ec47cffee7b0ad2a30cbbd172dc8e4cd83837dc",
+    "assets/site/node20983_1458.png": "dbe7b2be76717a195d4ec5d817031253d4971e819a7965aabe649c3b55441a7a",
+    "assets/site/node20983_1477.png": "bf49866d206e87b3a4cb6cead2d2a916b89d5565de540391f31cebcff307bce1",
+    "assets/video/home-products.mp4": "7cc685ec1e2c29707e18118ef19470fa83723f12126868772f793bb37a3a7cea",
+    "assets/video/nomad.mp4": "4b6bd014e0cebb49f1faf01a43dfca5cd7429d9f340285d92039103462a436c2",
+    "assets/video/oi.mp4": "e5c56addbc41eb5d4d0d2cc7cfd9a81245c6a73e70501c315075cfeaa47310a5",
+    "assets/video/vapor.mp4": "70b9dd41527e22da3be7b71a5a26c3883ef8b1335b7412efd88830ed2eb35fd9",
+    "blogs/contact/dealer-policy/index.html": "3f0c0a04fd77e91f83b37e2f78c7ed51d58c98e8b05ade1e9e799243a6fd25e5",
+    "blogs/contact/index.html": "91ce99f7123b64b31aca27b47097f16e1fb2fa0da88a9858a8119b6e8927fd47",
+    "blogs/contact/purchase-channels/index.html": "60a203d3352dfa9a4dd5d111f5278e442894089a6a1bb0fd079368e1d99bbd86",
+    "blogs/新聞/about-cosmos-e-bike/index.html": "7a5b634b9da4cb1ae59bf124dbed9bc1027523fb230a1e324bf51cc89bd7fa77",
+    "blogs/新聞/chenghai-ebike-race-2026-start/index.html": "bd4a4cf9841e3b3560d64c9d34887015e7a47eb090df394bd5ddfd4df8cda2ed",
+    "blogs/新聞/chenghongning-ten-years-3000w-ebike-review/index.html": "68b4076ea5af58c2f67fe863bb68059579839ef2bade2d22fe9cd28f899f380d",
+    "blogs/新聞/cosmosworks-carbon-bike-oi-launch/index.html": "3ff859409954715ca5115f837fedf0c2643f64ab9a95de5aee679311ab5e7dd1",
+    "blogs/新聞/cosmosworks-carbon-gravel-bike-oi-preorder/index.html": "c061ff191e459539a3f548f87951f127678fb5601e9a31c4a464ac98b86ea044",
+    "blogs/新聞/cosmosworks-ebike-2025-spring-recruiting/index.html": "f839383b7dd7ed39a4cbe619d33b3a581713edb6715f0be19fd84262c3811823",
+    "blogs/新聞/cosmosworks-ebike-europe-germany-stock/index.html": "4423ba40a60a40e8be34ca9d349be262593fb4f854dafa0d75bc5df2e0a15367",
+    "blogs/新聞/cosmosworks-ebike-shanghai-bike-show-2026-invite/index.html": "6cf11ece5f68eb12f5cb10e2d692194d663c5f2ff88cc15af240526a88a1c901",
+    "blogs/新聞/cosmosworks-ebike-three-years-strength/index.html": "25c2d13b24d0becceea05cda38ae7420c1e6259e330e913cc9b65d0f73c14e15",
+    "blogs/新聞/east-china-linhai-gravel-ebike-race/index.html": "01ed65730ef128e25fff419504fe1720b03d2d66785b2ab0c3cf7c2e55d1d828",
+    "blogs/新聞/ebike-race-invite-chenghai-2026/index.html": "49544b5c48433bf35a4de87307be55eda392d1923dd817072102279f056f8bf8",
+    "blogs/新聞/ebike-shame-180-days/index.html": "3f5c84ff0e7acc6e6847877b15738c17b63d7e982e3640a22b1a8bcd6229bf28",
+    "blogs/新聞/founder-thinking-no1-vapor-hongqilafu-tasha/index.html": "fabf6e6f3da0b396eebfbd207420d50827298494deebcdf451bb86d26c4cf45c",
+    "blogs/新聞/founder-thinking-no2-bike-shops-decline/index.html": "d74dd8c8fff30f87defdc426403a690ea561c0c64cbc0d92efe115b2d2cfeab3",
+    "blogs/新聞/founder-thinking-no3-three-years-on-the-edge/index.html": "1eb8b50677a790930225249786c7b5bec93515f05d79ef35b6b432d4e59a7c2a",
+    "blogs/新聞/index.html": "cf84f1a6a73a004f75d45551ee1b09fa72ff459f5a47e872c505f084b4d331fa",
+    "blogs/新聞/qdh-road-race-2025-vapor-super-light-test-ride/index.html": "22c92482f90e76b9a866bfc98b4d775db2bcd99a4ff3ceba7541cb9db74b0273",
+    "blogs/新聞/shanghai-bike-show-150k-domestic-brands/index.html": "de41e908ced104416e46930537285f516a06bb6148b1707d2eb3a59155eac26f",
+    "blogs/新聞/vapor-longjing-ebike-training/index.html": "e9d1f833d1fa98f7fda952110dbe7c38ca80eff083e4ea7600ed8a50795a95fd",
+    "blogs/新聞/vapor-super-light-2026-faq-weight-range-trade-in/index.html": "a8797d25e92b91b9c2f303acd4cd5e0a58f74141732caecb1ce94b8763c8af57",
+    "blogs/新聞/vapor-super-light-carbon-ebike-official-release/index.html": "1a4d959244fc52e553de5db50becbb0a037d8e470461730fd97487f591fe59f2",
+    "blogs/新聞/weixin-2026-products/index.html": "28481d11b246159b47d02475f80e49cac705c84e647cd4f47ade7e1331c08716",
+    "blogs/新聞/weixin-618-nomad-sale/index.html": "6798383fcfb16d0ec45f3fb92e1c9968b23364eca60a604153398f3b88a19658",
+    "blogs/新聞/weixin-ai-native-manufacturing-recruiting/index.html": "ec0f1350eb472ce40b5745158442d15e9e01c6db27ca40901cd4183cc4547c84",
+    "blogs/新聞/为什么vapor是骑起来像公路车的电助力/index.html": "f0ed6730741292ffe476cd761d6ad0b32799e8d6fbe2ab2e8d2d4bf40f661254",
+    "cosmos-metrics.js": "243c1789b6257aaac1987175e77c76e1b94683c82e2c322eb1cbc9606c4a3afe",
+    "en/articles/index.html": "e3e22365da9ee8c44b0223d38b4020bfc80bd5dc78dbb3e8e8f32b3a23410f72",
+    "en/blogs/contact/dealer-policy/index.html": "9ca3a405d5f2f7df9b511c51746520f9b3034542ace69adc4c43eff3825224ad",
+    "en/blogs/contact/index.html": "44b554ae67670c90b896eff18b5531514aaf442c30cfac2fd0c3668cfa72e07c",
+    "en/blogs/contact/purchase-channels/index.html": "c95c7e46d446aa086cd3ec3bc4d78501e53d73964b5e9dd769796322a6d29e7c",
+    "en/blogs/新聞/about-cosmos-e-bike/index.html": "7f74b5b84d16ff60844c501609227d655ec5cea64e058d557ca299a19eb34c13",
+    "en/blogs/新聞/chenghai-ebike-race-2026-start/index.html": "4403acb4ef446296a5256101324ef68c0158cd80483782f940333520c80e49e9",
+    "en/blogs/新聞/chenghongning-ten-years-3000w-ebike-review/index.html": "7eb80dde0af2009f9851d148c070809409875aa47b7090c3bfc158f6b9e3ffbb",
+    "en/blogs/新聞/cosmosworks-carbon-bike-oi-launch/index.html": "ba33da1354eface90dfb10aacf81f1f0ff33de9dcb57671b62a9df70d4d61127",
+    "en/blogs/新聞/cosmosworks-carbon-gravel-bike-oi-preorder/index.html": "435254e4ac55e0d3b39ad71a9022789203cec85e90c568fe42f4f6494cbaf7e0",
+    "en/blogs/新聞/cosmosworks-ebike-2025-spring-recruiting/index.html": "7a7e85096b0999abbc251a388ab62920c726d8457e9b0fc5813c1bb1d46a2882",
+    "en/blogs/新聞/cosmosworks-ebike-europe-germany-stock/index.html": "0e6bab1640f55ea685851337915d107c82c66dde4f29a7acf9c9ee0829041ba4",
+    "en/blogs/新聞/cosmosworks-ebike-shanghai-bike-show-2026-invite/index.html": "0fddafa9c0f850217333e71577d6e6b5020c61c88ccd283fed7e4c16061526f2",
+    "en/blogs/新聞/cosmosworks-ebike-three-years-strength/index.html": "ea7f0a306c304c07e9c75ea04cb939ff1695acc71cf693373fcc8275ab2a18a2",
+    "en/blogs/新聞/east-china-linhai-gravel-ebike-race/index.html": "a6f56d005a219f1e03d147b09b45dc5fe228c1138efab68bc98bdbb263d5bf95",
+    "en/blogs/新聞/ebike-race-invite-chenghai-2026/index.html": "f77d4eb18fd11afa6eda9504b1d6dacd3a4ce15d244eab6396a3127a3bf37bd3",
+    "en/blogs/新聞/ebike-shame-180-days/index.html": "0280985f31c576a8f12999928ae323fc304ca5fc15a58a50c4872ef157c0cb38",
+    "en/blogs/新聞/founder-thinking-no1-vapor-hongqilafu-tasha/index.html": "df06b86ae7f9c250e7bae55c5228e7ca98d3495cdb5561ef452963b9f5ba2e63",
+    "en/blogs/新聞/founder-thinking-no2-bike-shops-decline/index.html": "9f20134641fff08500c0d1054011e4c9403a76c5d43b339961a50b84b2ea5bc3",
+    "en/blogs/新聞/founder-thinking-no3-three-years-on-the-edge/index.html": "f910ce4d70f6fb5f92907bb98168eb6f5a672c5aefb674a382106c721e57ee5b",
+    "en/blogs/新聞/index.html": "62fda3241cdf1241120af0a2fc3504354d412983011ffa6db105c5b994cc2e35",
+    "en/blogs/新聞/qdh-road-race-2025-vapor-super-light-test-ride/index.html": "0f7b245be3072a011bcf2b21325a0b6dbe7bf73fee61e1a03d5c3d83ad37bd7b",
+    "en/blogs/新聞/shanghai-bike-show-150k-domestic-brands/index.html": "da4c0d2ed303ccf008de42822030b2c0a2fa467663be48652dd2c5cd52e50010",
+    "en/blogs/新聞/vapor-longjing-ebike-training/index.html": "152cb6fbf5bd6fc329912d48e0296d4f8c2bc90a1da97b6c0fc89c7b41080ae2",
+    "en/blogs/新聞/vapor-super-light-2026-faq-weight-range-trade-in/index.html": "eedc1b6f5458b18b5b028d3182a80f237b867082024d5dd1e5ed59e5fbb2da2d",
+    "en/blogs/新聞/vapor-super-light-carbon-ebike-official-release/index.html": "82b6987e4e0d4c5087955aaa3242d808819d2a72d21f199768a4c870dbbff253",
+    "en/blogs/新聞/weixin-2026-products/index.html": "5518ba6564955955f7e655b24de8be8052fb19fde6e57ca9161d64f461f52a19",
+    "en/blogs/新聞/weixin-618-nomad-sale/index.html": "4145578180a301a82d7e4baef56c892c8b1d3ac64cc35ab58fa30e4132858ab2",
+    "en/blogs/新聞/weixin-ai-native-manufacturing-recruiting/index.html": "ed6ef6c4e261068e46baf30acaa268dc90af5de6acff4fee4940767eb080f432",
+    "en/blogs/新聞/为什么vapor是骑起来像公路车的电助力/index.html": "5700edcdf6a043c5385323b710c8032dd94d03aebc51efa870752e24f9fc04ab",
+    "en/index.html": "843cee567a6ed6c278b03a05df5bf1a44146d2dec82171b5fd5e1ca475de79fa",
+    "en/pages/dynamic-gallery/index.html": "da6280f44516dcbd12a730133f57440a18d7150a6365703d7821706e940a31b3",
+    "en/pages/illusion/index.html": "7ce776fe5e84dc9ce209e951bacc2a5c90cc0a0c7cab24c8f92e82ed590027c5",
+    "en/products/nomad/index.html": "c0becd3c0701b54c20e6d7e54e7646bb6bb4d4dd3d7d4984b35ce461ad487320",
+    "en/products/oi/index.html": "1242dca61f3ab6fc0f0100f4667c8755bc131de792a926f57f4c82bd46ed4a4d",
+    "en/products/vapor/index.html": "84c278348dc5b700d45c54d2e67a3c716382ea154c47fdc5245c32b6f44dff4d",
+    "index.html": "399800c0a7e0409f89343bb4c2f5383a671ad5bd15022b52c3ff2fe898cd8e5a",
+    "legacy-unavailable.html": "5cea8b95c1251d5f587888d754ce9f3de136f344b1c54f041ce2af15850e85d7",
+    "pages/dynamic-gallery/index.html": "2994d5c554666b03b16985c16fdfccf9eb9ae0d7258b96ffb6b699a4e250844c",
+    "pages/illusion/index.html": "daeabc89921e4690170945e6275f83f1bc529b3c8bf6aefa91f13ed516bb675f",
+    "products/index.html": "25e95c97950065a40a2bc3e88801fa407ea5a5b76ce4d47e71a76bb6975392c7",
+    "products/nomad/index.html": "2d1e968d14fe412964d6aeb5c145ac1e03c0be54c7af81a7de532ba474cf8e74",
+    "products/oi/index.html": "3015dc1b35b40d9e90ea05242d977df45d3b107be8e64cb8d5eccf82e2a4ead6",
+    "products/vapor/index.html": "5afc0deae66d881ba833a671a1d365f62ee5f1cd3025cd1e2a6bfd58834a6bf6",
+    "robots.txt": "e3d08adbfcace8c7f6eb57f34d2f2cccf5481c41d34ad5c0b8b7b989a18770f5",
+    "site-index/index.html": "9bd33c2c0d60e8ca78316db5f582db418e13a4af736ea15c1aca0a1409904b36",
+    "sitemap.xml": "90b26e033abb5b33e2775d4d9a23d635c7f7875709c7b09fc5e743a67cb81b62"
+  },
+  "pageGuards": {
+    "404.html": {
+      "canonical": [
+        "https://cosmosebike.com/404.html"
+      ],
+      "scripts": [],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": false
+    },
+    "about/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/about/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [
+        "index, follow"
+      ],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "analytics-privacy/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/analytics-privacy/"
+      ],
+      "scripts": [],
+      "google": [],
+      "robots": [
+        "noindex,follow"
+      ],
+      "icp": [],
+      "privacyLink": false
+    },
+    "articles/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/articles/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [
+        "index, follow"
+      ],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/contact/dealer-policy/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/contact/dealer-policy/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/contact/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/contact/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/contact/purchase-channels/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/contact/purchase-channels/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/about-cosmos-e-bike/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/about-cosmos-e-bike/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/chenghai-ebike-race-2026-start/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/chenghai-ebike-race-2026-start/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/chenghongning-ten-years-3000w-ebike-review/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/chenghongning-ten-years-3000w-ebike-review/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/cosmosworks-carbon-bike-oi-launch/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/cosmosworks-carbon-bike-oi-launch/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/cosmosworks-carbon-gravel-bike-oi-preorder/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/cosmosworks-carbon-gravel-bike-oi-preorder/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/cosmosworks-ebike-2025-spring-recruiting/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/cosmosworks-ebike-2025-spring-recruiting/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/cosmosworks-ebike-europe-germany-stock/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/cosmosworks-ebike-europe-germany-stock/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/cosmosworks-ebike-shanghai-bike-show-2026-invite/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/cosmosworks-ebike-shanghai-bike-show-2026-invite/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/cosmosworks-ebike-three-years-strength/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/cosmosworks-ebike-three-years-strength/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/east-china-linhai-gravel-ebike-race/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/east-china-linhai-gravel-ebike-race/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/ebike-race-invite-chenghai-2026/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/ebike-race-invite-chenghai-2026/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/ebike-shame-180-days/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/ebike-shame-180-days/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/founder-thinking-no1-vapor-hongqilafu-tasha/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/founder-thinking-no1-vapor-hongqilafu-tasha/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/founder-thinking-no2-bike-shops-decline/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/founder-thinking-no2-bike-shops-decline/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/founder-thinking-no3-three-years-on-the-edge/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/founder-thinking-no3-three-years-on-the-edge/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/qdh-road-race-2025-vapor-super-light-test-ride/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/qdh-road-race-2025-vapor-super-light-test-ride/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/shanghai-bike-show-150k-domestic-brands/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/shanghai-bike-show-150k-domestic-brands/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/vapor-longjing-ebike-training/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/vapor-longjing-ebike-training/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/vapor-super-light-2026-faq-weight-range-trade-in/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/vapor-super-light-2026-faq-weight-range-trade-in/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/vapor-super-light-carbon-ebike-official-release/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/vapor-super-light-carbon-ebike-official-release/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/weixin-2026-products/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/weixin-2026-products/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/weixin-618-nomad-sale/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/weixin-618-nomad-sale/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/weixin-ai-native-manufacturing-recruiting/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/weixin-ai-native-manufacturing-recruiting/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "blogs/新聞/为什么vapor是骑起来像公路车的电助力/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/%E4%B8%BA%E4%BB%80%E4%B9%88vapor%E6%98%AF%E9%AA%91%E8%B5%B7%E6%9D%A5%E5%83%8F%E5%85%AC%E8%B7%AF%E8%BD%A6%E7%9A%84%E7%94%B5%E5%8A%A9%E5%8A%9B/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/articles/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/articles/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [
+        "index, follow"
+      ],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/contact/dealer-policy/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/contact/dealer-policy/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/contact/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/contact/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/contact/purchase-channels/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/contact/purchase-channels/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/about-cosmos-e-bike/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/about-cosmos-e-bike/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/chenghai-ebike-race-2026-start/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/chenghai-ebike-race-2026-start/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/chenghongning-ten-years-3000w-ebike-review/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/chenghongning-ten-years-3000w-ebike-review/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/cosmosworks-carbon-bike-oi-launch/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/cosmosworks-carbon-bike-oi-launch/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/cosmosworks-carbon-gravel-bike-oi-preorder/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/cosmosworks-carbon-gravel-bike-oi-preorder/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/cosmosworks-ebike-2025-spring-recruiting/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/cosmosworks-ebike-2025-spring-recruiting/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/cosmosworks-ebike-europe-germany-stock/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/cosmosworks-ebike-europe-germany-stock/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/cosmosworks-ebike-shanghai-bike-show-2026-invite/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/cosmosworks-ebike-shanghai-bike-show-2026-invite/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/cosmosworks-ebike-three-years-strength/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/cosmosworks-ebike-three-years-strength/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/east-china-linhai-gravel-ebike-race/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/east-china-linhai-gravel-ebike-race/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/ebike-race-invite-chenghai-2026/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/ebike-race-invite-chenghai-2026/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/ebike-shame-180-days/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/ebike-shame-180-days/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/founder-thinking-no1-vapor-hongqilafu-tasha/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/founder-thinking-no1-vapor-hongqilafu-tasha/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/founder-thinking-no2-bike-shops-decline/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/founder-thinking-no2-bike-shops-decline/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/founder-thinking-no3-three-years-on-the-edge/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/founder-thinking-no3-three-years-on-the-edge/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/qdh-road-race-2025-vapor-super-light-test-ride/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/qdh-road-race-2025-vapor-super-light-test-ride/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/shanghai-bike-show-150k-domestic-brands/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/shanghai-bike-show-150k-domestic-brands/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/vapor-longjing-ebike-training/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/vapor-longjing-ebike-training/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/vapor-super-light-2026-faq-weight-range-trade-in/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/vapor-super-light-2026-faq-weight-range-trade-in/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/vapor-super-light-carbon-ebike-official-release/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/vapor-super-light-carbon-ebike-official-release/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/weixin-2026-products/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/weixin-2026-products/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/weixin-618-nomad-sale/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/weixin-618-nomad-sale/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/weixin-ai-native-manufacturing-recruiting/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/weixin-ai-native-manufacturing-recruiting/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/blogs/新聞/为什么vapor是骑起来像公路车的电助力/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/%E4%B8%BA%E4%BB%80%E4%B9%88vapor%E6%98%AF%E9%AA%91%E8%B5%B7%E6%9D%A5%E5%83%8F%E5%85%AC%E8%B7%AF%E8%BD%A6%E7%9A%84%E7%94%B5%E5%8A%A9%E5%8A%9B/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [
+        "index, follow"
+      ],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/pages/dynamic-gallery/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/pages/dynamic-gallery/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/pages/illusion/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/pages/illusion/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/products/nomad/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/products/nomad/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [
+        "index, follow"
+      ],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/products/oi/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/products/oi/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [
+        "index, follow"
+      ],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "en/products/vapor/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/en/products/vapor/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [
+        "index, follow"
+      ],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "index.html": {
+      "canonical": [
+        "https://cosmosebike.com/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [
+        "qHgyoc1xFCsyUPTpohy3Jk9ZMwj7TOscvb_i4WX44UU"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "legacy-unavailable.html": {
+      "canonical": [
+        "https://cosmosebike.com/legacy-unavailable.html"
+      ],
+      "scripts": [],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": false
+    },
+    "pages/dynamic-gallery/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/pages/dynamic-gallery/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "pages/illusion/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/pages/illusion/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "products/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/products/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [
+        "index, follow"
+      ],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "products/nomad/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/products/nomad/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [
+        "index, follow"
+      ],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "products/oi/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/products/oi/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [
+        "index, follow"
+      ],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "products/vapor/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/products/vapor/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [
+        "index, follow"
+      ],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    },
+    "site-index/index.html": {
+      "canonical": [
+        "https://cosmosebike.com/site-index/"
+      ],
+      "scripts": [
+        {
+          "defer": null,
+          "src": "/cosmos-metrics.js",
+          "data-cosmos-id": "420d6c79-e56e-413c-af86-231d7c8f3c70",
+          "data-cosmos-qa-id": "4d2210ee-ab11-4992-8c25-e6be51e2c9bc"
+        }
+      ],
+      "google": [],
+      "robots": [
+        "index, follow"
+      ],
+      "icp": [
+        "浙ICP备2023052659号-4"
+      ],
+      "privacyLink": true
+    }
+  },
+  "sitemapUrls": [
+    "https://cosmosebike.com/",
+    "https://cosmosebike.com/products/",
+    "https://cosmosebike.com/about/",
+    "https://cosmosebike.com/site-index/",
+    "https://cosmosebike.com/en/",
+    "https://cosmosebike.com/en/articles/",
+    "https://cosmosebike.com/en/products/vapor/",
+    "https://cosmosebike.com/en/products/nomad/",
+    "https://cosmosebike.com/en/products/oi/",
+    "https://cosmosebike.com/products/vapor/",
+    "https://cosmosebike.com/products/nomad/",
+    "https://cosmosebike.com/products/oi/",
+    "https://cosmosebike.com/articles/",
+    "https://cosmosebike.com/pages/illusion/",
+    "https://cosmosebike.com/pages/dynamic-gallery/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/",
+    "https://cosmosebike.com/blogs/contact/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/%E4%B8%BA%E4%BB%80%E4%B9%88vapor%E6%98%AF%E9%AA%91%E8%B5%B7%E6%9D%A5%E5%83%8F%E5%85%AC%E8%B7%AF%E8%BD%A6%E7%9A%84%E7%94%B5%E5%8A%A9%E5%8A%9B/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/about-cosmos-e-bike/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/vapor-longjing-ebike-training/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/ebike-shame-180-days/",
+    "https://cosmosebike.com/blogs/contact/purchase-channels/",
+    "https://cosmosebike.com/blogs/contact/dealer-policy/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/cosmosworks-ebike-europe-germany-stock/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/founder-thinking-no3-three-years-on-the-edge/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/cosmosworks-ebike-2025-spring-recruiting/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/founder-thinking-no2-bike-shops-decline/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/founder-thinking-no1-vapor-hongqilafu-tasha/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/cosmosworks-ebike-three-years-strength/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/chenghai-ebike-race-2026-start/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/shanghai-bike-show-150k-domestic-brands/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/ebike-race-invite-chenghai-2026/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/weixin-ai-native-manufacturing-recruiting/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/cosmosworks-ebike-shanghai-bike-show-2026-invite/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/cosmosworks-carbon-bike-oi-launch/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/chenghongning-ten-years-3000w-ebike-review/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/cosmosworks-carbon-gravel-bike-oi-preorder/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/east-china-linhai-gravel-ebike-race/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/vapor-super-light-2026-faq-weight-range-trade-in/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/vapor-super-light-carbon-ebike-official-release/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/qdh-road-race-2025-vapor-super-light-test-ride/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/weixin-618-nomad-sale/",
+    "https://cosmosebike.com/blogs/%E6%96%B0%E8%81%9E/weixin-2026-products/",
+    "https://cosmosebike.com/en/pages/illusion/",
+    "https://cosmosebike.com/en/pages/dynamic-gallery/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/",
+    "https://cosmosebike.com/en/blogs/contact/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/%E4%B8%BA%E4%BB%80%E4%B9%88vapor%E6%98%AF%E9%AA%91%E8%B5%B7%E6%9D%A5%E5%83%8F%E5%85%AC%E8%B7%AF%E8%BD%A6%E7%9A%84%E7%94%B5%E5%8A%A9%E5%8A%9B/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/about-cosmos-e-bike/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/vapor-longjing-ebike-training/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/ebike-shame-180-days/",
+    "https://cosmosebike.com/en/blogs/contact/purchase-channels/",
+    "https://cosmosebike.com/en/blogs/contact/dealer-policy/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/cosmosworks-ebike-europe-germany-stock/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/founder-thinking-no3-three-years-on-the-edge/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/cosmosworks-ebike-2025-spring-recruiting/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/founder-thinking-no2-bike-shops-decline/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/founder-thinking-no1-vapor-hongqilafu-tasha/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/cosmosworks-ebike-three-years-strength/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/chenghai-ebike-race-2026-start/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/shanghai-bike-show-150k-domestic-brands/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/ebike-race-invite-chenghai-2026/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/weixin-ai-native-manufacturing-recruiting/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/cosmosworks-ebike-shanghai-bike-show-2026-invite/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/cosmosworks-carbon-bike-oi-launch/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/chenghongning-ten-years-3000w-ebike-review/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/cosmosworks-carbon-gravel-bike-oi-preorder/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/east-china-linhai-gravel-ebike-race/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/vapor-super-light-2026-faq-weight-range-trade-in/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/vapor-super-light-carbon-ebike-official-release/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/qdh-road-race-2025-vapor-super-light-test-ride/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/weixin-618-nomad-sale/",
+    "https://cosmosebike.com/en/blogs/%E6%96%B0%E8%81%9E/weixin-2026-products/"
+  ]
+}

@@ -1,0 +1,24 @@
+# Shared repository is deliberately limited to the maintained production site.
+/*
+!/.gitignore
+!/.gitattributes
+!/AGENTS.md
+!/README.md
+!/website/
+!/maintenance/
+!/docs/
+!/.github/
+/docs/*
+!/docs/官网共同维护.md
+!/docs/历史项目入口_20261020.md
+/maintenance/baseline/
+/maintenance/.private/
+/maintenance/output/
+/maintenance/evidence/*
+!/maintenance/evidence/original-production.json
+!/maintenance/evidence/acceptance.json
+**/__pycache__/
+**/.DS_Store
+**/*.pyc
+**/.env
+**/.env.*

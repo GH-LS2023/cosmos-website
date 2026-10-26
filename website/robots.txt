@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cosmosebike.com/sitemap.xml
