@@ -4,4 +4,3 @@ website/** -text
 *.yml text eol=lf
 *.md text eol=lf
 *.json text eol=lf
-website/** -text

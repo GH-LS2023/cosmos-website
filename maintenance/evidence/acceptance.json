@@ -1,0 +1,53 @@
+{
+  "verifiedAt": "2026-10-26T21:15:37.591962+08:00",
+  "sourceAdoption": {
+    "originalServerFiles": 412,
+    "contentFiles": 411,
+    "sitemapPages": 73,
+    "allOriginalHashesMatch": true,
+    "originalReleasePreserved": true
+  },
+  "tests": {
+    "publicationSafeguards": 7,
+    "independentGitCloneCheck": true,
+    "independentGitCloneBuild": true
+  },
+  "initialPublication": {
+    "gitCommit": "bf499286ca4fcb0cd42aa2f810732f6f20d2f3f5",
+    "releaseId": "gh-bf499286ca4f-40328361272-1",
+    "contentSha256": "d79f16444bbbddc61d0df8af07448cc9aa7e78139f0357ae793c40cf79e295de",
+    "changedFiles": [],
+    "publicVerifiedFiles": 86,
+    "activated": true,
+    "workflowUrl": "https://github.com/GH-LS2023/cosmos-website/actions/runs/40328361272"
+  },
+  "singlePageDeltaPublication": {
+    "gitCommit": "3b57c5b48ddbc1197586668081884218e2bdadb8",
+    "releaseId": "gh-3b57c5b48ddb-40328639584-1",
+    "contentSha256": "f9385650b3b845d06c39eca98e4cc8c7db664c61a1b00982c5e3f2dcfb05a1f5",
+    "changedFiles": [
+      "index.html"
+    ],
+    "publicVerifiedFiles": 86,
+    "activated": true,
+    "workflowUrl": "https://github.com/GH-LS2023/cosmos-website/actions/runs/40328639584"
+  },
+  "actualRollback": {
+    "verified": true,
+    "restoredGitCommit": "bf499286ca4fcb0cd42aa2f810732f6f20d2f3f5",
+    "restoredContentSha256": "d79f16444bbbddc61d0df8af07448cc9aa7e78139f0357ae793c40cf79e295de"
+  },
+  "nginxConfigurationsUnchanged": true,
+  "collaboration": {
+    "repositoryVisibility": "PRIVATE",
+    "invitee": "hongningcheng",
+    "permission": "write",
+    "invitationStatus": "pending acceptance as of this record"
+  },
+  "remainingRecipientSteps": [
+    "Accept GitHub invitation",
+    "Authenticate own GitHub account on recipient Mac",
+    "Open project in own Codex and sync latest main"
+  ],
+  "note": "The invisible acceptance comment was reverted before final delivery. Final publication is independently recorded in the GitHub Actions run for the delivery commit."
+}
