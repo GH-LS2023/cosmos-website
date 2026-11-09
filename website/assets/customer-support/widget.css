@@ -82,19 +82,9 @@
   opacity: 1;
 }
 
-.customer-support__title,
 .customer-support__hint {
   margin: 0;
   text-align: center;
-}
-
-.customer-support__title {
-  font-size: 16px;
-  font-weight: 650;
-  line-height: 1.4;
-}
-
-.customer-support__hint {
   color: var(--muted, #aeb5bd);
   font-size: 13px;
   line-height: 1.5;
