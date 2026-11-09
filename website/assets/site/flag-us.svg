@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 130">
+  <defs>
+    <clipPath id="badge"><circle cx="65" cy="65" r="62.4"/></clipPath>
+    <path id="star" d="M0-3 .674-.927 2.853-.927 1.09.354 1.763 2.427 0 1.146-1.763 2.427-1.09.354-2.853-.927-.674-.927Z"/>
+    <g id="six">
+      <use href="#star" x="28"/><use href="#star" x="36"/><use href="#star" x="44"/>
+      <use href="#star" x="52"/><use href="#star" x="60"/><use href="#star" x="68"/>
+    </g>
+    <g id="five">
+      <use href="#star" x="32"/><use href="#star" x="40"/><use href="#star" x="48"/>
+      <use href="#star" x="56"/><use href="#star" x="64"/>
+    </g>
+  </defs>
+  <g clip-path="url(#badge)">
+    <path fill="#fff" d="M0 0h130v130H0z"/>
+    <path stroke="#b31942" stroke-width="10" d="M0 5h130M0 25h130M0 45h130M0 65h130M0 85h130M0 105h130M0 125h130"/>
+    <path fill="#0a3161" d="M0 0h75v70H0z"/>
+    <g fill="#fff">
+      <use href="#six" y="21"/><use href="#five" y="26.5"/><use href="#six" y="32"/>
+      <use href="#five" y="37.5"/><use href="#six" y="43"/><use href="#five" y="48.5"/>
+      <use href="#six" y="54"/><use href="#five" y="59.5"/><use href="#six" y="65"/>
+    </g>
+  </g>
+  <circle cx="65" cy="65" r="60.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.6"/>
+</svg>
