@@ -11,6 +11,7 @@
 /docs/*
 !/docs/官网共同维护.md
 !/docs/历史项目入口_20261020.md
+!/docs/官网进度记录.md
 /maintenance/baseline/
 /maintenance/.private/
 /maintenance/output/

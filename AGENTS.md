@@ -32,6 +32,8 @@ GitHub 拒绝推送时重新同步并整合两个人的修改；不覆盖他人�
 
 ## 环境与交接
 
+接手官网任务时先看 [官网进度记录](docs/官网进度记录.md)，再用 Git 和公网核对相关状态。重要改动在同一份记录追加日期、需求、覆盖范围、提交、验收结果和待核事项。区分本地预览、已发布与已验收，核对公网后再标记上线。
+
 本地需要 Git、Python 3.9+；GitHub CLI 用于本人登录和查看 Actions。没有 Python 依赖包，不需要 Node、npm、Figma 插件或 OpenAI API Key。首次接入见 `maintenance/开始使用.md`；共享包用 `python3 maintenance/site.py bundle` 生成。
 
 只在必要时请求用户完成本人 GitHub 登录、接受邀请等身份验证。不要请求或复制另一个人的登录令牌。
