@@ -15,7 +15,9 @@
 .about-story .about-story__body{gap:clamp(64px,8vw,112px)}
 .about-story .about-story__section,.about-story .story-portrait{gap:clamp(24px,3vw,40px)}
 .about-story .story-portrait{display:flex;flex-direction:column;align-items:center}
-.story-portrait .about-story__media{width:min(100%,496px)}
+.story-portrait .about-story__media{width:100%}
+.about-story .story-portrait img[src$="/everest.webp"]{aspect-ratio:4/3;object-fit:cover;object-position:50% 76%}
+.about-story .story-portrait img[src$="/two-riders.jpg"]{aspect-ratio:16/9;object-fit:cover;object-position:50% 63%}
 .about-story .about-story__copy{width:100%;gap:1em;text-align:left}
 .about-story__copy strong{font-weight:700;color:#fff}
 .about-story__copy p{line-break:strict;text-wrap:pretty}
