@@ -1,0 +1,19 @@
+.bike-guide{padding-bottom:56px;font-size:15px;line-height:1.6}
+.bike-guide h2{font-size:clamp(24px,2.3vw,36px);letter-spacing:-.025em;margin:0 0 22px}
+.guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,56px)}
+.guide-grid article{border-top:2px solid;padding:18px 0 12px}
+.guide-grid h3{font-size:clamp(20px,1.8vw,28px);margin:0}
+.guide-grid a{display:flex;align-items:center;justify-content:space-between;color:inherit}
+.guide-grid a:hover{text-decoration:underline}
+.guide-grid p{margin:6px 0 18px;min-height:3.2em}
+.guide-grid dl{margin:0}
+.guide-grid dl div{border-top:1px solid #8886;padding:11px 0;display:grid;grid-template-columns:5em 1fr;gap:12px}
+.guide-grid dt{color:var(--muted)}
+.guide-grid dd{margin:0}
+.guide-grid dl div:nth-child(4){min-height:calc(4.8em + 23px)}
+.guide-grid dl div:last-child dd{font-weight:650}
+.bike-guide>p,.bike-guide details{font-size:14px;color:var(--muted);margin:8px 0}
+.bike-guide summary{cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1000px){.guide-grid{grid-template-columns:1fr}.guide-grid p,.guide-grid dl div:nth-child(4){min-height:0}.bike-guide{padding-right:50px}.guide-grid p{margin-bottom:12px}}
+.guide-grid dd,.guide-grid p{text-wrap:pretty}
+@media(max-width:600px){.guide-grid dl div{grid-template-columns:5em 1fr;gap:8px;font-size:14px}}
