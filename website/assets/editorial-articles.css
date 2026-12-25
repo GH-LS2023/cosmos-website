@@ -36,3 +36,8 @@
   .article-pager{grid-template-columns:1fr}
   .article-pager .pager-next{text-align:left}
 }
+
+.article-prose .article-figure{margin:40px 0;text-align:center}
+.article-prose .article-figure img{display:block;width:100%;height:auto;border-radius:4px;margin:0 auto;background:#101419}
+.article-prose .article-figure.is-portrait img{max-width:540px}
+.article-prose .article-figure figcaption{margin-top:12px;color:#8f98a3;font-size:14px;line-height:1.6;text-align:center}
