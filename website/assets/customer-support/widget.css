@@ -1,143 +1,27 @@
-.customer-support {
-  --support-size: 54px;
-  --support-gap: 12px;
-  --support-edge: max(16px, env(safe-area-inset-right));
-  position: fixed;
-  z-index: 25;
-  top: 50%;
-  right: var(--support-edge);
-  transform: translateY(-50%);
+/* WeChat contact: a labelled button that opens the product manager's QR code. */
+.wxw{position:fixed;z-index:44;right:max(20px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));font-family:inherit;color:#0f1012;line-height:1.5}
+.wxw *{box-sizing:border-box}
+.wxw.is-open{z-index:60}
+.wxw__btn{display:flex;align-items:center;gap:10px;height:54px;padding:0 22px 0 16px;border:0;border-radius:999px;background:#fff;color:#0f1012;font:inherit;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 0 0 1px #0f101214,0 10px 30px #0006;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.wxw__btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #0f101214,0 16px 38px #0007}
+.wxw__btn:focus-visible,.wxw__card :focus-visible{outline:3px solid #07a35a;outline-offset:3px}
+.wxw__btn svg{width:28px;height:28px;color:#07b35f}
+.wxw__card{position:absolute;right:0;bottom:calc(100% + 14px);width:292px;padding:24px 24px 22px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px #0f101214,0 24px 64px #0008;text-align:center;visibility:hidden;opacity:0;transform:translateY(12px) scale(.98);transform-origin:100% 100%;transition:opacity .22s,transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .3s}
+.wxw.is-open .wxw__card{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.wxw__card::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px}
+.wxw__card b{display:block;font-size:19px;font-weight:600}
+.wxw__card p{margin:4px 0 0;color:#5b5f64;font-size:14px}
+.wxw__card img{display:block;width:220px;height:220px;margin:10px auto 4px;image-rendering:pixelated}
+.wxw__save{display:none;align-items:center;justify-content:center;height:46px;margin-top:10px;border-radius:999px;background:#0f1012;color:#fff;font-size:15px;font-weight:500;text-decoration:none}
+.wxw__x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;color:#5b5f64;font-size:24px;line-height:1;cursor:pointer}
+@media(max-width:760px){
+  .wxw{right:16px;bottom:max(18px,env(safe-area-inset-bottom))}
+  .wxw__btn{height:48px;padding:0 18px 0 13px;font-size:15px}
+  .wxw__btn svg{width:25px;height:25px}
+  .wxw__card{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));width:auto}
+  .wxw__card img{width:236px;height:236px}
+  .wxw__save{display:flex}
+  .bar-on .wxw__btn{visibility:hidden;opacity:0}
 }
-
-.customer-support__button {
-  display: block;
-  box-sizing: border-box;
-  width: var(--support-size);
-  height: var(--support-size);
-  padding: 0;
-  border: 1px solid #ffffff4d;
-  border-radius: 50%;
-  background: #000;
-  box-shadow: 0 4px 16px #0005;
-  cursor: pointer;
-}
-
-.customer-support__button img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 0;
-}
-
-.customer-support__button[aria-expanded="true"] {
-  border-color: #ffffffa6;
-}
-
-.customer-support__button:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
-}
-
-.customer-support__panel {
-  position: absolute;
-  top: 50%;
-  right: calc(100% + var(--support-gap));
-  transform: translateY(-50%);
-  width: min(224px, calc(100vw - var(--support-size) - var(--support-gap) - var(--support-edge) - 12px));
-  visibility: hidden;
-  pointer-events: none;
-  filter: drop-shadow(0 12px 24px #0006);
-}
-
-/* Keep the panel open across the gap between the image and the trigger. */
-.customer-support__panel::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 100%;
-  width: var(--support-gap);
-}
-
-.customer-support__surface {
-  box-sizing: border-box;
-  display: grid;
-  justify-items: center;
-  gap: 9px;
-  padding: 15px 16px 16px;
-  color: inherit;
-  background: var(--surface, #101419);
-  border: 1px solid var(--line, #ffffff24);
-  border-radius: 16px;
-  clip-path: inset(40% 0 40% 100% round 16px);
-  opacity: 0;
-}
-
-.customer-support__button[aria-expanded="true"] + .customer-support__panel {
-  visibility: visible;
-  pointer-events: auto;
-}
-
-.customer-support__button[aria-expanded="true"] + .customer-support__panel .customer-support__surface {
-  clip-path: inset(0 0 0 0 round 16px);
-  opacity: 1;
-}
-
-.customer-support__hint {
-  margin: 0;
-  text-align: center;
-  color: var(--muted, #aeb5bd);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-/* Match Figma: 53 px padding and 50 px corner radius in the 608 px QR frame. */
-.customer-support__qr {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  width: min(184px, 100%, max(96px, calc(100vh - 112px)));
-  background: #000;
-  border-radius: 8.22%;
-}
-
-.customer-support__qr img {
-  display: block;
-  width: 82.57%;
-  height: auto;
-  margin: 0;
-}
-
-@media (max-width: 600px) {
-  .customer-support {
-    --support-size: 48px;
-    --support-gap: 9px;
-    --support-edge: max(10px, env(safe-area-inset-right));
-  }
-
-  .customer-support__panel {
-    max-width: 204px;
-  }
-
-  .customer-support__qr {
-    width: min(164px, 100%, max(96px, calc(100vh - 112px)));
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .customer-support__panel {
-    transition: visibility 0s linear 220ms;
-  }
-
-  .customer-support__surface {
-    transition: clip-path 220ms cubic-bezier(.45, 0, .65, 1), opacity 170ms ease 35ms;
-  }
-
-  .customer-support__button[aria-expanded="true"] + .customer-support__panel {
-    transition-delay: 0s;
-  }
-
-  .customer-support__button[aria-expanded="true"] + .customer-support__panel .customer-support__surface {
-    transition: clip-path 420ms cubic-bezier(.2, .75, .22, 1), opacity 160ms ease;
-  }
-}
+@media(prefers-reduced-motion:reduce){.wxw *{transition:none!important}}
+@media print{.wxw{display:none}}
