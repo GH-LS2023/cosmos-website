@@ -8,7 +8,7 @@
   <meta name="robots" content="index, follow">
   <link rel="icon" href="/assets/figma/brand-logo.svg">
   <link rel="canonical" href="https://cosmosebike.com/configurator/">
-  <link rel="stylesheet" href="/configurator/configurator.css?v=2">
+  <link rel="stylesheet" href="/configurator/configurator.css?v=3">
   <script defer src="/cosmos-metrics.js" data-cosmos-id="420d6c79-e56e-413c-af86-231d7c8f3c70" data-cosmos-qa-id="4d2210ee-ab11-4992-8c25-e6be51e2c9bc"></script>
 </head>
 <body>
@@ -226,8 +226,8 @@
           <section class="cfg-step" id="step-drivetrain" aria-labelledby="step-3-title">
             <div class="cfg-step__head">
               <span class="cfg-step__num">03</span>
-              <h2 class="cfg-step__title" id="step-3-title">选轮组、外胎与曲柄</h2>
-              <span class="cfg-step__hint">实时同步 3D 造型</span>
+              <h2 class="cfg-step__title" id="step-3-title">轮组、外胎与曲柄预览</h2>
+              <span class="cfg-step__hint">已按当前版本默认匹配，可自由预览搭配</span>
             </div>
 
             <div class="cfg-frame-only-note" id="frame-only-note" hidden>
@@ -400,6 +400,15 @@
                 <strong id="geo-stack">554mm</strong>
               </div>
             </div>
+
+            <!-- Dedicated Per-Bike Geometry Schematic -->
+            <div class="cfg-geo-diagram" id="geo-diagram-box">
+              <div class="cfg-geo-diagram__hd">
+                <span id="geo-diagram-title">VAPOR Super Light 车架几何示意图</span>
+                <small>单位：mm / °</small>
+              </div>
+              <div class="cfg-geo-diagram__stage" id="geo-diagram-stage"></div>
+            </div>
             <p class="cfg-inline-note" id="geo-note">身高适配最终以淘宝现行商品页为准；骑行姿势偏好（激进/舒适）可联系产品经理确认尺码。</p>
           </section>
 
@@ -513,6 +522,6 @@
   <!-- Subtle Copy Toast -->
   <div class="cfg-toast" id="cfg-toast" role="status" aria-live="polite" hidden></div>
 
-  <script defer src="/configurator/configurator.js?v=2"></script>
+  <script defer src="/configurator/configurator.js?v=3"></script>
 </body>
 </html>

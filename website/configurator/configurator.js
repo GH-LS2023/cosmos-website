@@ -809,6 +809,26 @@
     });
   };
 
+  StudioBridge.prototype.supportsBarSwitch = function () {
+    var win = this._win();
+    var doc = this._doc();
+    return !!(win && typeof win.setBar58 === "function") || !!(doc && doc.querySelector('[data-bar="flat"]'));
+  };
+
+  StudioBridge.prototype.setBarType = function (barType) {
+    if (barType !== "drop" && barType !== "flat") return;
+    this.enqueue(function (doc, win) {
+      if (win && typeof win.setBar58 === "function") {
+        win.setBar58(barType);
+        return;
+      }
+      if (doc) {
+        var btn = doc.querySelector('[data-bar="' + barType + '"]');
+        if (btn && btn.getAttribute("aria-pressed") !== "true") btn.click();
+      }
+    });
+  };
+
   StudioBridge.prototype.switchBike = function (bikeId, onSettled) {
     var self = this;
     var bike = BIKES[bikeId];
@@ -1086,12 +1106,36 @@
     }
   }
 
+  var GEO_DIAGRAMS = {
+    vapor: {
+      title: "VAPOR Super Light 车架几何示意图",
+      html: '<svg viewBox="0 0 640 390" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VAPOR Super Light 车架几何尺寸标注示意图"><defs><pattern id="cfg-vg" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#ffffff" stroke-opacity=".045" stroke-width="1"/></pattern><marker id="cfg-va" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5L7 4L1 6.5" stroke="#a1a1a6" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="cfg-vh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5L7 4L1 6.5" stroke="#f5f5f7" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="640" height="390" rx="8" fill="#0a0b0d"/><rect width="640" height="390" rx="8" fill="url(#cfg-vg)"/><g stroke="#ffffff" stroke-opacity=".16" stroke-width="1.5"><circle cx="158" cy="252" r="92" stroke-dasharray="4 4"/><circle cx="158" cy="252" r="76" stroke-opacity=".08"/><circle cx="486" cy="252" r="92" stroke-dasharray="4 4"/><circle cx="486" cy="252" r="76" stroke-opacity=".08"/></g><line x1="56" y1="252" x2="586" y2="252" stroke="#ffffff" stroke-opacity=".1" stroke-dasharray="3 5"/><g stroke="#ffffff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="252" y1="126" x2="236" y2="76"/><path d="M206 76H264C268 76 270 72 262 70L226 70C214 70 206 72 206 76Z" fill="#ffffff" fill-opacity=".08"/><path d="M414 112L409 98H456C472 98 480 108 476 122C473 132 464 138 450 138H438"/></g><g stroke="#f5f5f7" stroke-linecap="round" stroke-linejoin="round"><line x1="158" y1="252" x2="296" y2="274" stroke-width="3.2"/><line x1="158" y1="252" x2="259" y2="150" stroke-width="2.4"/><line x1="296" y1="274" x2="252" y2="126" stroke-width="4.2"/><line x1="256" y1="138" x2="417" y2="120" stroke-width="3.6"/><line x1="296" y1="274" x2="424" y2="146" stroke-width="5.6"/><line x1="414" y1="112" x2="428" y2="152" stroke-width="5.2"/><path d="M428 152L464 216L486 252" stroke-width="3.4"/></g><circle cx="158" cy="252" r="4.5" fill="#0a0b0d" stroke="#f5f5f7" stroke-width="2"/><circle cx="486" cy="252" r="4.5" fill="#0a0b0d" stroke="#f5f5f7" stroke-width="2"/><circle cx="296" cy="274" r="14" fill="#14161a" stroke="#f5f5f7" stroke-width="2"/><circle cx="296" cy="274" r="4" fill="#f5f5f7"/><g stroke="#f5f5f7" stroke-width="1.25"><line x1="296" y1="256" x2="296" y2="115" marker-start="url(#cfg-vh)" marker-end="url(#cfg-vh)"/><line x1="299" y1="112" x2="411" y2="112" marker-start="url(#cfg-vh)" marker-end="url(#cfg-vh)"/></g><g stroke="#a1a1a6" stroke-width="1"><line x1="248" y1="112" x2="248" y2="50" stroke-dasharray="2 3" stroke-opacity=".55"/><line x1="414" y1="112" x2="414" y2="50" stroke-dasharray="2 3" stroke-opacity=".55"/><line x1="251" y1="56" x2="411" y2="56" marker-start="url(#cfg-va)" marker-end="url(#cfg-va)"/><line x1="158" y1="258" x2="158" y2="372" stroke-dasharray="2 3" stroke-opacity=".45"/><line x1="296" y1="290" x2="296" y2="334" stroke-dasharray="2 3" stroke-opacity=".45"/><line x1="486" y1="258" x2="486" y2="372" stroke-dasharray="2 3" stroke-opacity=".45"/><line x1="161" y1="326" x2="293" y2="326" marker-start="url(#cfg-va)" marker-end="url(#cfg-va)"/><line x1="161" y1="364" x2="483" y2="364" marker-start="url(#cfg-va)" marker-end="url(#cfg-va)"/></g><g font-family="Inter,PingFang SC,sans-serif" font-size="11.5" font-weight="600" text-anchor="middle"><rect x="303" y="42" width="60" height="20" rx="10" fill="#181a1f" stroke="#ffffff" stroke-opacity=".16"/><text x="333" y="56" fill="#d2d4d9">TT 上管</text><rect x="330" y="94" width="48" height="20" rx="10" fill="#ffffff"/><text x="354" y="108" fill="#0a0b0d">Reach</text><rect x="272" y="182" width="48" height="20" rx="10" fill="#ffffff"/><text x="296" y="196" fill="#0a0b0d">Stack</text><rect x="196" y="316" width="62" height="20" rx="10" fill="#181a1f" stroke="#ffffff" stroke-opacity=".16"/><text x="227" y="330" fill="#d2d4d9">C 后下叉</text><rect x="290" y="354" width="64" height="20" rx="10" fill="#181a1f" stroke="#ffffff" stroke-opacity=".16"/><text x="322" y="368" fill="#f5f5f7">WB 轴距</text></g></svg>'
+    },
+    nomad: {
+      title: "NOMAD 硬叉版车架几何示意图",
+      html: '<svg viewBox="0 0 880 468" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NOMAD 车架几何示意图"><defs><pattern id="cfg-ng" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 L 0 0 0 32" fill="none" stroke="#ffffff0c" stroke-width="1"/></pattern><marker id="cfg-nw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 2 L 8 5 L 1 8" fill="none" stroke="#8fd3ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="cfg-na" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 2 L 8 5 L 1 8" fill="none" stroke="#b4bac4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="880" height="468" fill="#0a0b0d"/><rect width="880" height="468" fill="url(#cfg-ng)"/><line x1="64" y1="416" x2="816" y2="416" stroke="#ffffff1e" stroke-width="1"/><line x1="140" y1="312" x2="710" y2="312" stroke="#ffffff16" stroke-width="1" stroke-dasharray="4 4"/><g fill="none"><circle cx="196" cy="312" r="104" stroke="#ffffff26" stroke-width="7"/><circle cx="196" cy="312" r="89" stroke="#ffffff18" stroke-width="1.5"/><circle cx="654" cy="312" r="104" stroke="#ffffff26" stroke-width="7"/><circle cx="654" cy="312" r="89" stroke="#ffffff18" stroke-width="1.5"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="332" y1="172" x2="196" y2="312" stroke="#d5d8df" stroke-width="3.2"/><line x1="382" y1="347" x2="196" y2="312" stroke="#e2e5eb" stroke-width="4.5"/><line x1="328" y1="158" x2="558" y2="108" stroke="#f5f6f8" stroke-width="6"/><line x1="570" y1="144" x2="382" y2="347" stroke="#f5f6f8" stroke-width="11"/><line x1="325" y1="148" x2="382" y2="347" stroke="#f5f6f8" stroke-width="6.5"/><line x1="554" y1="97" x2="573" y2="151" stroke="#ffffff" stroke-width="9"/><path d="M 573 151 L 642 296 Q 648 308 654 312" stroke="#dfe2e8" stroke-width="5.5"/><circle cx="382" cy="347" r="19" fill="#14161a" stroke="#ffffffcc" stroke-width="2.2"/><circle cx="382" cy="347" r="5" fill="#8fd3ff"/></g><g stroke="#8fd3ff66" stroke-width="1" stroke-dasharray="4 4"><line x1="382" y1="54" x2="382" y2="347"/><line x1="554" y1="24" x2="554" y2="97"/><line x1="310" y1="24" x2="310" y2="97"/><line x1="310" y1="97" x2="554" y2="97"/><line x1="382" y1="347" x2="508" y2="347"/></g><line x1="314" y1="32" x2="550" y2="32" stroke="#b4bac4" stroke-width="1.3" marker-start="url(#cfg-na)" marker-end="url(#cfg-na)"/><rect x="380" y="21" width="104" height="20" rx="4" fill="#0a0b0d"/><text x="432" y="35" text-anchor="middle" fill="#e5e7ec" font-size="12.5" font-weight="600" font-family="Inter,PingFang SC,sans-serif">TT 上管 (O)</text><line x1="386" y1="62" x2="550" y2="62" stroke="#8fd3ff" stroke-width="1.6" marker-start="url(#cfg-nw)" marker-end="url(#cfg-nw)"/><rect x="436" y="51" width="64" height="20" rx="4" fill="#0a0b0d"/><text x="468" y="65" text-anchor="middle" fill="#8fd3ff" font-size="13" font-weight="700" font-family="Inter,PingFang SC,sans-serif">Reach</text><line x1="484" y1="101" x2="484" y2="343" stroke="#8fd3ff" stroke-width="1.6" marker-start="url(#cfg-nw)" marker-end="url(#cfg-nw)"/><rect x="454" y="210" width="60" height="22" rx="4" fill="#0a0b0d"/><text x="484" y="225" text-anchor="middle" fill="#8fd3ff" font-size="13" font-weight="700" font-family="Inter,PingFang SC,sans-serif">Stack</text><line x1="200" y1="384" x2="378" y2="384" stroke="#b4bac4" stroke-width="1.3" marker-start="url(#cfg-na)" marker-end="url(#cfg-na)"/><rect x="254" y="373" width="70" height="20" rx="4" fill="#0a0b0d"/><text x="289" y="387" text-anchor="middle" fill="#e5e7ec" font-size="12" font-weight="600" font-family="Inter,PingFang SC,sans-serif">C 后下叉</text><line x1="200" y1="440" x2="650" y2="440" stroke="#8fd3ff" stroke-width="1.5" marker-start="url(#cfg-nw)" marker-end="url(#cfg-nw)"/><rect x="386" y="429" width="78" height="20" rx="4" fill="#0a0b0d"/><text x="425" y="443" text-anchor="middle" fill="#8fd3ff" font-size="12.5" font-weight="700" font-family="Inter,PingFang SC,sans-serif">WB 轴距</text></svg>'
+    },
+    oi: {
+      title: "Oi! 车架几何示意图",
+      html: '<img src="/assets/c26/img/o-blueprint.webp" width="1080" height="620" alt="Oi! 车架几何尺寸标注示意图">'
+    }
+  };
+
+  function renderGeoDiagram() {
+    var d = GEO_DIAGRAMS[state.bikeId] || GEO_DIAGRAMS.vapor;
+    var titleEl = $("geo-diagram-title");
+    var stageEl = $("geo-diagram-stage");
+    if (titleEl) titleEl.textContent = d.title;
+    if (stageEl) stageEl.innerHTML = d.html;
+  }
+
   function renderModelHeader() {
     var bike = currentBike();
     $("rail-kicker").textContent = bike.kicker;
     $("rail-bike-title").textContent = bike.name;
     $("rail-bike-meta").textContent = bike.meta;
     $("geo-note").textContent = bike.geoNote;
+    renderGeoDiagram();
 
     var motorBtn = $("closeup-motor");
     if (motorBtn) motorBtn.hidden = !bike.supportsExtender;
@@ -1162,9 +1206,9 @@
     var activeBuild = currentBuild();
     var barNoteEl = $("bar-3d-note");
     if (barNoteEl) {
-      var mismatch = activeBuild.barType && activeBuild.barType !== "frame" && activeBuild.barType !== bike.studioNativeBar;
+      var mismatch = !bridge.supportsBarSwitch() && activeBuild.barType && activeBuild.barType !== "frame" && activeBuild.barType !== bike.studioNativeBar;
       if (mismatch) {
-        barNoteEl.textContent = "提示：当前选配为「" + LABELS.barType[activeBuild.barType] + "」版本，专属" + LABELS.barType[activeBuild.barType] + " 3D 车头模型正在升级中，舞台暂以" + LABELS.barType[bike.studioNativeBar] + "基准模型示意。";
+        barNoteEl.textContent = "提示：当前选配为「" + LABELS.barType[activeBuild.barType] + "」版本，专属" + LABELS.barType[activeBuild.barType] + " 3D 车头模型正在合入中，舞台暂以" + LABELS.barType[bike.studioNativeBar] + "基准模型示意。";
         barNoteEl.hidden = false;
       } else {
         barNoteEl.hidden = true;
@@ -1614,6 +1658,9 @@
     if (sync3D) {
       bridge.setFrameOnly(!!build.defaults.frameOnly);
       if (!build.defaults.frameOnly) {
+        if (build.barType === "drop" || build.barType === "flat") {
+          bridge.setBarType(build.barType);
+        }
         syncWheelToStudio();
         syncTireToStudio();
         bridge.setComponent("data-drive", state.drive);
