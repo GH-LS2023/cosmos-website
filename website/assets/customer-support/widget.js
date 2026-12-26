@@ -11,7 +11,7 @@ box.innerHTML = `
   <div class="wxw__card" id="wxw-card" role="dialog" aria-label="${t.title}" aria-hidden="true">
     <button type="button" class="wxw__x" aria-label="${t.close}">×</button>
     <b>${t.title}</b><p>${matchMedia('(max-width:760px)').matches ? t.phone : t.scan}</p>
-    <img src="/assets/customer-support/qr-wechat.svg" width="220" height="220" alt="${t.alt}">
+    <img src="/assets/customer-support/qr-wechat.png" width="220" height="220" alt="${t.alt}">
     <a class="wxw__save" href="/assets/customer-support/qr-wechat.png" download="COSMOS-WeChat.png">${t.save}</a>
   </div>
   <button type="button" class="wxw__btn" aria-label="${t.label}" aria-expanded="false" aria-controls="wxw-card" data-wechat-toggle>

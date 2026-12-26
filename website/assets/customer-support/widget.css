@@ -14,6 +14,13 @@
 .wxw__card img{display:block;width:220px;height:220px;margin:10px auto 4px;image-rendering:pixelated}
 .wxw__save{display:none;align-items:center;justify-content:center;height:46px;margin-top:10px;border-radius:999px;background:#0f1012;color:#fff;font-size:15px;font-weight:500;text-decoration:none}
 .wxw__x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;color:#5b5f64;font-size:24px;line-height:1;cursor:pointer}
+@media(min-width:1101px) and (max-width:1880px){
+  /* the label is there on arrival and when scrolling up; while reading only the round icon stays, inside the page margin */
+  .wxw{right:max(8px,calc((clamp(20px,4.4vw,76px) - 54px)/2))}
+  .wxw__btn{max-width:180px;overflow:hidden;white-space:nowrap;transition:max-width .4s cubic-bezier(.2,.7,.2,1),padding .4s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
+  .wxw__btn svg{flex:none}
+  html:not(.hd-on) .wxw:not(.is-open,:hover,:focus-within) .wxw__btn{max-width:54px;padding:0 0 0 13px}
+}
 @media(max-width:760px){
   .wxw{right:16px;bottom:max(18px,env(safe-area-inset-bottom))}
   .wxw__btn{height:48px;padding:0 18px 0 13px;font-size:15px}
@@ -21,7 +28,9 @@
   .wxw__card{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));width:auto}
   .wxw__card img{width:236px;height:236px}
   .wxw__save{display:flex}
-  .bar-on .wxw__btn{visibility:hidden;opacity:0}
+  .bar-on .wxw__btn,.wxw.is-open .wxw__btn{visibility:hidden;opacity:0}
+  .wxw__btn{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  html:not(.hd-on) .is-article .wxw:not(.is-open) .wxw__btn{transform:translateY(90px)}
 }
 @media(prefers-reduced-motion:reduce){.wxw *{transition:none!important}}
 @media print{.wxw{display:none}}

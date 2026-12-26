@@ -72,9 +72,14 @@ if (films.length) {
   if (!lite && !calm.matches) {
     const io = new IntersectionObserver((list) => {
       for (const { target: v, isIntersecting: on } of list) {
+        clearTimeout(v.hold);
         if (!on || calm.matches) { v.pause(); continue; }
-        if (!v.src) v.src = (small && v.dataset.filmM) || v.dataset.film;
-        v.play().catch(() => {});
+        const run = () => {
+          if (!v.src) { v.src = (small && v.dataset.filmM) || v.dataset.film; v.addEventListener('playing', () => v.classList.add('is-on'), { once: true }); }
+          v.play().catch(() => {});
+        };
+        /* the first screen shows its still picture for a moment before the film fades in */
+        if (!v.src && v.closest('.hero')) v.hold = setTimeout(run, small ? 4000 : 2600); else run();
       }
     }, { rootMargin: '160px 0px' });
     const start = () => {
