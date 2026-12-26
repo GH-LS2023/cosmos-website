@@ -5,14 +5,15 @@
    * 1. Product Catalog & Options (3 Published Bikes ONLY — Zero Unreleased SKUs)
    * ========================================================================= */
   var EXTENDER_PRICE = 1999;
+  var COMPARE_STORAGE_KEY = "cosmos_cfg_compare_v1";
 
   var WHEELS = {
     "illusion-4550": { id: "illusion-4550", label: "illusion 4550", shortLabel: "illusion 4550", code: "4550", studioWheel: "1" },
     "illusion-c50": { id: "illusion-c50", label: "illusion C50", shortLabel: "illusion C50", code: "C50", studioWheel: "0" },
     "illusion-c40": { id: "illusion-c40", label: "illusion C40", shortLabel: "illusion C40", code: "C40", studioWheel: "2" },
     "illusion-g45": { id: "illusion-g45", label: "illusion G45", shortLabel: "illusion G45", code: "G45", studioWheel: "3" },
-    "da-c50-new": { id: "da-c50-new", label: "SHIMANO DURA-ACE C50（新款）", shortLabel: "DURA-ACE C50", code: "DAC50N", studioWheel: "0" },
-    "da-c50-classic": { id: "da-c50-classic", label: "SHIMANO DURA-ACE C50（经典款）", shortLabel: "DURA-ACE C50 经典", code: "DAC50C", studioWheel: "0" }
+    "da-c50-new": { id: "da-c50-new", label: "Shimano DURA-ACE C50（新款）", shortLabel: "DURA-ACE C50", code: "DAC50N", studioWheel: "0" },
+    "da-c50-classic": { id: "da-c50-classic", label: "Shimano DURA-ACE C50（经典款）", shortLabel: "DURA-ACE C50 经典", code: "DAC50C", studioWheel: "0" }
   };
 
   var TIRES = {
@@ -59,6 +60,22 @@
     silver: { id: "silver", label: "银色", hex: "#c8cdd4" }
   };
 
+  var PAINT_CODES = {
+    "夜空": "YK",
+    "冰川": "BC",
+    "海洋": "HY",
+    "月光": "YG",
+    "恒星": "HX",
+    "镜面银": "MS",
+    "银流": "YL",
+    "金银": "JY",
+    "冲刷": "CS",
+    "错位": "CW",
+    "收束": "SS",
+    "藏蓝": "ZL",
+    "甲壳虫": "BTL"
+  };
+
   var PAINT_FINISHES = {
     "夜空": "黑色白标 · 手工烤漆",
     "月光": "珍珠白 · 手工烤漆",
@@ -75,7 +92,31 @@
     "甲壳虫": "深红转绿 · 限定变色龙"
   };
 
+  /* Curated automotive clearcoat CSS material swatches (fallback when studio getPaintSpecs58 is unavailable) */
+  var PAINT_SWATCH_CRAFT = {
+    "夜空": "radial-gradient(circle at 34% 28%, #3c4048 0%, #17181c 48%, #0a0b0d 100%)",
+    "月光": "radial-gradient(circle at 35% 28%, #ffffff 0%, #f6f6f2 55%, #e2e3e6 100%)",
+    "冰川": "linear-gradient(135deg, #f3f7fc 0%, #c6d0de 46%, #2f5fb0 52%, #1a3876 68%, #dbe2ee 74%)",
+    "海洋": "radial-gradient(circle at 34% 26%, #cde9ff 0%, #7cb4dc 50%, #4b7da3 100%)",
+    "恒星": "linear-gradient(135deg, #2b2d33 0%, #111215 47%, #eab15c 50%, #c58833 58%, #15161a 62%)",
+    "镜面银": "linear-gradient(135deg, #9fa4ab 0%, #f7fbff 32%, #aeb4bd 54%, #5c6169 72%, #d5dbe4 100%)",
+    "错位": "linear-gradient(135deg, #1b1d20 0%, #2a2c30 34%, #dfe2e6 37%, #eef0f3 48%, #1c1e21 51%, #cdd1d6 56%, #9da2a9 100%)",
+    "收束": "linear-gradient(140deg, #181a1e 0%, #181a1e 31%, #b2b6bc 34%, #1a1c20 39%, #dce0e5 44%, #a8adb4 100%)",
+    "银流": "linear-gradient(135deg, #16181c 0%, #474a50 26%, #d9dce0 46%, #f5f6f8 56%, #2e3035 78%, #0d0e11 100%)",
+    "金银": "linear-gradient(135deg, #7f6030 0%, #f1d18d 45%, #232222 49%, #f7f8fa 54%, #9aa0a8 100%)",
+    "冲刷": "linear-gradient(135deg, #151619 0%, #151619 26%, #e7e8ea 30%, #18191c 38%, #eceeef 55%, #1d1f23 68%)",
+    "藏蓝": "linear-gradient(135deg, #2d557a 0%, #0d2c49 52%, #f1f5fa 54%, #cfd6df 100%)",
+    "甲壳虫": "radial-gradient(circle at 30% 26%, #7d1935 0%, #5c192b 38%, #7b6637 64%, #316440 88%, #1c3a27 100%)"
+  };
+
   var DARK_SCENES = { "0": true, "4": true };
+  var OUTDOOR_SCENES = { "7": true, "9": true };
+
+  var FALLBACK_HERO_IMAGES = {
+    vapor: "/assets/c26/img/bike-vapor-1.webp",
+    nomad: "/assets/c26/img/bike-nomad-1.webp",
+    oi: "/assets/c26/img/bike-oi-1.webp"
+  };
 
   var BIKES = {
     vapor: {
@@ -95,10 +136,10 @@
       rangeDual: "双电200km",
       geoNote: "身高适配以淘宝现行商品页为准；骑行姿势偏好可联系产品经理确认。",
       sizes: [
-        { key: "S", label: "S", range: "157–170cm", min: 157, max: 170, ideal: 164, reach: "379mm", stack: "548mm" },
-        { key: "M", label: "M", range: "168–180cm", min: 168, max: 180, ideal: 174, reach: "391mm", stack: "554mm" },
-        { key: "L", label: "L", range: "175–185cm", min: 175, max: 185, ideal: 180, reach: "405mm", stack: "575mm" },
-        { key: "XL", label: "XL", range: "178–188cm", min: 178, max: 188, ideal: 184, reach: "418mm", stack: "589mm" }
+        { key: "S", label: "S", range: "157–170cm", min: 157, max: 170, ideal: 164, tt: "525mm", reach: "379mm", stack: "548mm" },
+        { key: "M", label: "M", range: "168–180cm", min: 168, max: 180, ideal: 174, tt: "540mm", reach: "391mm", stack: "554mm" },
+        { key: "L", label: "L", range: "175–185cm", min: 175, max: 185, ideal: 180, tt: "559mm", reach: "405mm", stack: "575mm" },
+        { key: "XL", label: "XL", range: "178–188cm", min: 178, max: 188, ideal: 184, tt: "577mm", reach: "418mm", stack: "589mm" }
       ],
       builds: [
         {
@@ -111,15 +152,17 @@
           spec: "Shimano CUES 11速 · illusion 4550 碳轮",
           weight: "约11.2kg",
           badgeWeight: "11.2kg",
+          weightKg: 11.2,
           rangeSingle: "单电130km",
           rangeNum: "130km",
+          rangeKm: 130,
           taobaoUrl: "https://item.taobao.com/item.htm?id=1091916067361",
           defaults: { wheelId: "illusion-4550", tireId: "road-28", wall: "0", drive: "1", frameOnly: false },
           weightBreakdown: [
-            ["碳纤维车架与前叉（T800+T1000）", "待实测回填", true],
-            ["八方 M820 PRO 中置电机 + 417Wh 电池", "三电一体集成", false],
-            ["Shimano CUES 11速平把机械套件", "待实测回填", true],
-            ["illusion 4550 碳纤维波浪轮组", "待实测回填", true]
+            ["车架与前叉", "东丽 T800+T1000 碳纤维", false],
+            ["电助力三电系统", "八方 M820 PRO · 417Wh", false],
+            ["变速传动", "Shimano CUES 11速机械", false],
+            ["轮组系统", "illusion 4550 碳纤维波浪轮", false]
           ]
         },
         {
@@ -132,15 +175,17 @@
           spec: "SRAM APEX 12速无线电变 · illusion 4550 碳轮",
           weight: "约11.0kg",
           badgeWeight: "11.0kg",
+          weightKg: 11.0,
           rangeSingle: "单电130km",
           rangeNum: "130km",
+          rangeKm: 130,
           taobaoUrl: "https://item.taobao.com/item.htm?id=1091916067361",
           defaults: { wheelId: "illusion-4550", tireId: "road-28", wall: "0", drive: "0", frameOnly: false },
           weightBreakdown: [
-            ["碳纤维车架与前叉（T800+T1000）", "待实测回填", true],
-            ["八方 M820 PRO 中置电机 + 417Wh 电池", "三电一体集成", false],
-            ["SRAM APEX 12速无线电变套件", "待实测回填", true],
-            ["illusion 4550 碳纤维波浪轮组", "待实测回填", true]
+            ["车架与前叉", "东丽 T800+T1000 碳纤维", false],
+            ["电助力三电系统", "八方 M820 PRO · 417Wh", false],
+            ["变速传动", "SRAM APEX 12速无线电变", false],
+            ["轮组系统", "illusion 4550 碳纤维波浪轮", false]
           ]
         },
         {
@@ -154,15 +199,17 @@
           spec: "Shimano 105 Di2 12速 · illusion 4550 碳轮",
           weight: "约10.6kg",
           badgeWeight: "10.6kg",
+          weightKg: 10.6,
           rangeSingle: "单电135km",
           rangeNum: "135km",
+          rangeKm: 135,
           taobaoUrl: "https://item.taobao.com/item.htm?id=985603784269",
           defaults: { wheelId: "illusion-4550", tireId: "michelin-power-cup", wall: "0", drive: "0", frameOnly: false },
           weightBreakdown: [
-            ["碳纤维车架与前叉（T800+T1000）", "待实测回填", true],
-            ["八方 M820 PRO 中置电机 + 417Wh 电池", "三电一体集成", false],
-            ["Shimano 105 Di2 12速电变套件", "待实测回填", true],
-            ["illusion 4550 碳纤维波浪轮组", "待实测回填", true]
+            ["车架与前叉", "东丽 T800+T1000 碳纤维", false],
+            ["电助力三电系统", "八方 M820 PRO · 417Wh", false],
+            ["变速传动", "Shimano 105 Di2 12速电变", false],
+            ["轮组系统", "illusion 4550 碳纤维波浪轮", false]
           ]
         },
         {
@@ -175,15 +222,17 @@
           spec: "SRAM RIVAL XPLR 13速 · illusion 碳轮",
           weight: "约10.5kg",
           badgeWeight: "10.5kg",
+          weightKg: 10.5,
           rangeSingle: "单电135km",
           rangeNum: "135km",
+          rangeKm: 135,
           taobaoUrl: "https://item.taobao.com/item.htm?id=985603784269",
           defaults: { wheelId: "illusion-c50", tireId: "gravel-35", wall: "0", drive: "0", frameOnly: false },
           weightBreakdown: [
-            ["碳纤维车架与前叉（T800+T1000）", "待实测回填", true],
-            ["八方 M820 PRO 中置电机 + 417Wh 电池", "三电一体集成", false],
-            ["SRAM RIVAL XPLR AXS 13速套件", "待实测回填", true],
-            ["illusion 碳纤维轮组", "待实测回填", true]
+            ["车架与前叉", "东丽 T800+T1000 碳纤维", false],
+            ["电助力三电系统", "八方 M820 PRO · 417Wh", false],
+            ["变速传动", "SRAM RIVAL XPLR AXS 13速", false],
+            ["轮组系统", "illusion 碳纤维轮组", false]
           ]
         },
         {
@@ -196,15 +245,17 @@
           spec: "ULTEGRA Di2 12速 · DURA-ACE C50 碳轮",
           weight: "约10.2kg",
           badgeWeight: "10.2kg",
+          weightKg: 10.2,
           rangeSingle: "单电135km",
           rangeNum: "135km",
+          rangeKm: 135,
           taobaoUrl: "https://item.taobao.com/item.htm?id=985603784269",
           defaults: { wheelId: "da-c50-new", tireId: "michelin-power-cup", wall: "0", drive: "0", frameOnly: false },
           weightBreakdown: [
-            ["碳纤维车架与前叉（T800+T1000）", "待实测回填", true],
-            ["八方 M820 PRO 中置电机 + 417Wh 电池", "三电一体集成", false],
-            ["Shimano ULTEGRA Di2 12速电变套件", "待实测回填", true],
-            ["SHIMANO DURA-ACE C50 碳轮", "待实测回填", true]
+            ["车架与前叉", "东丽 T800+T1000 碳纤维", false],
+            ["电助力三电系统", "八方 M820 PRO · 417Wh", false],
+            ["变速传动", "Shimano ULTEGRA Di2 12速", false],
+            ["轮组系统", "Shimano DURA-ACE C50 碳轮", false]
           ]
         },
         {
@@ -217,15 +268,17 @@
           spec: "DURA-ACE Di2 12速 · DURA-ACE C50 碳轮",
           weight: "约9.9kg",
           badgeWeight: "9.9kg",
+          weightKg: 9.9,
           rangeSingle: "单电135km",
           rangeNum: "135km",
+          rangeKm: 135,
           taobaoUrl: "https://item.taobao.com/item.htm?id=985603784269",
           defaults: { wheelId: "da-c50-new", tireId: "michelin-power-cup", wall: "0", drive: "0", frameOnly: false },
           weightBreakdown: [
-            ["碳纤维车架与前叉（T800+T1000）", "待实测回填", true],
-            ["八方 M820 PRO 中置电机 + 417Wh 电池", "三电一体集成", false],
-            ["Shimano DURA-ACE Di2 12速旗舰套件", "待实测回填", true],
-            ["SHIMANO DURA-ACE C50 旗舰碳轮", "待实测回填", true]
+            ["车架与前叉", "东丽 T800+T1000 碳纤维", false],
+            ["电助力三电系统", "八方 M820 PRO · 417Wh", false],
+            ["变速传动", "Shimano DURA-ACE Di2 12速", false],
+            ["轮组系统", "Shimano DURA-ACE C50 碳轮", false]
           ]
         },
         {
@@ -238,13 +291,16 @@
           spec: "T800+T1000 碳架前叉 · 含原厂三电体系",
           weight: "车架三电组",
           badgeWeight: "车架组",
+          weightKg: null,
           rangeSingle: "单电135km",
           rangeNum: "135km",
+          rangeKm: 135,
           taobaoUrl: "https://item.taobao.com/item.htm?id=1050885530781",
           defaults: { wheelId: "illusion-4550", tireId: "road-28", wall: "0", drive: "0", frameOnly: true },
           weightBreakdown: [
-            ["碳纤维车架与前叉（含三电系统）", "待实测回填", true],
-            ["变速套件与轮组", "按自选装车方案决定", true]
+            ["车架与前叉", "东丽 T800+T1000 碳纤维", false],
+            ["原厂三电系统", "八方 M820 PRO · 417Wh 电池", false],
+            ["变速与轮组", "按自选装车方案配置", true]
           ]
         }
       ]
@@ -267,10 +323,10 @@
       rangeDual: "双电200km",
       geoNote: "下表为硬叉版几何数据，选配40mm气压避震前叉车头高度不同，身高适配以淘宝商品页为准。",
       sizes: [
-        { key: "S", label: "S", range: "160–170cm", min: 160, max: 170, ideal: 165, reach: "382mm", stack: "553mm" },
-        { key: "M", label: "M", range: "168–176cm", min: 168, max: 176, ideal: 172, reach: "391mm", stack: "569mm" },
-        { key: "L", label: "L", range: "176–182cm", min: 176, max: 182, ideal: 179, reach: "404mm", stack: "588mm" },
-        { key: "XL", label: "XL", range: "182–188cm", min: 182, max: 188, ideal: 185, reach: "416mm", stack: "611mm" }
+        { key: "S", label: "S", range: "160–170cm", min: 160, max: 170, ideal: 165, tt: "530mm", reach: "382mm", stack: "553mm" },
+        { key: "M", label: "M", range: "168–176cm", min: 168, max: 176, ideal: 172, tt: "544mm", reach: "391mm", stack: "569mm" },
+        { key: "L", label: "L", range: "176–182cm", min: 176, max: 182, ideal: 179, tt: "563mm", reach: "404mm", stack: "588mm" },
+        { key: "XL", label: "XL", range: "182–188cm", min: 182, max: 188, ideal: 185, tt: "581mm", reach: "416mm", stack: "611mm" }
       ],
       builds: [
         {
@@ -283,15 +339,17 @@
           spec: "Shimano CUES 11速 · 铝轮 · 硬叉17孔位",
           weight: "约14.6kg",
           badgeWeight: "14.6kg",
+          weightKg: 14.6,
           rangeSingle: "单电125km",
           rangeNum: "125km",
+          rangeKm: 125,
           taobaoUrl: "https://item.taobao.com/item.htm?id=922762728113",
           defaults: { wheelId: "illusion-c40", tireId: "touring-40", wall: "0", drive: "1", frameOnly: false },
           weightBreakdown: [
-            ["航空铝合金车架与硬叉", "待实测回填", true],
-            ["八方 M820 PRO 中置电机 + 417Wh 电池", "三电一体集成", false],
-            ["Shimano CUES 11速传动套件", "待实测回填", true],
-            ["铝合金瓜车轮组", "待实测回填", true]
+            ["车架与前叉", "航空铝合金硬叉（17孔位）", false],
+            ["电助力三电系统", "八方 M820 PRO · 417Wh", false],
+            ["变速传动", "Shimano CUES 11速", false],
+            ["轮组系统", "铝合金瓜车轮组", false]
           ]
         },
         {
@@ -304,15 +362,17 @@
           spec: "Shimano CUES 11速 · illusion G45 碳轮",
           weight: "约14.0kg",
           badgeWeight: "14.0kg",
+          weightKg: 14.0,
           rangeSingle: "单电125km",
           rangeNum: "125km",
+          rangeKm: 125,
           taobaoUrl: "https://item.taobao.com/item.htm?id=922762728113",
           defaults: { wheelId: "illusion-g45", tireId: "touring-40", wall: "0", drive: "1", frameOnly: false },
           weightBreakdown: [
-            ["航空铝合金车架与硬叉", "待实测回填", true],
-            ["八方 M820 PRO 中置电机 + 417Wh 电池", "三电一体集成", false],
-            ["Shimano CUES 11速传动套件", "待实测回填", true],
-            ["illusion G45 碳纤维瓜轮", "待实测回填", true]
+            ["车架与前叉", "航空铝合金硬叉（17孔位）", false],
+            ["电助力三电系统", "八方 M820 PRO · 417Wh", false],
+            ["变速传动", "Shimano CUES 11速", false],
+            ["轮组系统", "illusion G45 碳纤维瓜轮", false]
           ]
         },
         {
@@ -325,15 +385,17 @@
           spec: "CUES 11速 · 40mm气压避震前叉 · 11孔位",
           weight: "约15.1kg",
           badgeWeight: "15.1kg",
+          weightKg: 15.1,
           rangeSingle: "单电125km",
           rangeNum: "125km",
+          rangeKm: 125,
           taobaoUrl: "https://item.taobao.com/item.htm?id=922762728113",
           defaults: { wheelId: "illusion-c40", tireId: "touring-40", wall: "0", drive: "1", frameOnly: false },
           weightBreakdown: [
-            ["航空铝合金车架 + 40mm气压避震前叉", "待实测回填", true],
-            ["八方 M820 PRO 中置电机 + 417Wh 电池", "三电一体集成", false],
-            ["Shimano CUES 11速传动套件", "待实测回填", true],
-            ["铝合金瓜车轮组", "待实测回填", true]
+            ["车架与前叉", "航空铝合金 · 40mm气压避震叉", false],
+            ["电助力三电系统", "八方 M820 PRO · 417Wh", false],
+            ["变速传动", "Shimano CUES 11速", false],
+            ["轮组系统", "铝合金瓜车轮组", false]
           ]
         },
         {
@@ -346,15 +408,17 @@
           spec: "Selle Italia 坐垫 · 四连杆避震座管 · 铝轮",
           weight: "约14.5kg",
           badgeWeight: "14.5kg",
+          weightKg: 14.5,
           rangeSingle: "单电125km",
           rangeNum: "125km",
+          rangeKm: 125,
           taobaoUrl: "https://item.taobao.com/item.htm?id=1102255882389",
           defaults: { wheelId: "illusion-c40", tireId: "touring-40", wall: "0", drive: "1", frameOnly: false },
           weightBreakdown: [
-            ["航空铝合金车架与硬叉", "待实测回填", true],
-            ["八方 M820 PRO 中置电机 + 417Wh 电池", "三电一体集成", false],
-            ["Pro 升级件（Selle Italia 坐垫 + 避震座管）", "待实测回填", true],
-            ["铝合金瓜车轮组", "待实测回填", true]
+            ["车架与前叉", "航空铝合金硬叉（17孔位）", false],
+            ["电助力三电系统", "八方 M820 PRO · 417Wh", false],
+            ["Pro 舒适升级", "Selle Italia 坐垫 · 避震座管", false],
+            ["轮组系统", "铝合金瓜车轮组", false]
           ]
         },
         {
@@ -368,15 +432,17 @@
           spec: "Selle Italia 坐垫 · 避震座管 · G45 碳轮",
           weight: "约13.8kg",
           badgeWeight: "13.8kg",
+          weightKg: 13.8,
           rangeSingle: "单电125km",
           rangeNum: "125km",
+          rangeKm: 125,
           taobaoUrl: "https://item.taobao.com/item.htm?id=1102255882389",
           defaults: { wheelId: "illusion-g45", tireId: "touring-40", wall: "0", drive: "0", frameOnly: false },
           weightBreakdown: [
-            ["航空铝合金车架与硬叉", "待实测回填", true],
-            ["八方 M820 PRO 中置电机 + 417Wh 电池", "三电一体集成", false],
-            ["Pro 升级件（Selle Italia 坐垫 + 避震座管）", "待实测回填", true],
-            ["illusion G45 碳纤维瓜轮", "待实测回填", true]
+            ["车架与前叉", "航空铝合金硬叉（17孔位）", false],
+            ["电助力三电系统", "八方 M820 PRO · 417Wh", false],
+            ["Pro 舒适升级", "Selle Italia 坐垫 · 避震座管", false],
+            ["轮组系统", "illusion G45 碳纤维瓜轮", false]
           ]
         },
         {
@@ -389,15 +455,17 @@
           spec: "105 Di2 12速分体弯把 · illusion G45 碳轮",
           weight: "约13.9kg",
           badgeWeight: "13.9kg",
+          weightKg: 13.9,
           rangeSingle: "单电125km",
           rangeNum: "125km",
+          rangeKm: 125,
           taobaoUrl: "https://item.taobao.com/item.htm?id=1092488497898",
           defaults: { wheelId: "illusion-g45", tireId: "gravel-35", wall: "0", drive: "0", frameOnly: false },
           weightBreakdown: [
-            ["航空铝合金车架与硬叉", "待实测回填", true],
-            ["八方 M820 PRO 中置电机 + 417Wh 电池", "三电一体集成", false],
-            ["Shimano 105 Di2 12速分体弯把套件", "待实测回填", true],
-            ["illusion G45 碳纤维瓜轮", "待实测回填", true]
+            ["车架与前叉", "航空铝合金硬叉（17孔位）", false],
+            ["电助力三电系统", "八方 M820 PRO · 417Wh", false],
+            ["变速传动", "Shimano 105 Di2 分体弯把", false],
+            ["轮组系统", "illusion G45 碳纤维瓜轮", false]
           ]
         }
       ]
@@ -420,10 +488,10 @@
       rangeDual: "纯人力 · 可扩电助力",
       geoNote: "尺码并列标注 S(49)/M(52)/L(54)/XL(56)，身高适配以淘宝现行商品页为准。",
       sizes: [
-        { key: "S", label: "S (49)", range: "159–170cm", min: 159, max: 170, ideal: 165, reach: "375mm", stack: "515mm" },
-        { key: "M", label: "M (52)", range: "168–176cm", min: 168, max: 176, ideal: 172, reach: "382mm", stack: "535mm" },
-        { key: "L", label: "L (54)", range: "176–182cm", min: 176, max: 182, ideal: 179, reach: "390mm", stack: "555mm" },
-        { key: "XL", label: "XL (56)", range: "182–190cm", min: 182, max: 190, ideal: 186, reach: "398mm", stack: "580mm" }
+        { key: "S", label: "S (49)", range: "159–170cm", min: 159, max: 170, ideal: 165, tt: "517.8mm", reach: "375mm", stack: "515mm" },
+        { key: "M", label: "M (52)", range: "168–176cm", min: 168, max: 176, ideal: 172, tt: "535.4mm", reach: "382mm", stack: "535mm" },
+        { key: "L", label: "L (54)", range: "176–182cm", min: 176, max: 182, ideal: 179, tt: "549.1mm", reach: "390mm", stack: "555mm" },
+        { key: "XL", label: "XL (56)", range: "182–190cm", min: 182, max: 190, ideal: 186, tt: "569.8mm", reach: "398mm", stack: "580mm" }
       ],
       builds: [
         {
@@ -436,15 +504,17 @@
           spec: "均衡版15孔位碳架 · Shimano 11速机械平把",
           weight: "约7.8kg",
           badgeWeight: "7.8kg",
+          weightKg: 7.8,
           rangeSingle: "纯人力 · 可扩电助力",
           rangeNum: "",
+          rangeKm: 0,
           taobaoUrl: "https://item.taobao.com/item.htm?id=1028959150304",
           defaults: { wheelId: "illusion-c40", tireId: "gravel-35", wall: "0", drive: "1", frameOnly: false },
           weightBreakdown: [
-            ["东丽 T800+T1000 碳纤维车架（均衡版）", "待实测回填", true],
-            ["Shimano 11速机械平把套件", "待实测回填", true],
-            ["轮组与外胎组件", "待实测回填", true],
-            ["预留电助力改装接口", "纯人力无电池负重", false]
+            ["车架与前叉", "东丽 T800+T1000 均衡版（15孔）", false],
+            ["变速传动", "Shimano 11速机械平把", false],
+            ["轮组系统", "illusion 轻量轮组", false],
+            ["电助力拓展接口", "预留无损加电（纯人力无电池）", false]
           ]
         },
         {
@@ -458,15 +528,17 @@
           spec: "105 Di2 12速电变 · 均衡版 / RS 车架可选",
           weight: "约7.4kg",
           badgeWeight: "7.4kg",
+          weightKg: 7.4,
           rangeSingle: "纯人力 · 可扩电助力",
           rangeNum: "",
+          rangeKm: 0,
           taobaoUrl: "https://item.taobao.com/item.htm?id=1028959150304",
           defaults: { wheelId: "illusion-c40", tireId: "michelin-power-cup", wall: "0", drive: "0", frameOnly: false },
           weightBreakdown: [
-            ["东丽 T800+T1000 碳纤维车架", "待实测回填", true],
-            ["Shimano 105 Di2 12速电变套件", "待实测回填", true],
-            ["illusion 碳纤维轮组", "待实测回填", true],
-            ["预留电助力改装接口", "纯人力无电池负重", false]
+            ["车架与前叉", "东丽 T800+T1000 碳纤维", false],
+            ["变速传动", "Shimano 105 Di2 12速电变", false],
+            ["轮组系统", "illusion 碳纤维轮组", false],
+            ["电助力拓展接口", "预留无损加电（纯人力无电池）", false]
           ]
         },
         {
@@ -479,14 +551,17 @@
           spec: "ULTEGRA Di2 12速 · DURA-ACE C50 碳轮",
           weight: "约7.1kg",
           badgeWeight: "7.1kg",
+          weightKg: 7.1,
           rangeSingle: "纯人力 · 可扩电助力",
           rangeNum: "",
+          rangeKm: 0,
           taobaoUrl: "https://item.taobao.com/item.htm?id=1028959150304",
           defaults: { wheelId: "da-c50-new", tireId: "michelin-power-cup", wall: "0", drive: "0", frameOnly: false },
           weightBreakdown: [
-            ["东丽 T800+T1000 碳纤维车架", "待实测回填", true],
-            ["Shimano ULTEGRA Di2 12速套件", "待实测回填", true],
-            ["SHIMANO DURA-ACE C50 碳轮", "待实测回填", true]
+            ["车架与前叉", "东丽 T800+T1000 碳纤维", false],
+            ["变速传动", "Shimano ULTEGRA Di2 12速", false],
+            ["轮组系统", "Shimano DURA-ACE C50 碳轮", false],
+            ["电助力拓展接口", "预留无损加电（纯人力无电池）", false]
           ]
         },
         {
@@ -499,14 +574,17 @@
           spec: "RS 竞技版碳架 · RIVAL 13速 · 首发限定涂装",
           weight: "约7.1kg",
           badgeWeight: "7.1kg",
+          weightKg: 7.1,
           rangeSingle: "纯人力 · 可扩电助力",
           rangeNum: "",
+          rangeKm: 0,
           taobaoUrl: "https://item.taobao.com/item.htm?id=1028959150304",
           defaults: { wheelId: "illusion-4550", tireId: "gravel-35", wall: "0", drive: "0", frameOnly: false },
           weightBreakdown: [
-            ["东丽 T800+T1000 RS 竞技版车架", "待实测回填", true],
-            ["SRAM Rival XPLR AXS 13速套件", "待实测回填", true],
-            ["illusion 4550 碳纤维波浪轮组", "待实测回填", true]
+            ["车架与前叉", "东丽 T800+T1000 RS 竞技版", false],
+            ["变速传动", "SRAM RIVAL XPLR AXS 13速", false],
+            ["轮组系统", "illusion 4550 碳纤维波浪轮", false],
+            ["电助力拓展接口", "全系 RS 版同享无损加电接口", false]
           ]
         },
         {
@@ -519,14 +597,17 @@
           spec: "RS 竞技版碳架 · DURA-ACE Di2 · C50 碳轮",
           weight: "约6.9kg",
           badgeWeight: "6.9kg",
+          weightKg: 6.9,
           rangeSingle: "纯人力 · 可扩电助力",
           rangeNum: "",
+          rangeKm: 0,
           taobaoUrl: "https://item.taobao.com/item.htm?id=1028959150304",
           defaults: { wheelId: "da-c50-new", tireId: "michelin-power-cup", wall: "0", drive: "0", frameOnly: false },
           weightBreakdown: [
-            ["东丽 T800+T1000 RS 竞技版车架", "待实测回填", true],
-            ["Shimano DURA-ACE Di2 12速套件", "待实测回填", true],
-            ["SHIMANO DURA-ACE C50 旗舰碳轮", "待实测回填", true]
+            ["车架与前叉", "东丽 T800+T1000 RS 竞技版", false],
+            ["变速传动", "Shimano DURA-ACE Di2 12速", false],
+            ["轮组系统", "Shimano DURA-ACE C50 碳轮", false],
+            ["电助力拓展接口", "全系 RS 版同享无损加电接口", false]
           ]
         },
         {
@@ -539,13 +620,15 @@
           spec: "T800+T1000 碳架前叉 · 15孔位 · 可扩电助力",
           weight: "车架组",
           badgeWeight: "车架组",
+          weightKg: null,
           rangeSingle: "纯人力 · 可扩电助力",
           rangeNum: "",
+          rangeKm: 0,
           taobaoUrl: "https://item.taobao.com/item.htm?id=1050885530781",
           defaults: { wheelId: "illusion-c40", tireId: "road-28", wall: "0", drive: "0", frameOnly: true },
           weightBreakdown: [
-            ["东丽 T800+T1000 均衡版车架与前叉", "待实测回填", true],
-            ["变速套件与轮组", "按自选装车方案决定", true]
+            ["车架与前叉", "东丽 T800+T1000 均衡版（15孔）", false],
+            ["变速与轮组", "按自选装车方案配置", true]
           ]
         },
         {
@@ -558,13 +641,15 @@
           spec: "轻量化竞速取向（无挂包孔位）· 可扩电助力",
           weight: "RS 车架组",
           badgeWeight: "RS 车架组",
+          weightKg: null,
           rangeSingle: "纯人力 · 可扩电助力",
           rangeNum: "",
+          rangeKm: 0,
           taobaoUrl: "https://item.taobao.com/item.htm?id=1050885530781",
           defaults: { wheelId: "illusion-c40", tireId: "road-28", wall: "0", drive: "0", frameOnly: true },
           weightBreakdown: [
-            ["东丽 T800+T1000 RS 竞技版车架与前叉", "待实测回填", true],
-            ["变速套件与轮组", "按自选装车方案决定", true]
+            ["车架与前叉", "东丽 T800+T1000 RS 竞技版", false],
+            ["变速与轮组", "按自选装车方案配置", true]
           ]
         }
       ]
@@ -584,7 +669,7 @@
   var VIEW_ORDER = ["default", "front", "cockpit", "drivetrain"];
 
   /* =========================================================================
-   * 2. State & Deep-Link Bootstrapping
+   * 2. State & Full Deep-Link Hydration (P0-5)
    * ========================================================================= */
   function readUrlParams() {
     try {
@@ -592,6 +677,12 @@
     } catch (e) {
       return null;
     }
+  }
+
+  function normalizeHex(str) {
+    if (!str) return null;
+    var clean = String(str).trim().replace(/^#/, "");
+    return /^[0-9a-fA-F]{6}$/.test(clean) ? "#" + clean.toUpperCase() : null;
   }
 
   var urlParams = readUrlParams();
@@ -603,9 +694,43 @@
     (qBuild && initialBike.builds.find(function (b) { return b.id === qBuild; })) ||
     initialBike.builds.find(function (b) { return b.id === initialBike.defaultBuildId; }) ||
     initialBike.builds[0];
+
   var qExt = urlParams && urlParams.get("ext") === "1" && initialBike.supportsExtender;
   var qSize = urlParams && urlParams.get("size");
   var initialSizeObj = qSize && initialBike.sizes.find(function (s) { return s.key === qSize; });
+
+  var qPaint = urlParams && urlParams.get("paint");
+  var qHex = normalizeHex(urlParams && urlParams.get("hex"));
+  var qFork = normalizeHex(urlParams && urlParams.get("fork"));
+  var qBar = urlParams && (urlParams.get("bar") || urlParams.get("barColor"));
+  var qWheel = urlParams && urlParams.get("wheel");
+  var qTire = urlParams && urlParams.get("tire");
+  var qWall = urlParams && urlParams.get("wall");
+  var qDrive = urlParams && urlParams.get("drive");
+  var qBags = urlParams && urlParams.get("bags") === "1";
+  var qScene = urlParams && urlParams.get("scene");
+
+  var initialWheelId = (qWheel && WHEELS[qWheel]) ? qWheel : initialBuild.defaults.wheelId;
+  var initialTireId = (qTire && TIRES[qTire]) ? qTire : initialBuild.defaults.tireId;
+  var initialTireObj = TIRES[initialTireId];
+  var initialWall = (qWall === "0" || qWall === "1")
+    ? (initialTireObj && initialTireObj.allowTanWall ? qWall : "0")
+    : initialBuild.defaults.wall;
+  var initialDrive = (qDrive === "0" || qDrive === "1") ? qDrive : initialBuild.defaults.drive;
+  var initialBarColor = (qBar && BAR_COLORS[qBar]) ? qBar : "black";
+  var initialScene = (qScene && LABELS.scene[qScene]) ? qScene : "1";
+
+  var pendingUrlHydration = {
+    paint: qPaint || null,
+    hex: qHex || null,
+    fork: qFork || null,
+    wheelId: (qWheel && WHEELS[qWheel]) ? qWheel : null,
+    tireId: (qTire && TIRES[qTire]) ? qTire : null,
+    wall: (qWall === "0" || qWall === "1") ? initialWall : null,
+    drive: (qDrive === "0" || qDrive === "1") ? qDrive : null,
+    bags: !!qBags,
+    scene: (qScene && LABELS.scene[qScene]) ? qScene : null
+  };
 
   var state = {
     bikeId: initialBikeId,
@@ -615,31 +740,35 @@
     paintName: "官方涂装",
     paintFinish: "官方烤漆",
     paintBg: "#151618",
-    customPaintOpen: false,
-    customPaintHex: null,
-    customForkHex: null,
-    barColor: "black",
-    wheelId: initialBuild.defaults.wheelId,
-    tireId: initialBuild.defaults.tireId,
-    wall: initialBuild.defaults.wall,
-    drive: initialBuild.defaults.drive,
+    customPaintOpen: !!(qPaint === "custom" || qHex),
+    customPaintHex: qHex || null,
+    customForkHex: qFork || qHex || null,
+    barColor: initialBarColor,
+    wheelId: initialWheelId,
+    tireId: initialTireId,
+    wall: initialWall,
+    drive: initialDrive,
     pedals: false,
     bottles: { "0": false, "1": false, "2": !!qExt },
-    fullBags: false,
-    scene: "1",
+    fullBags: !!qBags,
+    scene: initialScene,
     view: "default",
     exploded: false,
     weighing: false,
+    turntable: false,
     height: initialSizeObj ? initialSizeObj.ideal : 174,
     sizeKey: initialSizeObj ? initialSizeObj.key : "M",
-    manualOrbit: false
+    manualOrbit: false,
+    lastCameraZone: "reset",
+    mobTrayMode: null,
+    sheetExpanded: false
   };
 
   /* =========================================================================
-   * 3. Same-Origin 3D Studio Engine Bridge
+   * 3. Same-Origin 3D Studio Engine Bridge (Defensive RC2 + Smooth 360° Orbit)
    * ========================================================================= */
   var EMBED_CSS = [
-    "/* Injected by 宇宙E-BIKE 3D Configurator v4 */",
+    "/* Injected by 宇宙E-BIKE 3D Configurator v5 */",
     "html, body, #studio40 { background: #f4f4f6 !important; overflow: hidden !important; }",
     "#studio40 header, #studio40 #models, #studio40 #detail, #studio40 #editor, #studio40 footer,",
     "#studio40 #info, #studio40 #choose28, #studio40 #lab28, #studio40 #rtDock34, #studio40 #faces,",
@@ -664,6 +793,8 @@
     "}"
   ].join("\n");
 
+  var TURNTABLE_PTR_ID = 9991;
+
   function StudioBridge(iframeEl, hooks) {
     this.iframe = iframeEl;
     this.hooks = hooks || {};
@@ -673,6 +804,11 @@
     this.observers = [];
     this.initializedWhiteStudio = false;
     this.boundCanvas = null;
+    this.turntableRaf = 0;
+    this.turntableActive = false;
+    this.turntableX = 0;
+    this.turntableY = 0;
+    this.turntableLastTime = 0;
     this._bindIframe();
   }
 
@@ -722,9 +858,38 @@
     var canvas = doc.querySelector("canvas");
     if (!canvas || canvas === this.boundCanvas) return;
     this.boundCanvas = canvas;
-    canvas.addEventListener("pointerdown", function () {
-      if (self.hooks.onUserOrbitStart) self.hooks.onUserOrbitStart();
-    }, { passive: true });
+
+    /* Guard setPointerCapture/releasePointerCapture only for our synthetic 360° turntable ID */
+    if (!canvas.__cfgCapturePatched) {
+      canvas.__cfgCapturePatched = true;
+      var origSet = canvas.setPointerCapture ? canvas.setPointerCapture.bind(canvas) : null;
+      var origRel = canvas.releasePointerCapture ? canvas.releasePointerCapture.bind(canvas) : null;
+      if (origSet) {
+        canvas.setPointerCapture = function (id) {
+          if (id === TURNTABLE_PTR_ID) return;
+          return origSet(id);
+        };
+      }
+      if (origRel) {
+        canvas.releasePointerCapture = function (id) {
+          if (id === TURNTABLE_PTR_ID) return;
+          return origRel(id);
+        };
+      }
+    }
+
+    canvas.addEventListener("pointerdown", function (e) {
+      if (e && e.isTrusted) {
+        if (self.turntableActive) self.setTurntable(false, true);
+        if (self.hooks.onUserOrbitStart) self.hooks.onUserOrbitStart();
+      }
+    }, { passive: true, capture: true });
+
+    canvas.addEventListener("wheel", function (e) {
+      if (e && e.isTrusted && self.turntableActive) {
+        self.setTurntable(false, true);
+      }
+    }, { passive: true, capture: true });
   };
 
   StudioBridge.prototype._startReadyPoll = function () {
@@ -752,7 +917,7 @@
 
         if (!self.initializedWhiteStudio) {
           self.initializedWhiteStudio = true;
-          self._clickSelector('[data-set="1"]');
+          self._clickSelector('[data-set="' + (state.scene || "1") + '"]');
           self._clickSelector('[data-transfer="0"]');
           self._forceRecenter();
         }
@@ -838,6 +1003,109 @@
     return true;
   };
 
+  StudioBridge.prototype.captureSnapshot = function () {
+    var win = this._win();
+    if (win && typeof win.captureStudio58 === "function") {
+      try {
+        var dataUrl = win.captureStudio58();
+        if (dataUrl && dataUrl.length > 1500) return dataUrl;
+      } catch (e) {}
+    }
+    return null;
+  };
+
+  StudioBridge.prototype.setTurntable = function (enable, silentCancel) {
+    var self = this;
+    var win = this._win();
+    var doc = this._doc();
+
+    if (win && typeof win.setTurntable58 === "function") {
+      try {
+        win.setTurntable58(!!enable);
+        this.turntableActive = !!enable;
+        if (!enable && silentCancel && this.hooks.onTurntableStop) this.hooks.onTurntableStop();
+        return;
+      } catch (e) {}
+    }
+
+    if (!enable) {
+      if (this.turntableRaf) {
+        cancelAnimationFrame(this.turntableRaf);
+        this.turntableRaf = 0;
+      }
+      if (this.turntableActive && doc && win) {
+        var cEnd = doc.querySelector("canvas");
+        if (cEnd) {
+          try {
+            cEnd.dispatchEvent(new win.PointerEvent("pointerup", {
+              bubbles: true,
+              pointerId: TURNTABLE_PTR_ID,
+              pointerType: "mouse",
+              button: 0,
+              buttons: 0,
+              clientX: this.turntableX,
+              clientY: this.turntableY
+            }));
+          } catch (e) {}
+        }
+      }
+      this.turntableActive = false;
+      if (silentCancel && this.hooks.onTurntableStop) this.hooks.onTurntableStop();
+      return;
+    }
+
+    if (!doc || !win) return;
+    this._bindCanvasInteraction();
+    var canvas = doc.querySelector("canvas");
+    if (!canvas) return;
+
+    var rect = canvas.getBoundingClientRect();
+    this.turntableX = Math.round(rect.left + rect.width * 0.5);
+    this.turntableY = Math.round(rect.top + rect.height * 0.52);
+    this.turntableActive = true;
+    this.turntableLastTime = performance.now();
+
+    try {
+      canvas.dispatchEvent(new win.PointerEvent("pointerdown", {
+        bubbles: true,
+        pointerId: TURNTABLE_PTR_ID,
+        pointerType: "mouse",
+        button: 0,
+        buttons: 1,
+        clientX: this.turntableX,
+        clientY: this.turntableY
+      }));
+    } catch (e) {
+      this.turntableActive = false;
+      return;
+    }
+
+    function step(now) {
+      if (!self.turntableActive) return;
+      var dt = Math.min(48, Math.max(8, now - self.turntableLastTime));
+      self.turntableLastTime = now;
+      /* Slow showroom orbit (~44px/sec horizontal drag) */
+      self.turntableX += (dt / 1000) * 46;
+      try {
+        canvas.dispatchEvent(new win.PointerEvent("pointermove", {
+          bubbles: true,
+          pointerId: TURNTABLE_PTR_ID,
+          pointerType: "mouse",
+          button: 0,
+          buttons: 1,
+          clientX: self.turntableX,
+          clientY: self.turntableY
+        }));
+      } catch (e) {
+        self.setTurntable(false, true);
+        return;
+      }
+      self.turntableRaf = requestAnimationFrame(step);
+    }
+
+    this.turntableRaf = requestAnimationFrame(step);
+  };
+
   StudioBridge.prototype.getPaintPresets = function () {
     var doc = this._doc();
     var win = this._win();
@@ -863,7 +1131,10 @@
       var dot = btn.querySelector("i");
       var label = btn.textContent.trim();
       var spec = rc2Specs[label] || null;
-      var bg = (spec && (spec.swatch || spec.background)) || (dot ? dot.style.background || dot.style.backgroundImage || "#cccccc" : "#cccccc");
+      var bg =
+        (spec && (spec.swatch || spec.background)) ||
+        PAINT_SWATCH_CRAFT[label] ||
+        (dot ? dot.style.background || dot.style.backgroundImage || "#cccccc" : "#cccccc");
       var rawTitle = btn.getAttribute("title") || "";
       var finish = (spec && (spec.finish || spec.subtitle)) || PAINT_FINISHES[label] || (rawTitle && rawTitle !== label ? rawTitle : "官方烤漆");
       presets.push({
@@ -972,6 +1243,7 @@
     var self = this;
     var bike = BIKES[bikeId];
     if (!bike) return;
+    this.setTurntable(false, true);
     this.enqueue(function (doc) {
       if (!doc) return;
       var targetBtn = doc.getElementById(bike.studioBtn);
@@ -1077,6 +1349,7 @@
 
   StudioBridge.prototype.setWeighMode = function (enable, fallbackScene) {
     var self = this;
+    this.setTurntable(false, true);
     this.enqueue(function (doc) {
       if (!doc) return;
       if (enable) {
@@ -1102,6 +1375,7 @@
   };
 
   StudioBridge.prototype.toggleExplode = function () {
+    this.setTurntable(false, true);
     this.enqueue(function (doc) {
       if (!doc) return;
       var btn = doc.getElementById("explode");
@@ -1110,6 +1384,7 @@
   };
 
   StudioBridge.prototype.setCameraView = function (viewId) {
+    this.setTurntable(false, true);
     this.enqueue(function (doc) {
       if (!doc) return;
       var map = {
@@ -1137,7 +1412,7 @@
   };
 
   /* =========================================================================
-   * 4. Helpers & Animated Price Roll
+   * 4. Helpers, Animated Price Roll & Whisper-Quiet Telemetry Delta Chips
    * ========================================================================= */
   var $ = function (id) { return document.getElementById(id); };
 
@@ -1156,6 +1431,10 @@
   function currentWheel() { return WHEELS[state.wheelId] || WHEELS["illusion-4550"]; }
   function currentTire() { return TIRES[state.tireId] || TIRES["michelin-power-cup"]; }
 
+  function isDarkStage() {
+    return !state.weighing && !!DARK_SCENES[state.scene];
+  }
+
   function currentTotalPrice() {
     var bike = currentBike();
     var build = currentBuild();
@@ -1169,12 +1448,17 @@
 
   function formatInstallmentShort(totalPrice) {
     var monthly = Math.round(totalPrice / 24);
-    return "24期免息 · 约 ¥" + monthly.toLocaleString("zh-CN") + "/期";
+    return "24期免息 · 约¥" + monthly.toLocaleString("zh-CN") + "/期";
   }
 
   function formatInstallmentFull(totalPrice) {
     var monthly = Math.round(totalPrice / 24);
-    return "24期免息 · 约 ¥" + monthly.toLocaleString("zh-CN") + "/期";
+    return "24期免息 · 约¥" + monthly.toLocaleString("zh-CN") + "/期｜以淘宝结算页为准";
+  }
+
+  function formatSizeLabel(sz) {
+    if (!sz) return "";
+    return sz.label.indexOf("(") !== -1 ? sz.label : (sz.label + " 码");
   }
 
   function recommendedSizeForHeight(bike, cm) {
@@ -1192,12 +1476,6 @@
     }
     if (bestDist < Infinity) return best;
     return cm < bike.sizes[0].min ? bike.sizes[0] : bike.sizes[bike.sizes.length - 1];
-  }
-
-  function normalizeHex(str) {
-    if (!str) return null;
-    var clean = str.trim().replace(/^#/, "");
-    return /^[0-9a-fA-F]{6}$/.test(clean) ? "#" + clean.toUpperCase() : null;
   }
 
   var displayedPrice = currentTotalPrice();
@@ -1237,6 +1515,21 @@
     priceAnimRaf = requestAnimationFrame(tick);
   }
 
+  var deltaTimer = 0;
+  function showDeltaChip(text, isNeutral) {
+    var el = $("stage-delta-chip");
+    if (!el || !text) return;
+    clearTimeout(deltaTimer);
+    el.hidden = true;
+    el.textContent = text;
+    el.classList.toggle("is-neutral", !!isNeutral);
+    void el.offsetWidth; // restart CSS keyframe cleanly
+    el.hidden = false;
+    deltaTimer = setTimeout(function () {
+      el.hidden = true;
+    }, 1880);
+  }
+
   var toastTimer = 0;
   function showToast(msg) {
     var el = $("cfg-toast");
@@ -1260,12 +1553,21 @@
   }
 
   function choreographCamera(zone, viewTag) {
-    if (state.manualOrbit || state.exploded || state.weighing) return;
+    if (state.manualOrbit || state.exploded || state.weighing || state.turntable) return;
+    state.lastCameraZone = zone || "reset";
     if (viewTag) {
       state.view = viewTag;
       renderStageControls();
     }
     bridge.focusZone(zone);
+  }
+
+  function escapeHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
   /* =========================================================================
@@ -1308,6 +1610,27 @@
 
     $("btn-extender").hidden = !bike.supportsExtender;
     $("oi-upgrade-card").hidden = bike.supportsExtender;
+  }
+
+  function scrollActiveBuildIntoView(instant) {
+    var scroller = $("cfg-rail-scroll");
+    var list = $("build-list");
+    if (!scroller || !list) return;
+    var activeCard = list.querySelector('[aria-checked="true"]');
+    if (!activeCard) return;
+
+    requestAnimationFrame(function () {
+      var scRect = scroller.getBoundingClientRect();
+      var cardRect = activeCard.getBoundingClientRect();
+      /* Only adjust if the active card is below the visible scroll fold */
+      if (cardRect.bottom > scRect.bottom - 12) {
+        var delta = cardRect.bottom - scRect.bottom + 16;
+        scroller.scrollTo({
+          top: scroller.scrollTop + delta,
+          behavior: instant ? "auto" : "smooth"
+        });
+      }
+    });
   }
 
   function renderBuilds() {
@@ -1385,7 +1708,8 @@
     if (bg) state.paintBg = bg;
     var build = currentBuild();
     var bar = BAR_COLORS[state.barColor] || BAR_COLORS.black;
-    $("selected-paint-label").textContent = build.defaults.frameOnly ? name : (name + " · " + bar.label + "车把");
+    /* Right header label shows only secondary bar finish — eliminates 3× paint-name repetition */
+    $("selected-paint-label").textContent = build.defaults.frameOnly ? "车架组" : (bar.label + "车把");
     $("paint-readout-name").textContent = name;
     $("paint-readout-finish").textContent = state.paintFinish;
     $("paint-readout-dot").style.background = state.paintBg;
@@ -1441,13 +1765,19 @@
     customBtn.setAttribute("role", "radio");
     customBtn.setAttribute("aria-checked", String(state.customPaintOpen || !!state.customPaintHex));
     customBtn.innerHTML =
-      '<i class="cfg-paint-btn__swatch cfg-paint-btn__swatch--custom" aria-hidden="true"></i>' +
+      '<i class="cfg-paint-btn__swatch cfg-paint-btn__swatch--custom" aria-hidden="true">' +
+        '<svg viewBox="0 0 18 18"><path d="M9 4v10M4 9h10"/></svg>' +
+      "</i>" +
       '<span class="cfg-paint-btn__name">自定义</span>';
 
     customBtn.addEventListener("click", function () {
       state.customPaintOpen = true;
-      $("custom-paint-panel").hidden = false;
+      var panel = $("custom-paint-panel");
+      panel.hidden = false;
       commitCustomPaint();
+      try {
+        panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } catch (e) {}
     });
 
     grid.appendChild(customBtn);
@@ -1496,8 +1826,18 @@
     $("step-3-value").textContent = isFrameOnly ? "车架组模式" : (wheel.shortLabel + " · " + tire.shortLabel);
 
     document.querySelectorAll("[data-wheel-id]").forEach(function (btn) {
-      btn.setAttribute("aria-pressed", String(btn.dataset.wheelId === state.wheelId));
+      var id = btn.dataset.wheelId;
+      btn.setAttribute("aria-pressed", String(id === state.wheelId));
+      var stdBadge = btn.querySelector(".cfg-choice-card__std");
+      if (stdBadge) {
+        stdBadge.hidden = id !== build.defaults.wheelId;
+      }
     });
+
+    var previewNote = $("wheel-preview-note");
+    if (previewNote) {
+      previewNote.hidden = isFrameOnly || state.wheelId === build.defaults.wheelId;
+    }
 
     document.querySelectorAll("[data-tire-id]").forEach(function (btn) {
       btn.setAttribute("aria-checked", String(btn.dataset.tireId === state.tireId));
@@ -1544,7 +1884,7 @@
     grid.innerHTML = "";
 
     $("height-output").textContent = state.height + "cm";
-    $("height-rec-tag").textContent = "推荐 " + rec.label + " 码";
+    $("height-rec-tag").textContent = "推荐 " + formatSizeLabel(rec);
 
     bike.sizes.forEach(function (sz) {
       var btn = document.createElement("button");
@@ -1561,15 +1901,75 @@
     });
 
     var active = currentSize();
-    $("size-rec-badge").textContent = active.label + " 码 · " + active.range;
-    $("geo-height").textContent = active.range;
+    $("size-rec-badge").textContent = formatSizeLabel(active) + " · " + active.range;
+    $("geo-tt").textContent = active.tt;
     $("geo-reach").textContent = active.reach;
     $("geo-stack").textContent = active.stack;
   }
 
+  function renderMobTray() {
+    var tray = $("mob-stage-tray");
+    var btnView = $("mob-btn-view");
+    var btnScene = $("mob-btn-scene");
+    if (!tray) return;
+
+    btnView.setAttribute("aria-expanded", String(state.mobTrayMode === "view"));
+    btnScene.setAttribute("aria-expanded", String(state.mobTrayMode === "scene"));
+
+    if (!state.mobTrayMode) {
+      tray.hidden = true;
+      tray.innerHTML = "";
+      return;
+    }
+
+    tray.innerHTML = "";
+    if (state.mobTrayMode === "scene") {
+      SCENE_ORDER.forEach(function (id) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "cfg-mob-tray__btn";
+        b.setAttribute("aria-pressed", String(!state.weighing && state.scene === id));
+        b.textContent = LABELS.scene[id];
+        b.addEventListener("click", function () {
+          selectScene(id);
+          state.mobTrayMode = null;
+          renderMobTray();
+        });
+        tray.appendChild(b);
+      });
+    } else if (state.mobTrayMode === "view") {
+      VIEW_ORDER.forEach(function (id) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "cfg-mob-tray__btn";
+        b.setAttribute("aria-pressed", String(!state.turntable && state.view === id));
+        b.textContent = LABELS.view[id];
+        b.addEventListener("click", function () {
+          selectView(id);
+          state.mobTrayMode = null;
+          renderMobTray();
+        });
+        tray.appendChild(b);
+      });
+      var orb = document.createElement("button");
+      orb.type = "button";
+      orb.className = "cfg-mob-tray__btn";
+      orb.setAttribute("aria-pressed", String(state.turntable));
+      orb.textContent = state.turntable ? "停止 360°" : "360° 巡展";
+      orb.addEventListener("click", function () {
+        toggleTurntable();
+        state.mobTrayMode = null;
+        renderMobTray();
+      });
+      tray.appendChild(orb);
+    }
+
+    tray.hidden = false;
+  }
+
   function renderStageControls() {
     document.querySelectorAll("[data-view]").forEach(function (btn) {
-      btn.setAttribute("aria-pressed", String(btn.dataset.view === state.view));
+      btn.setAttribute("aria-pressed", String(!state.turntable && btn.dataset.view === state.view));
     });
 
     document.querySelectorAll("[data-scene]").forEach(function (btn) {
@@ -1577,19 +1977,26 @@
       btn.setAttribute("aria-pressed", String(isCurrent));
     });
 
-    var isDark = !state.weighing && !!DARK_SCENES[state.scene];
+    var isDark = isDarkStage();
+    var isOutdoor = !state.weighing && !!OUTDOOR_SCENES[state.scene];
     $("cfg-stage").classList.toggle("stage--dark", isDark);
+    $("cfg-stage").classList.toggle("stage--outdoor", isOutdoor);
+    $("cfg-app").classList.toggle("app--dark-stage", isDark);
 
     $("btn-explode").setAttribute("aria-pressed", String(state.exploded));
     $("explode-label").textContent = state.exploded ? "复原" : "爆炸图";
     $("mob-btn-explode").setAttribute("aria-pressed", String(state.exploded));
     $("mob-btn-explode").textContent = state.exploded ? "复原" : "爆炸图";
 
+    var ttBtn = $("btn-turntable");
+    if (ttBtn) ttBtn.setAttribute("aria-pressed", String(state.turntable));
+
     $("btn-weigh").setAttribute("aria-pressed", String(state.weighing));
     $("weigh-btn-label").textContent = state.weighing ? "退出 3D 称重预览" : "在 3D 舞台中开启称重预览";
 
     $("mob-scene-label").textContent = LABELS.scene[state.scene] || "白棚";
-    $("mob-view-label").textContent = LABELS.view[state.view] || "整车";
+    $("mob-view-label").textContent = state.turntable ? "360°" : (LABELS.view[state.view] || "整车");
+    renderMobTray();
   }
 
   function renderSummaryAndPills(animatePrice) {
@@ -1633,7 +2040,7 @@
 
     var rows = build.weightBreakdown.slice();
     if (bike.supportsExtender && state.bottles["2"]) {
-      rows.push(["选配：下管水壶增程电池", "待实测回填", true]);
+      rows.push(["选配：水壶增程电池", "下管增程电池（双电200km*）", false]);
     }
     if (state.fullBags) {
       rows.push(["示意：满载旅行车包（另购）", "不计入裸车重量", true]);
@@ -1656,7 +2063,7 @@
   function getSelectedAccessoryNames() {
     var bike = currentBike();
     var list = [];
-    if (bike.supportsExtender && state.bottles["2"]) list.push("水壶增程电池（下管安装 · 双电200km*，+¥1,999）");
+    if (bike.supportsExtender && state.bottles["2"]) list.push("水壶增程电池（双电200km*，+¥1,999）");
     if (state.pedals) list.push("脚踏预览");
     if (state.fullBags) list.push("满载车包示意（车包另购）");
     return list;
@@ -1667,6 +2074,13 @@
     return tire.allowTanWall ? tire.label + " · " + LABELS.wall[state.wall] : tire.label;
   }
 
+  function currentPaintCode() {
+    if (state.customPaintHex) {
+      return "C" + state.customPaintHex.replace("#", "").toUpperCase();
+    }
+    return PAINT_CODES[state.paintName] || "STD";
+  }
+
   function generateConfigCode() {
     var bike = currentBike();
     var build = currentBuild();
@@ -1675,25 +2089,42 @@
     var parts = [
       bike.code,
       build.shortCode,
+      currentPaintCode(),
       build.defaults.frameOnly ? "FRAME" : (wheel.code + "-" + tire.code + (tire.allowTanWall ? LABELS.wallCode[state.wall] : "B")),
       state.sizeKey
     ];
     if (bike.supportsExtender && state.bottles["2"]) parts.push("2BAT");
-    if (state.customPaintHex) parts.push(state.customPaintHex.replace("#", ""));
     return parts.join("-");
   }
 
   function buildShareUrl() {
     try {
       var u = new URL(window.location.href);
+      ["bike", "build", "paint", "hex", "fork", "bar", "barColor", "wheel", "tire", "wall", "drive", "bags", "ext", "size", "scene"].forEach(function (k) {
+        u.searchParams.delete(k);
+      });
       u.searchParams.set("bike", state.bikeId);
       u.searchParams.set("build", state.buildId);
-      u.searchParams.set("size", state.sizeKey);
-      if (currentBike().supportsExtender && state.bottles["2"]) {
-        u.searchParams.set("ext", "1");
-      } else {
-        u.searchParams.delete("ext");
+      if (state.customPaintHex) {
+        u.searchParams.set("paint", "custom");
+        u.searchParams.set("hex", state.customPaintHex.replace("#", ""));
+        if (state.customForkHex && state.customForkHex !== state.customPaintHex) {
+          u.searchParams.set("fork", state.customForkHex.replace("#", ""));
+        }
+      } else if (state.paintName && state.paintName !== "官方涂装") {
+        u.searchParams.set("paint", state.paintName);
       }
+      if (!currentBuild().defaults.frameOnly) {
+        u.searchParams.set("bar", state.barColor);
+        u.searchParams.set("wheel", state.wheelId);
+        u.searchParams.set("tire", state.tireId);
+        if (currentTire().allowTanWall) u.searchParams.set("wall", String(state.wall));
+        u.searchParams.set("drive", String(state.drive));
+      }
+      if (state.fullBags) u.searchParams.set("bags", "1");
+      if (currentBike().supportsExtender && state.bottles["2"]) u.searchParams.set("ext", "1");
+      u.searchParams.set("size", state.sizeKey);
+      if (state.scene && state.scene !== "1") u.searchParams.set("scene", state.scene);
       return u.toString();
     } catch (e) {
       return window.location.href;
@@ -1717,7 +2148,7 @@
       "【宇宙E-BIKE 选配清单】",
       "配置编号：" + generateConfigCode(),
       "车型：" + bike.name,
-      "版本：" + build.name + "（" + formatPrice(build.price) + "）",
+      "版本：" + build.name + " · " + formatPrice(build.price),
       build.barType && build.barType !== "frame" ? "把型：" + LABELS.barType[build.barType] : "",
       "涂装：" + paintText,
       build.defaults.frameOnly ? "方案：车架组" : "车把配色：" + bar.label,
@@ -1725,9 +2156,9 @@
       build.defaults.frameOnly ? "" : "外胎：" + describeTire(),
       build.defaults.frameOnly ? "" : "曲柄：" + LABELS.drive[state.drive],
       "配件与双电：" + (acc.length ? acc.join("、") : "标准配置"),
-      "尺码：" + sz.label + "（身高" + state.height + "cm · Reach " + sz.reach + " / Stack " + sz.stack + "）",
+      "尺码：" + formatSizeLabel(sz) + "（身高" + state.height + "cm · TT " + sz.tt + " / Reach " + sz.reach + " / Stack " + sz.stack + "）",
       "参考重量：" + build.weight,
-      "参考续航：" + (bike.supportsExtender ? (dualOn ? bike.rangeDual : build.rangeSingle) : build.rangeSingle),
+      "参考续航：" + (bike.supportsExtender ? (dualOn ? bike.rangeDual + "*" : build.rangeSingle + "*") : build.rangeSingle),
       "参考总价：" + formatPrice(total) + "（" + formatInstallmentFull(total) + "）",
       "选配链接：" + buildShareUrl(),
       "淘宝官方店：" + build.taobaoUrl
@@ -1740,53 +2171,361 @@
     var build = currentBuild();
     var sz = currentSize();
     var wheel = currentWheel();
+    var tire = currentTire();
     var bar = BAR_COLORS[state.barColor] || BAR_COLORS.black;
     var dualOn = bike.supportsExtender && !!state.bottles["2"];
     var total = currentTotalPrice();
     var acc = getSelectedAccessoryNames();
+    var code = generateConfigCode();
 
-    $("modal-config-code").textContent = generateConfigCode();
+    /* Live 16:9 Studio Snapshot Hero Strip (always ensure full-bike framing if previously zoomed into detail) */
+    var heroStrip = $("modal-hero-strip");
+    var heroImg = $("modal-hero-img");
+    var heroDot = $("modal-hero-dot");
+    var heroCaption = $("modal-hero-caption");
+    var heroTag = $("modal-hero-tag");
+    var isOutdoor = !state.weighing && !!OUTDOOR_SCENES[state.scene];
+
+    function applyHeroSnap() {
+      var liveSnap = bridge.captureSnapshot();
+      if (liveSnap) {
+        heroImg.src = liveSnap;
+        heroTag.textContent = "3D 实时快照 · " + (LABELS.scene[state.scene] || "白棚");
+        heroStrip.classList.remove("is-fallback");
+      } else {
+        heroImg.src = FALLBACK_HERO_IMAGES[bike.id] || FALLBACK_HERO_IMAGES.vapor;
+        heroTag.textContent = "棚拍官图预览";
+        heroStrip.classList.add("is-fallback");
+      }
+      heroStrip.classList.toggle("is-dark", isDarkStage());
+    }
+
+    if (state.lastCameraZone !== "reset" && !state.manualOrbit && !state.exploded && !state.weighing) {
+      state.view = "default";
+      state.lastCameraZone = "reset";
+      renderStageControls();
+      bridge.focusZone("reset");
+      applyHeroSnap();
+      setTimeout(function () {
+        if (!$("config-modal").hidden) applyHeroSnap();
+      }, 850);
+    } else {
+      applyHeroSnap();
+    }
+    heroDot.style.background = state.customPaintHex || state.paintBg || "#151618";
+    heroCaption.textContent = bike.name + " · " + build.shortName + " · " + (state.customPaintHex ? ("自定义 " + state.customPaintHex) : state.paintName);
+
+    $("modal-config-code").textContent = code;
     $("modal-price").textContent = formatPrice(total);
     $("modal-installment").textContent = formatInstallmentFull(total);
     $("modal-taobao-link").href = build.taobaoUrl;
-    $("modal-core-specs").textContent = "车型平台：" + bike.coreSpecs;
+
+    var rangeDisplay = bike.supportsExtender ? (dualOn ? bike.rangeDual + "*" : build.rangeSingle + "*") : build.rangeSingle;
+    $("modal-weight-range").textContent = build.weight + " · " + rangeDisplay;
 
     var paintText = state.customPaintHex
-      ? "自定义涂装 " + state.customPaintHex + (state.customForkHex && state.customForkHex !== state.customPaintHex ? " / 前叉 " + state.customForkHex : "")
+      ? "自定义 " + state.customPaintHex + (state.customForkHex && state.customForkHex !== state.customPaintHex ? " / 前叉 " + state.customForkHex : "")
       : state.paintName + " · " + state.paintFinish;
 
+    /* Compact 6-row merged spec grid (3 visual rows in 2 columns on desktop -> 0 scroll at 1440×900) */
     var rows = [
-      ["车型", bike.name],
-      ["版本", build.name + "（" + formatPrice(build.price) + "）"],
-      ["涂装", paintText]
+      ["车型版本", bike.name + " · " + build.name],
+      ["涂装方案", paintText]
     ];
 
     if (!build.defaults.frameOnly) {
-      if (build.barType && LABELS.barType[build.barType]) rows.push(["把型", LABELS.barType[build.barType]]);
-      rows.push(["车把配色", bar.label]);
-      rows.push(["轮组", wheel.label]);
-      rows.push(["外胎", describeTire()]);
-      rows.push(["曲柄", LABELS.drive[state.drive]]);
+      var barStr = (build.barType && LABELS.barType[build.barType] ? LABELS.barType[build.barType] + " · " : "") + bar.label + "车把";
+      var tireShort = tire.allowTanWall ? (tire.label + " · " + LABELS.wall[state.wall]) : tire.label;
+      rows.push(["车把配置", barStr]);
+      rows.push(["轮组外胎", wheel.shortLabel + " · " + tireShort]);
+      rows.push(["曲柄配件", LABELS.drive[state.drive] + (acc.length ? " · " + (dualOn ? "双电 +¥1,999" : acc[0]) : "")]);
     } else {
-      rows.push(["方案形态", "单独车架组"]);
+      rows.push(["方案形态", "单独车架组（自选装车）"]);
+      rows.push(["配件方案", acc.length ? acc.join("、") : "标准配置"]);
+      rows.push(["核心平台", bike.id === "vapor" ? "碳架含原厂三电体系" : "预留无损加电接口"]);
     }
 
-    rows.push(["配件与双电", acc.length ? acc.join("、") : "标准配置"]);
-    rows.push(["尺码与几何", sz.label + "（Reach " + sz.reach + " / Stack " + sz.stack + "）"]);
-    rows.push(["参考重量 / 续航", build.weight + " · " + (bike.supportsExtender ? (dualOn ? bike.rangeDual + "*" : build.rangeSingle + "*") : build.rangeSingle)]);
+    rows.push(["尺码几何", formatSizeLabel(sz) + " · TT " + sz.tt + " / R " + sz.reach + " / S " + sz.stack]);
 
     var dl = $("modal-spec-list");
     dl.innerHTML = "";
     rows.forEach(function (pair) {
       var row = document.createElement("div");
       row.className = "cfg-spec-dl__row";
-      row.innerHTML = "<dt>" + pair[0] + "</dt><dd>" + pair[1] + "</dd>";
+      row.innerHTML = "<dt>" + escapeHtml(pair[0]) + "</dt><dd title=\"" + escapeHtml(pair[1]) + "\">" + escapeHtml(pair[1]) + "</dd>";
       dl.appendChild(row);
     });
+
+    updateCompareBadges();
+  }
+
+  function renderWechatModal() {
+    var bike = currentBike();
+    var build = currentBuild();
+    var total = currentTotalPrice();
+    var paintLabel = state.customPaintHex ? ("自定义 " + state.customPaintHex) : state.paintName;
+    var dualTag = (bike.supportsExtender && state.bottles["2"]) ? " · 双电" : "";
+    $("wechat-config-summary").textContent =
+      bike.name + " · " + build.shortName + " · " + paintLabel + dualTag + " · " + formatPrice(total);
   }
 
   /* =========================================================================
-   * 6. Sticky Step Jump-Nav Scroll Spy
+   * 6. Compare 2 Saved Builds (localStorage, 5-Row Side-by-Side Comparison)
+   * ========================================================================= */
+  function loadSavedBuilds() {
+    try {
+      var raw = localStorage.getItem(COMPARE_STORAGE_KEY);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr.slice(0, 2) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveSavedBuilds(list) {
+    try {
+      localStorage.setItem(COMPARE_STORAGE_KEY, JSON.stringify(list.slice(0, 2)));
+    } catch (e) {}
+    updateCompareBadges();
+  }
+
+  function createCurrentSnapshot() {
+    var bike = currentBike();
+    var build = currentBuild();
+    var wheel = currentWheel();
+    var dualOn = bike.supportsExtender && !!state.bottles["2"];
+    var rangeText = bike.supportsExtender ? (dualOn ? bike.rangeDual + "*" : build.rangeSingle + "*") : build.rangeSingle;
+    var barLabel = build.defaults.frameOnly
+      ? "独立车架组"
+      : ((LABELS.barType[build.barType] || "") + " · " + (BAR_COLORS[state.barColor] ? BAR_COLORS[state.barColor].label : "黑色") + "车把");
+    var paintLabel = state.customPaintHex ? ("自定义 " + state.customPaintHex) : state.paintName;
+
+    return {
+      code: generateConfigCode(),
+      bikeId: state.bikeId,
+      bikeName: bike.name,
+      bikeKicker: bike.kicker,
+      buildId: state.buildId,
+      buildName: build.name,
+      barTypeLabel: barLabel,
+      paintName: paintLabel,
+      paintBg: state.customPaintHex || state.paintBg || "#151618",
+      customPaintHex: state.customPaintHex || null,
+      customForkHex: state.customForkHex || null,
+      barColor: state.barColor,
+      wheelId: state.wheelId,
+      wheelLabel: build.defaults.frameOnly ? "自选轮组" : wheel.shortLabel,
+      tireId: state.tireId,
+      wall: state.wall,
+      drive: state.drive,
+      extender: dualOn,
+      fullBags: !!state.fullBags,
+      sizeKey: state.sizeKey,
+      height: state.height,
+      price: currentTotalPrice(),
+      weight: build.weight,
+      range: rangeText
+    };
+  }
+
+  function updateCompareBadges() {
+    var list = loadSavedBuilds();
+    var countText = list.length + "/2";
+    var modalCount = $("modal-compare-count");
+    if (modalCount) modalCount.textContent = countText;
+
+    var dockBtn = $("btn-dock-compare");
+    var dockCount = $("dock-compare-count");
+    if (dockBtn && dockCount) {
+      dockCount.textContent = countText;
+      dockBtn.hidden = list.length === 0;
+    }
+
+    var pinBtn = $("btn-pin-compare");
+    if (pinBtn) {
+      var code = generateConfigCode();
+      var alreadyPinned = list.some(function (item) { return item.code === code; });
+      pinBtn.classList.toggle("is-pinned", alreadyPinned);
+      pinBtn.textContent = alreadyPinned ? "已加入对比" : "+ 对比";
+    }
+  }
+
+  function pinCurrentBuildToCompare() {
+    var list = loadSavedBuilds();
+    var snap = createCurrentSnapshot();
+    var existsIdx = list.findIndex(function (item) { return item.code === snap.code; });
+    if (existsIdx !== -1) {
+      list[existsIdx] = snap;
+      saveSavedBuilds(list);
+      showToast("当前方案已在对比列表（" + list.length + "/2）");
+      return;
+    }
+    if (list.length >= 2) {
+      list.shift();
+      list.push(snap);
+      saveSavedBuilds(list);
+      showToast("已更新对比方案（2/2）");
+    } else {
+      list.push(snap);
+      saveSavedBuilds(list);
+      showToast("已加入对比方案（" + list.length + "/2）");
+    }
+  }
+
+  function applySavedSnapshot(snap) {
+    if (!snap || !BIKES[snap.bikeId]) return;
+    closeModal("compare-modal");
+    closeModal("config-modal");
+
+    var applyDetails = function () {
+      state.barFilter = "all";
+      selectBuild(snap.buildId, false, false);
+      state.barColor = BAR_COLORS[snap.barColor] ? snap.barColor : "black";
+      state.wheelId = WHEELS[snap.wheelId] ? snap.wheelId : currentBuild().defaults.wheelId;
+      state.tireId = TIRES[snap.tireId] ? snap.tireId : currentBuild().defaults.tireId;
+      state.wall = snap.wall === "1" && currentTire().allowTanWall ? "1" : "0";
+      state.drive = snap.drive === "1" ? "1" : "0";
+      state.bottles["2"] = !!(currentBike().supportsExtender && snap.extender);
+      state.fullBags = !!snap.fullBags;
+      state.sizeKey = snap.sizeKey || state.sizeKey;
+      state.height = snap.height || state.height;
+
+      if (snap.customPaintHex) {
+        state.customPaintOpen = true;
+        state.customPaintHex = snap.customPaintHex;
+        state.customForkHex = snap.customForkHex || snap.customPaintHex;
+        $("custom-paint-panel").hidden = false;
+        $("custom-frame-color").value = state.customPaintHex;
+        $("custom-frame-hex").value = state.customPaintHex;
+        bridge.applyCustomPaint(state.customPaintHex, state.customForkHex);
+        updatePaintActiveUI(-1, "自定义 " + state.customPaintHex, "专属定制烤漆", state.customPaintHex);
+      } else {
+        state.customPaintOpen = false;
+        state.customPaintHex = null;
+        state.customForkHex = null;
+        $("custom-paint-panel").hidden = true;
+        var presets = bridge.getPaintPresets();
+        var match = presets.find(function (p) { return p.name === snap.paintName; });
+        if (match) {
+          state.paintIndex = match.index;
+          bridge.selectPaintPreset(match.index);
+          updatePaintActiveUI(match.index, match.name, match.finish, match.background);
+        }
+      }
+
+      renderBuilds();
+      renderBarColorUI();
+      renderComponentsUI();
+      renderAccessoriesUI();
+      renderSizes();
+      renderSummaryAndPills(true);
+
+      var b = currentBuild();
+      bridge.setFrameOnly(!!b.defaults.frameOnly);
+      if (!b.defaults.frameOnly) {
+        if (b.barType === "drop" || b.barType === "flat") bridge.setBarType(b.barType);
+        syncWheelToStudio();
+        syncTireToStudio();
+        bridge.setComponent("data-drive", state.drive);
+        bridge.setHandlebarColor((BAR_COLORS[state.barColor] || BAR_COLORS.black).hex);
+      }
+      if (currentBike().supportsExtender) {
+        bridge.setToggleAttr("data-bottle", "2", !!state.bottles["2"]);
+      }
+      bridge.setFullBags(state.fullBags, currentBike().bagIds);
+      showToast("已切换至 " + snap.bikeName + " · " + snap.buildName);
+    };
+
+    if (snap.bikeId !== state.bikeId) {
+      selectBike(snap.bikeId, snap.buildId, applyDetails);
+    } else {
+      applyDetails();
+    }
+  }
+
+  function renderCompareModal() {
+    var body = $("compare-modal-body");
+    if (!body) return;
+    var list = loadSavedBuilds();
+
+    if (list.length === 0) {
+      body.innerHTML =
+        '<div class="cfg-compare-empty">' +
+          "<p>还没有加入对比的方案。</p>" +
+          "<p>点击下方按钮，将当前选配的车型与配置固定到对比栏，最多支持 2 套方案同屏对比。</p>" +
+        "</div>";
+      return;
+    }
+
+    var grid = document.createElement("div");
+    grid.className = "cfg-compare-grid";
+
+    list.forEach(function (item, idx) {
+      var card = document.createElement("div");
+      card.className = "cfg-compare-card";
+      card.innerHTML =
+        '<div class="cfg-compare-card__head">' +
+          "<div>" +
+            '<span class="cfg-compare-card__bike">' + escapeHtml(item.bikeName) + "</span>" +
+            '<h3 class="cfg-compare-card__title">' + escapeHtml(item.buildName) + "</h3>" +
+            '<span class="cfg-compare-card__code">' + escapeHtml(item.code) + "</span>" +
+          "</div>" +
+          '<button type="button" class="cfg-icon-close" data-remove-compare="' + idx + '" aria-label="移除此对比方案">×</button>' +
+        "</div>" +
+        '<dl class="cfg-compare-dl">' +
+          '<div class="cfg-compare-dl__row"><dt>参考总价</dt><dd>' + escapeHtml(formatPrice(item.price)) + "</dd></div>" +
+          '<div class="cfg-compare-dl__row"><dt>参考重量</dt><dd>' + escapeHtml(item.weight) + "</dd></div>" +
+          '<div class="cfg-compare-dl__row"><dt>参考续航</dt><dd>' + escapeHtml(item.range) + "</dd></div>" +
+          '<div class="cfg-compare-dl__row"><dt>车架与把型</dt><dd>' + escapeHtml(item.barTypeLabel) + "</dd></div>" +
+          '<div class="cfg-compare-dl__row"><dt>涂装与轮组</dt><dd>' + escapeHtml(item.paintName + " · " + item.wheelLabel) + "</dd></div>" +
+        "</dl>" +
+        '<button type="button" class="cfg-compare-card__apply" data-apply-compare="' + idx + '">切换为此方案</button>';
+
+      grid.appendChild(card);
+    });
+
+    if (list.length === 1) {
+      var emptySlot = document.createElement("div");
+      emptySlot.className = "cfg-compare-card cfg-compare-card--empty";
+      emptySlot.innerHTML =
+        "<p>再配置一套方案加入对比<br>即可并排查看价格、重量与续航差异</p>" +
+        '<button type="button" class="cfg-btn-copy cfg-btn-copy--ghost" id="btn-slot-pin-current">+ 加入当前配置</button>';
+      grid.appendChild(emptySlot);
+    }
+
+    body.innerHTML = "";
+    body.appendChild(grid);
+
+    body.querySelectorAll("[data-remove-compare]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var i = parseInt(btn.dataset.removeCompare, 10);
+        var next = loadSavedBuilds();
+        next.splice(i, 1);
+        saveSavedBuilds(next);
+        renderCompareModal();
+      });
+    });
+
+    body.querySelectorAll("[data-apply-compare]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var i = parseInt(btn.dataset.applyCompare, 10);
+        var arr = loadSavedBuilds();
+        if (arr[i]) applySavedSnapshot(arr[i]);
+      });
+    });
+
+    var slotPin = $("btn-slot-pin-current");
+    if (slotPin) {
+      slotPin.addEventListener("click", function () {
+        pinCurrentBuildToCompare();
+        renderCompareModal();
+      });
+    }
+  }
+
+  /* =========================================================================
+   * 7. Sticky Step Jump-Nav Scroll Spy
    * ========================================================================= */
   var STEP_IDS = ["step-build", "step-paint", "step-wheels", "step-accessories", "step-size"];
 
@@ -1838,7 +2577,7 @@
   }
 
   /* =========================================================================
-   * 7. Actions
+   * 8. Actions
    * ========================================================================= */
   function syncTireToStudio() {
     var tire = currentTire();
@@ -1882,6 +2621,15 @@
 
     var barTypeChanged = prevBuild && prevBuild.barType !== build.barType && build.barType !== "frame";
 
+    /* Whisper-Quiet Weight Telemetry Delta Chip */
+    if (isUserClick && prevBuild && prevBuild.id !== build.id && prevBuild.weightKg && build.weightKg) {
+      var diff = Math.round((build.weightKg - prevBuild.weightKg) * 10) / 10;
+      if (diff !== 0) {
+        var sign = diff > 0 ? "+" : "";
+        showDeltaChip(sign + diff.toFixed(1) + "kg", diff > 0);
+      }
+    }
+
     state.buildId = build.id;
     state.wheelId = build.defaults.wheelId;
     state.tireId = build.defaults.tireId;
@@ -1912,13 +2660,26 @@
     }
   }
 
-  function selectBike(bikeId) {
-    if (!BIKES[bikeId] || bikeId === state.bikeId) return;
+  function selectBike(bikeId, overrideBuildId, afterSettled) {
+    if (!BIKES[bikeId]) return;
+    if (bikeId === state.bikeId) {
+      if (overrideBuildId) {
+        state.barFilter = "all";
+        selectBuild(overrideBuildId, true, true);
+        scrollActiveBuildIntoView(false);
+      }
+      if (afterSettled) afterSettled();
+      return;
+    }
+
     var nextBike = BIKES[bikeId];
-    var defaultBuild = nextBike.builds.find(function (b) { return b.id === nextBike.defaultBuildId; }) || nextBike.builds[0];
+    var targetBuild =
+      (overrideBuildId && nextBike.builds.find(function (b) { return b.id === overrideBuildId; })) ||
+      nextBike.builds.find(function (b) { return b.id === nextBike.defaultBuildId; }) ||
+      nextBike.builds[0];
 
     state.bikeId = bikeId;
-    state.buildId = defaultBuild.id;
+    state.buildId = targetBuild.id;
     state.barFilter = "all";
     state.customPaintOpen = false;
     state.customPaintHex = null;
@@ -1926,8 +2687,10 @@
     $("custom-paint-panel").hidden = true;
     state.exploded = false;
     state.fullBags = false;
+    state.turntable = false;
     state.view = "default";
     state.manualOrbit = false;
+    state.mobTrayMode = null;
 
     if (!nextBike.supportsExtender) {
       state.bottles["2"] = false;
@@ -1939,12 +2702,13 @@
     try {
       var u = new URL(window.location.href);
       u.searchParams.set("bike", bikeId);
-      u.searchParams.delete("build");
+      if (overrideBuildId) u.searchParams.set("build", targetBuild.id);
+      else u.searchParams.delete("build");
       window.history.replaceState(null, "", u.pathname + u.search);
     } catch (e) {}
 
     var scroller = $("cfg-rail-scroll");
-    if (scroller) scroller.scrollTo({ top: 0, behavior: "smooth" });
+    if (scroller) scroller.scrollTo({ top: 0, behavior: "auto" });
     setActiveStepNav("step-build");
 
     renderTopBikes();
@@ -1952,7 +2716,8 @@
     renderBuilds();
     renderSizes();
     renderStageControls();
-    selectBuild(defaultBuild.id, false, true);
+    selectBuild(targetBuild.id, false, true);
+    scrollActiveBuildIntoView(false);
 
     setStageLoading("正在载入 " + nextBike.name + "…");
 
@@ -1974,6 +2739,7 @@
         renderAccessoriesUI();
         renderSummaryAndPills(false);
       }
+      if (afterSettled) afterSettled();
     });
   }
 
@@ -1988,6 +2754,7 @@
   function toggleWeighMode(forceState) {
     var next = typeof forceState === "boolean" ? forceState : !state.weighing;
     state.weighing = next;
+    state.turntable = false;
     if (next) state.exploded = false;
     renderStageControls();
     bridge.setWeighMode(next, state.scene);
@@ -2004,15 +2771,67 @@
 
   function selectView(viewId) {
     state.view = viewId;
+    state.turntable = false;
+    state.lastCameraZone = viewId === "default" ? "reset" : viewId;
     if (viewId === "default") state.manualOrbit = false;
     renderStageControls();
     bridge.setCameraView(viewId);
+  }
+
+  function toggleTurntable(forceState) {
+    var next = typeof forceState === "boolean" ? forceState : !state.turntable;
+    if (next && state.weighing) {
+      state.weighing = false;
+      bridge.setScene(state.scene);
+    }
+    state.turntable = next;
+    renderStageControls();
+    bridge.setTurntable(next, false);
+  }
+
+  function setSheetExpanded(expanded) {
+    state.sheetExpanded = !!expanded;
+    $("cfg-app").classList.toggle("is-sheet-expanded", state.sheetExpanded);
+    $("cfg-rail").classList.toggle("is-expanded", state.sheetExpanded);
+    var handle = $("btn-sheet-toggle");
+    if (handle) handle.setAttribute("aria-expanded", String(state.sheetExpanded));
+    if (state.sheetExpanded) {
+      state.mobTrayMode = null;
+      renderMobTray();
+    }
+    setTimeout(function () { bridge._forceRecenter(); }, 300);
+  }
+
+  function openAdvisor() {
+    if (!window.CosmosAdvisor || typeof window.CosmosAdvisor.open !== "function") {
+      showToast("选车顾问模块加载中，请稍候再试");
+      return;
+    }
+    window.CosmosAdvisor.open({
+      theme: isDarkStage() ? "dark" : "light",
+      onApply: function (pick) {
+        if (!pick || !pick.bike) return;
+        var bikeObj = BIKES[pick.bike];
+        var buildObj = bikeObj && bikeObj.builds.find(function (b) { return b.id === pick.buildId; });
+        selectBike(pick.bike, pick.buildId, function () {
+          if (pick.bar === "drop" || pick.bar === "flat") {
+            bridge.setBarType(pick.bar);
+          }
+          choreographCamera("frame", "front");
+        });
+        if (bikeObj && buildObj) {
+          showToast("已为你切换至 " + bikeObj.name + " · " + buildObj.name);
+        }
+      }
+    });
   }
 
   function openModal(id) {
     var el = $(id);
     if (!el) return;
     if (id === "config-modal") renderConfigModal();
+    if (id === "wechat-modal") renderWechatModal();
+    if (id === "compare-modal") renderCompareModal();
     el.hidden = false;
   }
 
@@ -2040,8 +2859,62 @@
     document.body.removeChild(ta);
   }
 
+  function hydrateUrlOverridesOnReady() {
+    var h = pendingUrlHydration;
+    if (!h) return;
+    pendingUrlHydration = null;
+
+    if (h.scene && h.scene !== "1") {
+      bridge.setScene(h.scene);
+    }
+
+    if (h.paint === "custom" || h.hex) {
+      var fHex = h.hex || "#D9DDE3";
+      var kHex = h.fork || fHex;
+      $("custom-frame-color").value = fHex;
+      $("custom-frame-hex").value = fHex;
+      $("custom-fork-color").value = kHex;
+      $("custom-fork-hex").value = kHex;
+      $("sync-fork-color").checked = (kHex === fHex);
+      $("fork-color-row").hidden = (kHex === fHex);
+      $("custom-paint-panel").hidden = false;
+      state.customPaintOpen = true;
+      state.customPaintHex = fHex;
+      state.customForkHex = kHex;
+      bridge.applyCustomPaint(fHex, kHex);
+      updatePaintActiveUI(-1, "自定义 " + fHex, "专属定制烤漆", fHex);
+    } else if (h.paint) {
+      var presets = bridge.getPaintPresets();
+      var match = presets.find(function (p) { return p.name === h.paint; });
+      if (match) {
+        state.paintIndex = match.index;
+        bridge.selectPaintPreset(match.index);
+        updatePaintActiveUI(match.index, match.name, match.finish, match.background);
+      }
+    }
+
+    if (!currentBuild().defaults.frameOnly) {
+      if (h.wheelId) state.wheelId = h.wheelId;
+      if (h.tireId) state.tireId = h.tireId;
+      if (h.wall !== null) state.wall = h.wall;
+      if (h.drive !== null) state.drive = h.drive;
+      syncWheelToStudio();
+      syncTireToStudio();
+      bridge.setComponent("data-drive", state.drive);
+      bridge.setHandlebarColor((BAR_COLORS[state.barColor] || BAR_COLORS.black).hex);
+      renderComponentsUI();
+      renderBarColorUI();
+    }
+
+    if (h.bags) {
+      state.fullBags = true;
+      bridge.setFullBags(true, currentBike().bagIds);
+      renderAccessoriesUI();
+    }
+  }
+
   /* =========================================================================
-   * 8. Boot & Event Bindings
+   * 9. Boot & Event Bindings
    * ========================================================================= */
   var bridge = new StudioBridge($("studio-frame"), {
     onReady: function () {
@@ -2051,6 +2924,7 @@
       if (state.bottles["2"] && currentBike().supportsExtender) {
         bridge.setToggleAttr("data-bottle", "2", true);
       }
+      hydrateUrlOverridesOnReady();
     },
     onExplodeChange: function (pressed, text) {
       state.exploded = pressed;
@@ -2066,6 +2940,12 @@
     },
     onUserOrbitStart: function () {
       state.manualOrbit = true;
+    },
+    onTurntableStop: function () {
+      if (state.turntable) {
+        state.turntable = false;
+        renderStageControls();
+      }
     }
   });
 
@@ -2091,9 +2971,59 @@
       });
     });
 
+    /* Advisor triggers (topbar + Step 01) */
+    var topAdvisor = $("btn-top-advisor");
+    var stepAdvisor = $("btn-step-advisor");
+    if (topAdvisor) topAdvisor.addEventListener("click", openAdvisor);
+    if (stepAdvisor) stepAdvisor.addEventListener("click", openAdvisor);
+
+    /* P0-1: Both topbar 咨询 and bottom dock 微信咨询 open upgraded wechat-modal directly! */
     $("btn-pm-wechat").addEventListener("click", function () { openModal("wechat-modal"); });
-    $("btn-footer-wechat").addEventListener("click", function () { openModal("config-modal"); });
+    $("btn-footer-wechat").addEventListener("click", function () { openModal("wechat-modal"); });
     $("btn-open-sheet").addEventListener("click", function () { openModal("config-modal"); });
+
+    /* Compare modal triggers */
+    var dockCompare = $("btn-dock-compare");
+    if (dockCompare) dockCompare.addEventListener("click", function () { openModal("compare-modal"); });
+    var modalCompare = $("btn-modal-compare");
+    if (modalCompare) modalCompare.addEventListener("click", function () { openModal("compare-modal"); });
+    var pinCompareBtn = $("btn-pin-compare");
+    if (pinCompareBtn) pinCompareBtn.addEventListener("click", pinCurrentBuildToCompare);
+    var comparePinCurrent = $("btn-compare-pin-current");
+    if (comparePinCurrent) {
+      comparePinCurrent.addEventListener("click", function () {
+        pinCurrentBuildToCompare();
+        renderCompareModal();
+      });
+    }
+
+    /* 1080×1920 Studio Poster Generator */
+    var savePosterBtn = $("btn-save-poster");
+    if (savePosterBtn) {
+      savePosterBtn.addEventListener("click", function () {
+        if (!window.CosmosPoster || typeof window.CosmosPoster.generate !== "function") {
+          showToast("海报生成模块加载中，请稍候");
+          return;
+        }
+        var labelSpan = savePosterBtn.querySelector("span");
+        var origLabel = labelSpan ? labelSpan.textContent : "保存专属海报";
+        savePosterBtn.disabled = true;
+        if (labelSpan) labelSpan.textContent = "正在生成海报…";
+
+        window.CosmosPoster.generate(state, $("studio-frame"), {
+          buildCode: generateConfigCode(),
+          shareUrl: buildShareUrl(),
+          theme: isDarkStage() ? "dark" : "light"
+        }).then(function () {
+          savePosterBtn.disabled = false;
+          if (labelSpan) labelSpan.textContent = origLabel;
+        }).catch(function () {
+          savePosterBtn.disabled = false;
+          if (labelSpan) labelSpan.textContent = origLabel;
+          showToast("海报生成失败，请重试");
+        });
+      });
+    }
 
     document.querySelectorAll("[data-view]").forEach(function (btn) {
       btn.addEventListener("click", function () { selectView(btn.dataset.view); });
@@ -2103,11 +3033,15 @@
       btn.addEventListener("click", function () { selectScene(btn.dataset.scene); });
     });
 
+    var ttBtn = $("btn-turntable");
+    if (ttBtn) ttBtn.addEventListener("click", function () { toggleTurntable(); });
+
     var onExplodeClick = function () {
       if (state.weighing) {
         state.weighing = false;
         bridge.setScene(state.scene);
       }
+      state.turntable = false;
       state.exploded = !state.exploded;
       renderStageControls();
       bridge.toggleExplode();
@@ -2117,15 +3051,56 @@
 
     $("btn-weigh").addEventListener("click", function () { toggleWeighMode(); });
 
-    $("mob-btn-scene").addEventListener("click", function () {
-      var idx = SCENE_ORDER.indexOf(state.scene);
-      selectScene(SCENE_ORDER[(idx + 1) % SCENE_ORDER.length]);
+    /* P1-5: Mobile Floating Horizontal Picker Trays (zero blind cycling!) */
+    $("mob-btn-scene").addEventListener("click", function (e) {
+      e.stopPropagation();
+      state.mobTrayMode = state.mobTrayMode === "scene" ? null : "scene";
+      renderMobTray();
     });
 
-    $("mob-btn-view").addEventListener("click", function () {
-      var idx = VIEW_ORDER.indexOf(state.view);
-      selectView(VIEW_ORDER[(idx + 1) % VIEW_ORDER.length]);
+    $("mob-btn-view").addEventListener("click", function (e) {
+      e.stopPropagation();
+      state.mobTrayMode = state.mobTrayMode === "view" ? null : "view";
+      renderMobTray();
     });
+
+    document.addEventListener("click", function (e) {
+      if (!state.mobTrayMode) return;
+      var tray = $("mob-stage-tray");
+      var dock = document.querySelector(".cfg-mob-dock");
+      if (tray && !tray.contains(e.target) && dock && !dock.contains(e.target)) {
+        state.mobTrayMode = null;
+        renderMobTray();
+      }
+    });
+
+    /* P0-3: Interactive Mobile Sheet Handle (Tap + Vertical Swipe) */
+    var sheetHandle = $("btn-sheet-toggle");
+    if (sheetHandle) {
+      var touchStartY = 0;
+      var swiped = false;
+      sheetHandle.addEventListener("click", function () {
+        if (swiped) {
+          swiped = false;
+          return;
+        }
+        setSheetExpanded(!state.sheetExpanded);
+      });
+      sheetHandle.addEventListener("touchstart", function (e) {
+        if (e.touches && e.touches[0]) {
+          touchStartY = e.touches[0].clientY;
+          swiped = false;
+        }
+      }, { passive: true });
+      sheetHandle.addEventListener("touchend", function (e) {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        var dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dy) > 24) {
+          swiped = true;
+          setSheetExpanded(dy < 0);
+        }
+      }, { passive: true });
+    }
 
     $("btn-weight-detail").addEventListener("click", function () {
       setWeightPopoverOpen($("weight-popover").hidden);
@@ -2240,6 +3215,9 @@
       if (!currentBike().supportsExtender) return;
       var next = !state.bottles["2"];
       state.bottles["2"] = next;
+      var build = currentBuild();
+      var addedKm = build.rangeKm ? (200 - build.rangeKm) : 65;
+      showDeltaChip(next ? ("+" + addedKm + "km 双电") : "单电模式", !next);
       renderAccessoriesUI();
       renderSummaryAndPills(true);
       bridge.setToggleAttr("data-bottle", "2", next);
@@ -2270,9 +3248,15 @@
       });
     });
 
+    $("btn-wechat-copy").addEventListener("click", function () {
+      copyText(buildPlainTextSheet()).then(function () {
+        showToast("已复制配置单，微信扫码发送给产品经理");
+      });
+    });
+
     $("btn-copy-link").addEventListener("click", function () {
       copyText(buildShareUrl()).then(function () {
-        showToast("已复制当前选配链接");
+        showToast("已复制当前完整选配链接");
       });
     });
 
@@ -2280,8 +3264,9 @@
       btn.addEventListener("click", function () { closeModal(btn.dataset.closeModal); });
     });
 
-    ["config-modal", "wechat-modal"].forEach(function (id) {
+    ["config-modal", "wechat-modal", "compare-modal"].forEach(function (id) {
       var backdrop = $(id);
+      if (!backdrop) return;
       backdrop.addEventListener("click", function (e) {
         if (e.target === backdrop) closeModal(id);
       });
@@ -2291,7 +3276,12 @@
       if (e.key === "Escape") {
         closeModal("config-modal");
         closeModal("wechat-modal");
+        closeModal("compare-modal");
         setWeightPopoverOpen(false);
+        if (state.mobTrayMode) {
+          state.mobTrayMode = null;
+          renderMobTray();
+        }
       }
     });
   }
@@ -2311,8 +3301,10 @@
     renderSizes();
     renderStageControls();
     renderSummaryAndPills(false);
+    updateCompareBadges();
     initStepNavSpy();
     bindEvents();
+    scrollActiveBuildIntoView(true);
   }
 
   if (document.readyState === "loading") {

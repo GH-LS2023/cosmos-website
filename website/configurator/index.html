@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>选配中心 · 宇宙E-BIKE</title>
-  <meta name="description" content="宇宙E-BIKE 实时 3D 交互选配中心：在线配置 VAPOR Super Light、NOMAD 与 Oi! 版本、烤漆涂装、车把配色、illusion 与 SHIMANO DURA-ACE 轮组、外胎、下管水壶电池双电拓展、满载车包示意与车架尺码。">
+  <meta name="description" content="宇宙E-BIKE 实时 3D 交互选配中心：在线配置 VAPOR Super Light、NOMAD 与 Oi! 版本、烤漆涂装、车把配色、illusion 与 Shimano DURA-ACE 轮组、外胎、下管水壶电池双电拓展、满载车包示意与车架尺码。">
   <meta name="robots" content="index, follow">
   <link rel="icon" href="/assets/figma/brand-logo.svg">
   <link rel="canonical" href="https://cosmosebike.com/configurator/">
-  <link rel="stylesheet" href="/configurator/configurator.css?v=4">
+  <link rel="stylesheet" href="./configurator.css?v=5">
   <script defer src="/cosmos-metrics.js" data-cosmos-id="420d6c79-e56e-413c-af86-231d7c8f3c70" data-cosmos-qa-id="4d2210ee-ab11-4992-8c25-e6be51e2c9bc"></script>
 </head>
 <body>
@@ -33,6 +33,10 @@
 
       <div class="cfg-topbar__right">
         <a class="cfg-top-link" href="/products/">返回官网</a>
+        <button type="button" class="cfg-top-advisor" id="btn-top-advisor" aria-label="30秒帮我选车型与版本">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.2 10.6 7l4.8 1.6-4.8 1.6L9 15l-1.6-4.8L2.6 8.6 7.4 7 9 2.2Z"/></svg>
+          <span>30秒帮我选</span>
+        </button>
         <button type="button" class="cfg-top-consult" id="btn-pm-wechat" aria-label="联系产品经理咨询">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.2c-4.1 0-7.4 2.8-7.4 6.2 0 1.8.9 3.4 2.4 4.5l-.6 2.7 2.8-1.3c.9.3 1.8.4 2.8.4 4.1 0 7.4-2.8 7.4-6.3S14.1 3.2 10 3.2Z"/></svg>
           <span>咨询</span>
@@ -52,22 +56,25 @@
           allow="fullscreen"
         ></iframe>
 
-        <!-- Top-Left Minimal Frosted Badge (Tappable for Weight Breakdown) -->
-        <button
-          type="button"
-          class="cfg-stage-badge"
-          id="btn-weight-detail"
-          aria-expanded="false"
-          aria-controls="weight-popover"
-          aria-label="查看整车参考重量明细"
-        >
-          <span class="cfg-stage-badge__model" id="pill-bike-name">VAPOR Super Light</span>
-          <span class="cfg-stage-badge__dot" aria-hidden="true">·</span>
-          <span class="cfg-stage-badge__build" id="pill-build-name">Elite</span>
-          <span class="cfg-stage-badge__divider" aria-hidden="true"></span>
-          <span class="cfg-stage-badge__weight" id="pill-weight">10.6kg</span>
-          <svg class="cfg-stage-badge__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg>
-        </button>
+        <!-- Top-Left Minimal Frosted Badge + Whisper-Quiet Telemetry Delta Chip -->
+        <div class="cfg-stage-top-left">
+          <button
+            type="button"
+            class="cfg-stage-badge"
+            id="btn-weight-detail"
+            aria-expanded="false"
+            aria-controls="weight-popover"
+            aria-label="查看整车参考重量明细"
+          >
+            <span class="cfg-stage-badge__model" id="pill-bike-name">VAPOR Super Light</span>
+            <span class="cfg-stage-badge__dot" aria-hidden="true">·</span>
+            <span class="cfg-stage-badge__build" id="pill-build-name">Elite</span>
+            <span class="cfg-stage-badge__divider" aria-hidden="true"></span>
+            <span class="cfg-stage-badge__weight" id="pill-weight">10.6kg</span>
+            <svg class="cfg-stage-badge__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg>
+          </button>
+          <span class="cfg-delta-chip" id="stage-delta-chip" role="status" aria-live="polite" hidden></span>
+        </div>
 
         <!-- Subtle Loading Indicator -->
         <div class="cfg-stage-loading" id="stage-loading" role="status" aria-live="polite" hidden>
@@ -76,10 +83,10 @@
         </div>
 
         <!-- Weight Breakdown Popover -->
-        <div class="cfg-weight-popover" id="weight-popover" role="dialog" aria-label="整车部件重量明细" hidden>
+        <div class="cfg-weight-popover" id="weight-popover" role="dialog" aria-label="整车部件重量与核心构成" hidden>
           <div class="cfg-weight-popover__head">
             <div>
-              <strong>参考重量明细</strong>
+              <strong>参考重量与核心构成</strong>
               <span class="cfg-weight-popover__sub" id="weight-pop-sub">VAPOR Super Light · Elite</span>
             </div>
             <button type="button" class="cfg-icon-close" id="btn-close-weight-pop" aria-label="关闭重量明细">×</button>
@@ -95,13 +102,13 @@
               <span id="weigh-btn-label">在 3D 舞台中开启称重预览</span>
             </button>
           </div>
-          <p class="cfg-weight-popover__note">说明：整车重量因尺码、涂装与选配部件存在合理公差；标「待实测回填」项随实验室实测数据持续更新，以实车称重为准。</p>
+          <p class="cfg-weight-popover__note">说明：整车参考重量按标准整车测算，因尺码、涂装及选配存在合理公差，以实车称重为准。</p>
         </div>
 
         <!-- Bottom Floating Controls: 2 Minimal Frosted-Glass Clusters -->
         <div class="cfg-stage-controls" role="toolbar" aria-label="3D 舞台快捷控制">
-          <!-- Left Cluster: Camera Views & Explode -->
-          <div class="cfg-glass-cluster" role="group" aria-label="视角与爆炸图">
+          <!-- Left Cluster: Camera Views, Explode & 360° Turntable -->
+          <div class="cfg-glass-cluster" role="group" aria-label="视角、爆炸图与旋转展示">
             <button type="button" class="cfg-glass-btn" data-view="default" aria-pressed="true">整车</button>
             <button type="button" class="cfg-glass-btn" data-view="front" aria-pressed="false">前斜</button>
             <button type="button" class="cfg-glass-btn" data-view="cockpit" aria-pressed="false">车头</button>
@@ -110,6 +117,10 @@
             <button type="button" class="cfg-glass-btn cfg-glass-btn--icon" id="btn-explode" aria-pressed="false">
               <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v2.6M9 13.4V16M2 9h2.6M13.4 9H16M4.1 4.1 6 6M12 12l1.9 1.9M13.9 4.1 12 6M6 12l-1.9 1.9"/><circle cx="9" cy="9" r="2"/></svg>
               <span id="explode-label">爆炸图</span>
+            </button>
+            <button type="button" class="cfg-glass-btn cfg-glass-btn--orbit" id="btn-turntable" aria-pressed="false" title="开启或停止 360° 慢速巡展">
+              <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M14.8 9a5.8 5.8 0 1 1-1.7-4.1"/><path d="M14.8 3.6v2.8H12"/></svg>
+              <span>360°</span>
             </button>
           </div>
 
@@ -123,17 +134,20 @@
           </div>
         </div>
 
-        <!-- Mobile Compact Stage Bar (<960px) -->
+        <!-- Mobile Floating Horizontal Picker Tray + Compact Dock (<960px) -->
+        <div class="cfg-mob-tray" id="mob-stage-tray" role="group" aria-label="快速选择场景或视角" hidden></div>
         <div class="cfg-mob-dock" role="toolbar" aria-label="移动端 3D 快捷操作">
-          <button type="button" class="cfg-mob-pill" id="mob-btn-view">视角 · <span id="mob-view-label">整车</span></button>
-          <button type="button" class="cfg-mob-pill" id="mob-btn-scene">场景 · <span id="mob-scene-label">白棚</span></button>
+          <button type="button" class="cfg-mob-pill" id="mob-btn-view" aria-expanded="false">视角 · <span id="mob-view-label">整车</span></button>
+          <button type="button" class="cfg-mob-pill" id="mob-btn-scene" aria-expanded="false">场景 · <span id="mob-scene-label">白棚</span></button>
           <button type="button" class="cfg-mob-pill" id="mob-btn-explode" aria-pressed="false">爆炸图</button>
         </div>
       </section>
 
       <!-- Right: Flagship Configurator Rail -->
       <aside class="cfg-rail" id="cfg-rail" aria-label="配置面板">
-        <div class="cfg-sheet-handle" aria-hidden="true"><span></span></div>
+        <button type="button" class="cfg-sheet-handle" id="btn-sheet-toggle" aria-expanded="false" aria-label="展开或收起配置面板">
+          <span></span>
+        </button>
 
         <div class="cfg-rail__scroll" id="cfg-rail-scroll">
           <!-- Model Hero Header -->
@@ -157,6 +171,7 @@
             <div class="cfg-step__head">
               <span class="cfg-step__num">01</span>
               <h2 class="cfg-step__title" id="step-1-title">选版本</h2>
+              <button type="button" class="cfg-step-advisor-pill" id="btn-step-advisor">30秒帮我选</button>
               <span class="cfg-step__value" id="step-1-value">Elite · ¥29,999</span>
             </div>
 
@@ -173,18 +188,19 @@
 
           <!-- Step 02: Paint & Handlebar Finish -->
           <section class="cfg-step" id="step-paint" aria-labelledby="step-2-title">
-            <div class="cfg-step__head">
+            <div class="cfg-step__head cfg-step__head--tight">
               <span class="cfg-step__num">02</span>
               <h2 class="cfg-step__title" id="step-2-title">选涂装</h2>
-              <span class="cfg-step__value" id="selected-paint-label">夜空</span>
+              <span class="cfg-step__value" id="selected-paint-label">黑色车把</span>
             </div>
 
-            <!-- Active Paint Sample Readout -->
-            <div class="cfg-paint-readout" id="paint-readout">
-              <span class="cfg-paint-readout__dot" id="paint-readout-dot" aria-hidden="true"></span>
-              <strong class="cfg-paint-readout__name" id="paint-readout-name">载入涂装中…</strong>
-              <span class="cfg-paint-readout__finish" id="paint-readout-finish">官方烤漆</span>
-            </div>
+            <!-- Sleek 1-Line Active Paint Subtitle (Zero 3x Name Repetition) -->
+            <p class="cfg-paint-subtitle" id="paint-readout">
+              <span class="cfg-paint-subtitle__dot" id="paint-readout-dot" aria-hidden="true"></span>
+              <strong id="paint-readout-name">载入涂装中…</strong>
+              <span class="cfg-paint-subtitle__sep" aria-hidden="true">·</span>
+              <span id="paint-readout-finish">官方烤漆</span>
+            </p>
 
             <div class="cfg-paint-grid" id="paint-grid" role="radiogroup" aria-label="官方涂装与自定义涂装"></div>
 
@@ -249,34 +265,35 @@
               <div class="cfg-subgroup">
                 <div class="cfg-subgroup__head">
                   <span class="cfg-subgroup__label">轮组</span>
-                  <span class="cfg-subgroup__note">亮银标</span>
+                  <span class="cfg-subgroup__note">亮银标 · 3D 搭配预览（实际标配见版本）</span>
                 </div>
                 <div class="cfg-wheel-grid" id="wheel-grid" role="group" aria-label="选择轮组">
                   <button type="button" class="cfg-choice-card" data-wheel-id="illusion-4550" aria-pressed="true">
-                    <strong>illusion 4550</strong>
+                    <span class="cfg-choice-card__top"><strong>illusion 4550</strong><span class="cfg-choice-card__std" hidden>当前标配</span></span>
                     <small>碳纤维波浪轮</small>
                   </button>
                   <button type="button" class="cfg-choice-card" data-wheel-id="illusion-c50" aria-pressed="false">
-                    <strong>illusion C50</strong>
+                    <span class="cfg-choice-card__top"><strong>illusion C50</strong><span class="cfg-choice-card__std" hidden>当前标配</span></span>
                     <small>气动高框碳轮</small>
                   </button>
                   <button type="button" class="cfg-choice-card" data-wheel-id="illusion-c40" aria-pressed="false">
-                    <strong>illusion C40</strong>
+                    <span class="cfg-choice-card__top"><strong>illusion C40</strong><span class="cfg-choice-card__std" hidden>当前标配</span></span>
                     <small>轻量全能碳轮</small>
                   </button>
                   <button type="button" class="cfg-choice-card" data-wheel-id="illusion-g45" aria-pressed="false">
-                    <strong>illusion G45</strong>
+                    <span class="cfg-choice-card__top"><strong>illusion G45</strong><span class="cfg-choice-card__std" hidden>当前标配</span></span>
                     <small>宽胎砾石碳轮</small>
                   </button>
                   <button type="button" class="cfg-choice-card" data-wheel-id="da-c50-new" aria-pressed="false">
-                    <strong>DURA-ACE C50</strong>
-                    <small>SHIMANO 新款旗舰</small>
+                    <span class="cfg-choice-card__top"><strong>DURA-ACE C50</strong><span class="cfg-choice-card__std" hidden>当前标配</span></span>
+                    <small>Shimano 新款旗舰</small>
                   </button>
                   <button type="button" class="cfg-choice-card" data-wheel-id="da-c50-classic" aria-pressed="false">
-                    <strong>DURA-ACE C50</strong>
-                    <small>SHIMANO 经典款</small>
+                    <span class="cfg-choice-card__top"><strong>DURA-ACE C50</strong><span class="cfg-choice-card__std" hidden>当前标配</span></span>
+                    <small>Shimano 经典款</small>
                   </button>
                 </div>
+                <p class="cfg-inline-note cfg-inline-note--preview" id="wheel-preview-note" hidden>当前为 3D 效果预览；若需定制更换轮组，下单前可联系产品经理确认差价与交期。</p>
               </div>
 
               <!-- Tires -->
@@ -404,8 +421,8 @@
 
             <div class="cfg-geo-strip" id="geo-strip">
               <div class="cfg-geo-item">
-                <span>适用身高</span>
-                <strong id="geo-height">168–180cm</strong>
+                <span>有效上管 TT</span>
+                <strong id="geo-tt">540mm</strong>
               </div>
               <div class="cfg-geo-item">
                 <span>Reach</span>
@@ -438,7 +455,7 @@
           <!-- Minimal Legal & Range Footnote -->
           <footer class="cfg-rail-footer">
             <p class="cfg-disclaimer" id="range-disclaimer">
-              * 续航基准为专业车手（体重65kg）、无额外负重、紧身骑行服、均速25km/h、1档助力、无起伏铺装路面。实际续航受档位、体重及载重、路况、天气、胎压与骑行习惯影响，以实际骑行为准。
+              *参考续航，实际随体重、坡度、挡位及路况变化。厂方基准：专业车手（体重65kg）、无额外负重、紧身骑行服、均速25km/h、1档助力、无起伏铺装路面。
             </p>
             <div class="cfg-legal-links">
               <a href="/analytics-privacy/">访问统计说明</a>
@@ -456,11 +473,16 @@
               <span class="cfg-summary__meta" id="summary-meta">单电135km* · 约10.6kg</span>
             </div>
             <div class="cfg-summary__right">
-              <span class="cfg-summary__installment" id="summary-installment">24期免息 · 约 ¥1,250/期</span>
-              <button type="button" class="cfg-summary__sheet-link" id="btn-open-sheet">
-                <span>配置单</span>
-                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg>
-              </button>
+              <span class="cfg-summary__installment" id="summary-installment">24期免息 · 约¥1,250/期</span>
+              <div class="cfg-summary__links">
+                <button type="button" class="cfg-summary__compare-pill" id="btn-dock-compare" hidden>
+                  对比 <span id="dock-compare-count">0/2</span>
+                </button>
+                <button type="button" class="cfg-summary__sheet-link" id="btn-open-sheet">
+                  <span>配置单</span>
+                  <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -485,24 +507,41 @@
     </main>
   </div>
 
-  <!-- Configuration Sheet & Private Order Modal -->
+  <!-- Configuration Sheet & Private Order Modal (Compact Above-the-Fold at 1440×900) -->
   <div class="cfg-modal-backdrop" id="config-modal" role="dialog" aria-modal="true" aria-labelledby="config-modal-title" hidden>
-    <div class="cfg-modal">
+    <div class="cfg-modal cfg-modal--sheet">
       <div class="cfg-modal__head">
         <div>
           <span class="cfg-modal__kicker">COSMOSWORKS · 专属选配清单</span>
           <h2 class="cfg-modal__title" id="config-modal-title">我的配置单</h2>
         </div>
-        <button type="button" class="cfg-icon-close" data-close-modal="config-modal" aria-label="关闭窗口">×</button>
+        <div class="cfg-modal__head-actions">
+          <button type="button" class="cfg-btn-compare-chip" id="btn-modal-compare">
+            <span>对比方案</span>
+            <span class="cfg-compare-badge" id="modal-compare-count">0/2</span>
+          </button>
+          <button type="button" class="cfg-icon-close" data-close-modal="config-modal" aria-label="关闭窗口">×</button>
+        </div>
       </div>
 
       <div class="cfg-modal__body">
+        <!-- Live 16:9 Captured 3D Studio Hero Strip -->
+        <div class="cfg-modal-hero" id="modal-hero-strip">
+          <img class="cfg-modal-hero__img" id="modal-hero-img" src="/assets/c26/img/bike-vapor-1.webp" alt="当前配置 3D 预览快照">
+          <div class="cfg-modal-hero__meta">
+            <span class="cfg-modal-hero__dot" id="modal-hero-dot" aria-hidden="true"></span>
+            <span id="modal-hero-caption">VAPOR Super Light · 夜空</span>
+          </div>
+          <span class="cfg-modal-hero__tag" id="modal-hero-tag">3D 实时快照</span>
+        </div>
+
         <div class="cfg-code-banner">
           <div>
             <span class="cfg-code-banner__label">配置编号</span>
-            <strong class="cfg-code-banner__code" id="modal-config-code">VSL-ELT-4550-MPCB-M</strong>
+            <strong class="cfg-code-banner__code" id="modal-config-code">VSL-ELT-YK-4550-MPCB-M</strong>
           </div>
           <div class="cfg-code-banner__actions">
+            <button type="button" class="cfg-btn-copy cfg-btn-copy--ghost" id="btn-pin-compare">+ 对比</button>
             <button type="button" class="cfg-btn-copy cfg-btn-copy--ghost" id="btn-copy-link">复制链接</button>
             <button type="button" class="cfg-btn-copy" id="btn-copy-config">复制配置单</button>
           </div>
@@ -510,47 +549,73 @@
 
         <dl class="cfg-spec-dl" id="modal-spec-list"></dl>
 
-        <div class="cfg-modal-core-specs" id="modal-core-specs"></div>
-
         <div class="cfg-modal-price-row">
           <div>
             <span class="cfg-modal-price-row__label">当前配置参考总价</span>
-            <small class="cfg-modal-price-row__hint" id="modal-installment">24期免息 · 约 ¥1,250/期</small>
+            <small class="cfg-modal-price-row__hint" id="modal-installment">24期免息 · 约¥1,250/期｜以淘宝结算页为准</small>
           </div>
-          <strong class="cfg-modal-price-row__val" id="modal-price">¥29,999</strong>
+          <div class="cfg-modal-price-row__right">
+            <strong class="cfg-modal-price-row__val" id="modal-price">¥29,999</strong>
+            <span class="cfg-modal-price-row__sub" id="modal-weight-range">约10.6kg · 单电135km*</span>
+          </div>
         </div>
 
         <div class="cfg-pm-card">
-          <img class="cfg-pm-card__qr" src="/assets/customer-support/qr-wechat.svg" alt="宇宙E-BIKE 产品经理微信二维码" width="84" height="84">
+          <img class="cfg-pm-card__qr" src="/assets/customer-support/qr-wechat.svg" alt="宇宙E-BIKE 产品经理微信二维码" width="72" height="72">
           <div class="cfg-pm-card__info">
             <strong>扫码添加产品经理微信</strong>
-            <p>发送配置单，一对一确认现货涂装、尺码适配、双电装配与发货排期。</p>
+            <p>发送配置单或海报，一对一确认现货涂装、尺码适配、双电装配与发货排期。</p>
           </div>
         </div>
 
-        <p class="cfg-modal-footnote">* 续航说明：厂方测试基准为专业车手（体重65kg）、无额外负重、紧身骑行服、均速25km/h、1档助力、无起伏铺装路面。实际续航受骑行档位、体重及载重、路况、天气、电池状态、胎压与骑行习惯影响，以实际骑行情况为准。</p>
+        <p class="cfg-modal-footnote">*参考续航，实际随体重、坡度、挡位及路况变化（测试基准：65kg车手、均速25km/h、1档助力、无起伏铺装路面）。</p>
       </div>
 
-      <div class="cfg-modal__foot">
+      <div class="cfg-modal__foot cfg-modal__foot--triple">
         <a class="cfg-btn-primary" id="modal-taobao-link" href="https://item.taobao.com/item.htm?id=985603784269" target="_blank" rel="noopener noreferrer">去淘宝官方店下单</a>
-        <button type="button" class="cfg-btn-secondary" data-close-modal="config-modal">继续选配</button>
+        <button type="button" class="cfg-btn-poster" id="btn-save-poster">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v8.2M5.8 8.3 9 11.5l3.2-3.2M3.2 13.8h11.6"/></svg>
+          <span>保存专属海报</span>
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- Product Manager WeChat Modal -->
+  <!-- Product Manager WeChat Modal (Upgraded with Live 1-Line Config Summary + 1-Tap Copy) -->
   <div class="cfg-modal-backdrop" id="wechat-modal" role="dialog" aria-modal="true" aria-labelledby="wechat-modal-title" hidden>
     <div class="cfg-modal cfg-modal--compact">
       <div class="cfg-modal__head">
         <div>
           <span class="cfg-modal__kicker">宇宙E-BIKE · 专属购车顾问</span>
-          <h2 class="cfg-modal__title" id="wechat-modal-title">产品经理微信</h2>
+          <h2 class="cfg-modal__title" id="wechat-modal-title">微信咨询产品经理</h2>
         </div>
         <button type="button" class="cfg-icon-close" data-close-modal="wechat-modal" aria-label="关闭窗口">×</button>
       </div>
       <div class="cfg-modal__body cfg-modal__body--center">
+        <div class="cfg-wechat-summary">
+          <p class="cfg-wechat-summary__line" id="wechat-config-summary">VAPOR Super Light · Elite · 夜空 · ¥29,999</p>
+          <button type="button" class="cfg-btn-copy cfg-wechat-summary__btn" id="btn-wechat-copy">复制配置单并扫码</button>
+        </div>
         <img class="cfg-wechat-qr" src="/assets/customer-support/qr-wechat.svg" alt="宇宙E-BIKE 产品经理微信二维码" width="188" height="188">
-        <p class="cfg-wechat-desc">微信扫码添加产品经理，咨询现货涂装、身高尺码、避震前叉与水壶电池双电拓展等细节。</p>
+        <p class="cfg-wechat-desc">微信扫码添加产品经理，发来当前配置单即可核对现货涂装、身高尺码与双电装配细节。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Build Comparison Modal (Up to 2 Saved Builds) -->
+  <div class="cfg-modal-backdrop" id="compare-modal" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title" hidden>
+    <div class="cfg-modal cfg-modal--compare">
+      <div class="cfg-modal__head">
+        <div>
+          <span class="cfg-modal__kicker">COSMOSWORKS · 方案对比</span>
+          <h2 class="cfg-modal__title" id="compare-modal-title">对比已配方案</h2>
+        </div>
+        <button type="button" class="cfg-icon-close" data-close-modal="compare-modal" aria-label="关闭对比窗口">×</button>
+      </div>
+      <div class="cfg-modal__body" id="compare-modal-body"></div>
+      <div class="cfg-modal__foot">
+        <button type="button" class="cfg-btn-secondary" id="btn-compare-pin-current">将当前配置加入对比</button>
+        <button type="button" class="cfg-btn-secondary" data-close-modal="compare-modal">返回选配</button>
       </div>
     </div>
   </div>
@@ -558,6 +623,8 @@
   <!-- Subtle Toast -->
   <div class="cfg-toast" id="cfg-toast" role="status" aria-live="polite" hidden></div>
 
-  <script defer src="/configurator/configurator.js?v=4"></script>
+  <script defer src="./config-poster.js?v=5"></script>
+  <script defer src="./config-advisor.js?v=5"></script>
+  <script defer src="./configurator.js?v=5"></script>
 </body>
 </html>
