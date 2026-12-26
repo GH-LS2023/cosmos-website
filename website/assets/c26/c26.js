@@ -94,7 +94,7 @@ if (rise.length) {
 for (const box of $$('[data-swipe]')) {
   const track = $('[data-track]', box), slides = [...track.children], picks = $$('[data-go]', box);
   const prev = $('[data-prev]', box), next = $('[data-next]', box);
-  let now = 0;
+  let now = 0, aim = null; /* aim: where a click is still sliding to, so quick clicks are not lost */
   const mark = (i) => {
     now = i;
     picks.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.go === i)));
@@ -105,19 +105,26 @@ for (const box of $$('[data-swipe]')) {
   };
   const go = (i) => {
     const n = Math.max(0, Math.min(slides.length - 1, i));
-    track.scrollTo({ left: slides[n].offsetLeft - slides[0].offsetLeft, behavior: smooth() });
+    const left = Math.min(slides[n].offsetLeft - slides[0].offsetLeft, track.scrollWidth - track.clientWidth);
+    aim = { left, until: performance.now() + 1500 };
+    track.scrollTo({ left, behavior: smooth() });
     mark(n);
   };
   let wait;
-  track.addEventListener('scroll', () => {
-    clearTimeout(wait);
-    wait = setTimeout(() => {
-      const x = track.scrollLeft, end = x + track.clientWidth >= track.scrollWidth - 4;
-      let best = 0, gap = Infinity;
-      slides.forEach((s, i) => { const d = Math.abs(s.offsetLeft - slides[0].offsetLeft - x); if (d < gap) { gap = d; best = i; } });
-      mark(end && slides.length > 3 ? Math.max(best, now === slides.length - 1 ? now : best) : best);
-    }, 90);
-  }, { passive: true });
+  const settle = () => {
+    const x = track.scrollLeft, end = x + track.clientWidth >= track.scrollWidth - 4;
+    if (aim) {
+      const there = Math.abs(x - aim.left) <= 4;
+      if (!there && performance.now() < aim.until) { wait = setTimeout(settle, 90); return; }
+      aim = null;
+      if (there) return;
+    }
+    let best = 0, gap = Infinity;
+    slides.forEach((s, i) => { const d = Math.abs(s.offsetLeft - slides[0].offsetLeft - x); if (d < gap) { gap = d; best = i; } });
+    mark(end && slides.length > 3 ? Math.max(best, now === slides.length - 1 ? now : best) : best);
+  };
+  track.addEventListener('scroll', () => { clearTimeout(wait); wait = setTimeout(settle, 90); }, { passive: true });
+  ['pointerdown', 'touchstart', 'wheel'].forEach((t) => track.addEventListener(t, () => { aim = null; }, { passive: true }));
   picks.forEach((b) => b.addEventListener('click', () => go(+b.dataset.go)));
   prev?.addEventListener('click', () => go(now - 1));
   next?.addEventListener('click', () => go(now + 1));
