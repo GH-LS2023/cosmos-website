@@ -34,7 +34,7 @@ def rpc(request, archive=None):
             with Path(archive).open('rb') as f:
                 shutil.copyfileobj(f, incoming)
         incoming.seek(0)
-        subprocess.run(cmd, stdin=incoming, stdout=outgoing, check=True, timeout=300)
+        subprocess.run(cmd, stdin=incoming, stdout=outgoing, check=True, timeout=720)
         outgoing.seek(0)
         return json.load(outgoing)
 
