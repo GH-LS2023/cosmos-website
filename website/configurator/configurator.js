@@ -61,6 +61,7 @@
       code: "VSL",
       studioIndex: "1",
       studioBtn: "classic",
+      studioNativeBar: "drop",
       name: "VAPOR Super Light",
       kicker: "碳纤维电助力公路车",
       meta: "东丽 T800+T1000 碳纤维车架 · 八方 M820 PRO 定制中置电机（峰值600W / 85N·m）· DARK STAR 02 417Wh 电池 · 100分钟充至80%",
@@ -80,6 +81,7 @@
         {
           id: "vapor-flat-mech",
           shortCode: "FM",
+          barType: "flat",
           name: "平把机械",
           price: 23999,
           spec: "Shimano CUES 11速机械 · illusion 4550 碳纤维波浪轮 · 40mm胎容",
@@ -97,6 +99,7 @@
         {
           id: "vapor-flat-elec",
           shortCode: "FE",
+          barType: "flat",
           name: "平把电变",
           price: 26999,
           spec: "SRAM APEX 12速无线电变 · illusion 4550 碳纤维波浪轮 · 40mm胎容",
@@ -114,6 +117,7 @@
         {
           id: "vapor-elite",
           shortCode: "ELT",
+          barType: "drop",
           name: "Elite (105 Di2)",
           badge: "主推",
           price: 29999,
@@ -132,6 +136,7 @@
         {
           id: "vapor-pro",
           shortCode: "PRO",
+          barType: "drop",
           name: "Pro (RIVAL 13速)",
           price: 34999,
           spec: "SRAM RIVAL XPLR AXS 13速 · illusion C50/C40/G45 碳轮 · 40mm胎容",
@@ -149,6 +154,7 @@
         {
           id: "vapor-max",
           shortCode: "MAX",
+          barType: "drop",
           name: "Max (ULTEGRA Di2)",
           price: 36999,
           spec: "Shimano ULTEGRA Di2 12速电变 · SHIMANO DURA-ACE C50 碳轮",
@@ -166,6 +172,7 @@
         {
           id: "vapor-master",
           shortCode: "MST",
+          barType: "drop",
           name: "Master (DURA-ACE Di2)",
           price: 45999,
           spec: "Shimano DURA-ACE Di2 12速旗舰电变 · SHIMANO DURA-ACE C50 碳轮",
@@ -183,6 +190,7 @@
         {
           id: "vapor-frameset",
           shortCode: "FRM",
+          barType: "frame",
           name: "电助力车架组",
           price: 21999,
           spec: "东丽 T800+T1000 碳纤维车架、前叉及原厂三电体系（支持自选装车）",
@@ -203,6 +211,7 @@
       code: "NMD",
       studioIndex: "2",
       studioBtn: "nomad",
+      studioNativeBar: "flat",
       name: "NOMAD",
       kicker: "航空铝合金电助力瓜车",
       meta: "八方 M820 PRO 定制中置电机（峰值600W / 85N·m）· DARK STAR 02 417Wh 电池 · 硬叉版17个拓展孔位 · 100分钟充至80%",
@@ -222,6 +231,7 @@
         {
           id: "nomad-flat-alloy",
           shortCode: "FA",
+          barType: "flat",
           name: "平把铝轮",
           price: 14999,
           spec: "Shimano CUES 11速 · 铝合金轮组 · 硬叉17个拓展孔位",
@@ -239,6 +249,7 @@
         {
           id: "nomad-flat-carbon",
           shortCode: "FC",
+          barType: "flat",
           name: "平把碳轮",
           price: 16999,
           spec: "Shimano CUES 11速 · 升级 illusion G45 碳纤维瓜轮 · 硬叉17孔位",
@@ -256,6 +267,7 @@
         {
           id: "nomad-flat-susp",
           shortCode: "FS",
+          barType: "flat",
           name: "平把避震",
           price: 16999,
           spec: "Shimano CUES 11速 · 40mm气压避震前叉（油压锁死）· 11个拓展孔位",
@@ -273,6 +285,7 @@
         {
           id: "nomad-pro-alloy",
           shortCode: "PA",
+          barType: "flat",
           name: "Pro 铝轮",
           price: 16999,
           spec: "Selle Italia SLR 坐垫 · ZOOM 四连杆避震座管 · 铝合金轮组",
@@ -290,6 +303,7 @@
         {
           id: "nomad-pro-carbon",
           shortCode: "PC",
+          barType: "flat",
           name: "Pro 碳纤维瓜轮",
           badge: "主推",
           price: 18999,
@@ -308,6 +322,7 @@
         {
           id: "nomad-drop-elec",
           shortCode: "DE",
+          barType: "drop",
           name: "弯把电变",
           price: 23000,
           spec: "Shimano 105 Di2 12速分体弯把 · illusion G45 碳纤维瓜轮",
@@ -330,6 +345,7 @@
       code: "OI",
       studioIndex: "3",
       studioBtn: "oi",
+      studioNativeBar: "drop",
       name: "Oi!",
       kicker: "不带电碳纤维公路瓜车 · 预留无损升级电助力",
       meta: "东丽 T800+T1000 碳纤维车架 · 整车约7kg · 40mm胎容 · UDH尾勾 · 全系预留无损升级电助力接口",
@@ -349,6 +365,7 @@
         {
           id: "oi-elite",
           shortCode: "ELT",
+          barType: "flat",
           name: "Elite 平把",
           price: 9999,
           spec: "均衡版15孔位碳纤维车架 · Shimano 11速机械平把 · 40mm胎容",
@@ -366,6 +383,7 @@
         {
           id: "oi-pro",
           shortCode: "PRO",
+          barType: "drop",
           name: "Pro 弯把 (105 Di2)",
           badge: "主推",
           price: 14999,
@@ -384,6 +402,7 @@
         {
           id: "oi-max",
           shortCode: "MAX",
+          barType: "drop",
           name: "Max 弯把 (ULTEGRA Di2)",
           price: 29999,
           spec: "Shimano ULTEGRA Di2 12速电变 · SHIMANO DURA-ACE C50 碳轮",
@@ -400,6 +419,7 @@
         {
           id: "oi-limited",
           shortCode: "LTD",
+          barType: "drop",
           name: "Limited 限定",
           price: 32999,
           spec: "RS 竞技版车架 · SRAM Rival XPLR AXS 13速 · 首发限定涂装",
@@ -416,6 +436,7 @@
         {
           id: "oi-master",
           shortCode: "MST",
+          barType: "drop",
           name: "Master (DURA-ACE Di2)",
           price: 36999,
           spec: "RS 竞技版车架 · Shimano DURA-ACE Di2 12速 · SHIMANO DURA-ACE C50 碳轮",
@@ -432,6 +453,7 @@
         {
           id: "oi-frame-bal",
           shortCode: "FRB",
+          barType: "frame",
           name: "均衡版车架组",
           price: 6999,
           spec: "东丽 T800+T1000 碳纤维车架与前叉 · 15个拓展孔位 · 兼容电助力升级",
@@ -447,6 +469,7 @@
         {
           id: "oi-frame-rs",
           shortCode: "FRS",
+          barType: "frame",
           name: "竞技版 RS 车架组",
           price: 7999,
           spec: "轻量化竞速取向（无挂包孔位）· 同样支持无损加装电助力改装件",
@@ -464,6 +487,7 @@
   };
 
   var LABELS = {
+    barType: { flat: "平把", drop: "弯把", frame: "车架组" },
     drive: { "0": "碳纤维曲柄", "1": "铝合金曲柄" },
     wall: { "0": "黑边胎", "1": "黄边胎" },
     wallCode: { "0": "B", "1": "T" },
@@ -492,6 +516,7 @@
   var state = {
     bikeId: initialBikeId,
     buildId: initialBuild.id,
+    barFilter: "all",
     paintIndex: -1,
     paintName: "官方涂装",
     customPaintOpen: false,
@@ -1080,7 +1105,31 @@
     var container = $("build-list");
     container.innerHTML = "";
 
-    bike.builds.forEach(function (build) {
+    // Update bar filter tabs visibility & active state
+    var hasDrop = bike.builds.some(function (b) { return b.barType === "drop"; });
+    var hasFlat = bike.builds.some(function (b) { return b.barType === "flat"; });
+    var hasFrame = bike.builds.some(function (b) { return b.barType === "frame"; });
+    var tabAvailability = { all: true, drop: hasDrop, flat: hasFlat, frame: hasFrame };
+    if (!tabAvailability[state.barFilter]) state.barFilter = "all";
+
+    var visibleTabs = 0;
+    document.querySelectorAll("[data-bar-filter]").forEach(function (tab) {
+      var key = tab.dataset.barFilter;
+      var avail = !!tabAvailability[key];
+      tab.hidden = !avail;
+      tab.setAttribute("aria-selected", String(key === state.barFilter));
+      if (avail) visibleTabs++;
+    });
+    var tabsWrap = $("bar-filter-tabs");
+    if (tabsWrap) {
+      tabsWrap.style.gridTemplateColumns = "repeat(" + Math.max(1, visibleTabs) + ", minmax(0, 1fr))";
+    }
+
+    var filtered = bike.builds.filter(function (b) {
+      return state.barFilter === "all" || b.barType === state.barFilter;
+    });
+
+    filtered.forEach(function (build) {
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "cfg-build-card";
@@ -1089,10 +1138,14 @@
       btn.dataset.buildId = build.id;
 
       var tagHtml = build.badge ? '<span class="cfg-build-card__tag">' + build.badge + "</span>" : "";
+      var barTag = build.barType && build.barType !== "frame"
+        ? '<span class="cfg-build-card__tag cfg-build-card__tag--bar">' + LABELS.barType[build.barType] + "</span>"
+        : "";
       btn.innerHTML =
         '<div class="cfg-build-card__top">' +
           '<span class="cfg-build-card__name-wrap">' +
             '<span class="cfg-build-card__name">' + build.name + "</span>" +
+            barTag +
             tagHtml +
           "</span>" +
           '<span class="cfg-build-card__price">' + formatPrice(build.price) + "</span>" +
@@ -1105,6 +1158,18 @@
 
       container.appendChild(btn);
     });
+
+    var activeBuild = currentBuild();
+    var barNoteEl = $("bar-3d-note");
+    if (barNoteEl) {
+      var mismatch = activeBuild.barType && activeBuild.barType !== "frame" && activeBuild.barType !== bike.studioNativeBar;
+      if (mismatch) {
+        barNoteEl.textContent = "提示：当前选配为「" + LABELS.barType[activeBuild.barType] + "」版本，专属" + LABELS.barType[activeBuild.barType] + " 3D 车头模型正在升级中，舞台暂以" + LABELS.barType[bike.studioNativeBar] + "基准模型示意。";
+        barNoteEl.hidden = false;
+      } else {
+        barNoteEl.hidden = true;
+      }
+    }
   }
 
   function renderPaintSwatches() {
@@ -1246,14 +1311,9 @@
 
     if (bike.supportsExtender) {
       $("extender-desc").textContent = extenderOn
-        ? "已加选水壶电池（+¥1,999，同步装配立管架），参考续航扩展至200km（双电）。"
-        : "另购增程电池，参考续航可由" + build.rangeSingle.replace("单电 ", "") + "扩展至200km（双电）；装配时同步加装立管架。";
+        ? "已加选水壶电池（+¥1,999，下管安装），参考续航扩展至200km（双电）。"
+        : "另购增程电池（安装于车架下管），参考续航可由" + build.rangeSingle.replace("单电 ", "") + "扩展至200km（双电）。";
     }
-
-    ["0", "1"].forEach(function (k) {
-      var btn = document.querySelector('[data-bottle="' + k + '"]');
-      if (btn) btn.setAttribute("aria-pressed", String(!!state.bottles[k]));
-    });
 
     $("btn-full-bags").setAttribute("aria-pressed", String(state.fullBags));
     $("bags-desc").textContent = state.fullBags
@@ -1384,9 +1444,7 @@
   function getSelectedAccessoryNames() {
     var bike = currentBike();
     var list = [];
-    if (bike.supportsExtender && state.bottles["2"]) list.push("水壶电池（双电扩展至200km，+¥1,999）");
-    if (state.bottles["0"]) list.push("下管水壶架");
-    if (state.bottles["1"]) list.push("立管水壶架");
+    if (bike.supportsExtender && state.bottles["2"]) list.push("水壶电池（下管安装 · 双电至200km，+¥1,999）");
     if (state.pedals) list.push("脚踏预览");
     if (state.fullBags) list.push("满载车包示意（车包另购）");
     return list;
@@ -1434,6 +1492,7 @@
       "配置编号：" + generateConfigCode(),
       "车型：" + bike.name,
       "版本：" + build.name + "（" + formatPrice(build.price) + "）",
+      build.barType && build.barType !== "frame" ? "把型：" + LABELS.barType[build.barType] : "",
       "涂装：" + paintText,
       build.defaults.frameOnly ? "车架方案：单购车架组" : "车把颜色：" + bar.label,
       build.defaults.frameOnly ? "" : "轮组：" + wheel.label + "（亮银标）",
@@ -1475,6 +1534,7 @@
     ];
 
     if (!build.defaults.frameOnly) {
+      if (build.barType && LABELS.barType[build.barType]) rows.push(["把型", LABELS.barType[build.barType]]);
       rows.push(["车把颜色", bar.label]);
       rows.push(["轮组", wheel.label]);
       rows.push(["外胎", describeTire()]);
@@ -1569,6 +1629,7 @@
 
     state.bikeId = bikeId;
     state.buildId = defaultBuild.id;
+    state.barFilter = "all";
     state.customPaintOpen = false;
     state.customPaintHex = null;
     state.customForkHex = null;
@@ -1730,6 +1791,23 @@
       });
     });
 
+    document.querySelectorAll("[data-bar-filter]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var filter = btn.dataset.barFilter;
+        state.barFilter = filter;
+        var bike = currentBike();
+        var cur = currentBuild();
+        if (filter !== "all" && cur.barType !== filter) {
+          var firstMatch = bike.builds.find(function (b) { return b.barType === filter; });
+          if (firstMatch) {
+            selectBuild(firstMatch.id, true);
+            return;
+          }
+        }
+        renderBuilds();
+      });
+    });
+
     $("btn-pm-wechat").addEventListener("click", function () {
       openModal("wechat-modal");
     });
@@ -1880,30 +1958,14 @@
       bridge.setPedals(state.pedals);
     });
 
-    // Step 4: Dual Battery (+¥1,999), Bottle Cages, One-Click Full Bags Preview
+    // Step 4: Dual Battery (+¥1,999, down-tube mounted), One-Click Full Bags Preview
     $("btn-extender").addEventListener("click", function () {
       if (!currentBike().supportsExtender) return;
       var next = !state.bottles["2"];
       state.bottles["2"] = next;
-      if (next) state.bottles["1"] = true;
       renderAccessoriesUI();
       renderSummaryAndPills();
       bridge.setToggleAttr("data-bottle", "2", next);
-    });
-
-    document.querySelectorAll("[data-bottle]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var k = btn.dataset.bottle;
-        var next = !state.bottles[k];
-        state.bottles[k] = next;
-        if (k === "1" && !next && state.bottles["2"]) {
-          state.bottles["2"] = false;
-          bridge.setToggleAttr("data-bottle", "2", false);
-        }
-        renderAccessoriesUI();
-        renderSummaryAndPills();
-        bridge.setToggleAttr("data-bottle", k, next);
-      });
     });
 
     $("btn-full-bags").addEventListener("click", function () {

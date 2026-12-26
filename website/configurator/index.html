@@ -8,7 +8,7 @@
   <meta name="robots" content="index, follow">
   <link rel="icon" href="/assets/figma/brand-logo.svg">
   <link rel="canonical" href="https://cosmosebike.com/configurator/">
-  <link rel="stylesheet" href="/configurator/configurator.css">
+  <link rel="stylesheet" href="/configurator/configurator.css?v=2">
   <script defer src="/cosmos-metrics.js" data-cosmos-id="420d6c79-e56e-413c-af86-231d7c8f3c70" data-cosmos-qa-id="4d2210ee-ab11-4992-8c25-e6be51e2c9bc"></script>
 </head>
 <body>
@@ -156,7 +156,14 @@
               <h2 class="cfg-step__title" id="step-1-title">选版本与车架</h2>
               <span class="cfg-step__hint">点击自动匹配 3D 默认配置</span>
             </div>
+            <div class="cfg-bar-tabs" id="bar-filter-tabs" role="tablist" aria-label="按把型筛选">
+              <button type="button" class="cfg-bar-tabs__btn" role="tab" data-bar-filter="all" aria-selected="true">全部</button>
+              <button type="button" class="cfg-bar-tabs__btn" role="tab" data-bar-filter="drop" aria-selected="false">弯把整车</button>
+              <button type="button" class="cfg-bar-tabs__btn" role="tab" data-bar-filter="flat" aria-selected="false">平把整车</button>
+              <button type="button" class="cfg-bar-tabs__btn" role="tab" data-bar-filter="frame" aria-selected="false">车架组</button>
+            </div>
             <div class="cfg-build-list" id="build-list" role="radiogroup" aria-label="选择配置版本"></div>
+            <p class="cfg-inline-note" id="bar-3d-note" hidden></p>
           </section>
 
           <!-- Step 2: Paint Color & Handlebar Color -->
@@ -322,14 +329,14 @@
               <h2 class="cfg-step__title" id="step-4-title">选加装配件与双电</h2>
             </div>
 
-            <!-- Dual Battery Highlight Card (+¥1,999, VAPOR & NOMAD) -->
+            <!-- Dual Battery Highlight Card (+¥1,999, VAPOR & NOMAD, down-tube mounted) -->
             <button type="button" class="cfg-extender-card" id="btn-extender" aria-pressed="false">
               <div class="cfg-extender-card__main">
                 <div class="cfg-extender-card__top">
-                  <span class="cfg-extender-card__title">水壶电池（双电扩展至200km）</span>
+                  <span class="cfg-extender-card__title">水壶电池（下管安装 · 双电至200km）</span>
                   <span class="cfg-extender-card__price">+¥1,999</span>
                 </div>
-                <p class="cfg-extender-card__desc" id="extender-desc">另购增程电池，参考续航可由135km扩展至200km（双电）；装配时同步加装立管架。</p>
+                <p class="cfg-extender-card__desc" id="extender-desc">另购增程电池（安装于车架下管），参考续航可由135km扩展至200km（双电）。</p>
               </div>
               <span class="cfg-switch" aria-hidden="true"></span>
             </button>
@@ -338,17 +345,6 @@
             <div class="cfg-oi-upgrade-card" id="oi-upgrade-card" hidden>
               <div class="cfg-oi-upgrade-card__title">预留 illusion 后驱电助力改装件接口</div>
               <p class="cfg-oi-upgrade-card__desc">全系 Oi!（均衡版与 RS 竞技版）均支持未来无损升级电助力改装件（轮毂电机 + 水壶式电池，参考续航60km）。当前研发中，关注宇宙E-BIKE官方社交媒体获取首发信息。</p>
-            </div>
-
-            <!-- Bottle Cages -->
-            <div class="cfg-subgroup">
-              <div class="cfg-subgroup__head">
-                <span class="cfg-subgroup__label">水壶架示意</span>
-              </div>
-              <div class="cfg-pill-grid cfg-pill-grid--2" role="group" aria-label="水壶架位置">
-                <button type="button" class="cfg-opt-pill cfg-opt-pill--sm cfg-opt-pill--check" data-bottle="0" aria-pressed="false">下管架</button>
-                <button type="button" class="cfg-opt-pill cfg-opt-pill--sm cfg-opt-pill--check" data-bottle="1" aria-pressed="false">立管架</button>
-              </div>
             </div>
 
             <!-- ONE Crisp One-Click Full Bags Preview Toggle -->
@@ -517,6 +513,6 @@
   <!-- Subtle Copy Toast -->
   <div class="cfg-toast" id="cfg-toast" role="status" aria-live="polite" hidden></div>
 
-  <script defer src="/configurator/configurator.js"></script>
+  <script defer src="/configurator/configurator.js?v=2"></script>
 </body>
 </html>

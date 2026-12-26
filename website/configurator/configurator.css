@@ -659,7 +659,39 @@ input:focus-visible {
   color: var(--cfg-ink);
 }
 
-/* Step 1: Build Cards */
+/* Step 1: Bar Filter Tabs & Build Cards */
+.cfg-bar-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: var(--cfg-subtle);
+}
+
+.cfg-bar-tabs__btn {
+  height: 30px;
+  padding: 0 6px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cfg-ink-2);
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cfg-bar-tabs__btn[aria-selected="true"] {
+  background: var(--cfg-surface);
+  color: var(--cfg-ink);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.cfg-bar-tabs__btn[hidden] {
+  display: none;
+}
+
 .cfg-build-list {
   display: grid;
   gap: 8px;
@@ -713,6 +745,12 @@ input:focus-visible {
   border-radius: 999px;
   background: var(--cfg-active-bg);
   color: var(--cfg-active-fg);
+}
+
+.cfg-build-card__tag--bar {
+  background: var(--cfg-subtle);
+  color: var(--cfg-ink-2);
+  border: 1px solid var(--cfg-border);
 }
 
 .cfg-build-card__price {
@@ -1754,10 +1792,20 @@ button.cfg-metric-chip:hover {
    =========================== */
 @media (max-width: 1260px) and (min-width: 960px) {
   :root {
-    --cfg-rail-w: 400px;
+    --cfg-rail-w: 390px;
   }
 
   .cfg-topbar__badge {
+    display: none;
+  }
+
+  .cfg-dock {
+    max-width: calc(100% - 20px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .cfg-dock::-webkit-scrollbar {
     display: none;
   }
 
@@ -1765,6 +1813,7 @@ button.cfg-metric-chip:hover {
   .cfg-dock__toggle {
     padding: 0 8px;
     font-size: 11.5px;
+    flex-shrink: 0;
   }
 }
 
