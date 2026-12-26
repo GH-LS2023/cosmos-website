@@ -63,22 +63,31 @@ if (burger && mnav) {
   matchMedia('(min-width:1101px)').addEventListener('change', (e) => { if (e.matches) set(false); });
 }
 
-/* background films: load near the viewport, play only while visible */
+/* background films: defer past LCP/load, skip on slow/save-data links, play only while visible */
 const films = $$('video[data-film]');
 if (films.length) {
-  const lite = navigator.connection?.saveData, small = matchMedia('(max-width:760px)').matches;
-  const io = new IntersectionObserver((list) => {
-    for (const { target: v, isIntersecting: on } of list) {
-      if (!on || calm.matches || lite) { v.pause(); continue; }
-      if (!v.src) v.src = (small && v.dataset.filmM) || v.dataset.film;
-      v.play().catch(() => {});
-    }
-  }, { rootMargin: '160px 0px' });
-  films.forEach((v) => io.observe(v));
-  document.addEventListener('visibilitychange', () => films.forEach((v) => {
-    if (document.hidden) v.pause();
-    else { io.unobserve(v); io.observe(v); }
-  }));
+  const conn = navigator.connection;
+  const lite = conn?.saveData || ['slow-2g', '2g', '3g'].includes(conn?.effectiveType);
+  const small = matchMedia('(max-width:760px)').matches;
+  if (!lite && !calm.matches) {
+    const io = new IntersectionObserver((list) => {
+      for (const { target: v, isIntersecting: on } of list) {
+        if (!on || calm.matches) { v.pause(); continue; }
+        if (!v.src) v.src = (small && v.dataset.filmM) || v.dataset.film;
+        v.play().catch(() => {});
+      }
+    }, { rootMargin: '160px 0px' });
+    const start = () => {
+      films.forEach((v) => io.observe(v));
+      document.addEventListener('visibilitychange', () => films.forEach((v) => {
+        if (document.hidden) v.pause();
+        else { io.unobserve(v); io.observe(v); }
+      }));
+    };
+    const kick = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 1200 }) : setTimeout(start, 600));
+    if (document.readyState === 'complete') kick();
+    else addEventListener('load', kick, { once: true });
+  }
 }
 
 /* sections ease in once */
