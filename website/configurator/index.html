@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>3D 选配中心 · 宇宙E-BIKE</title>
+  <meta name="description" content="宇宙E-BIKE 实时 3D 交互选配中心：在线配置 VAPOR Super Light、NOMAD 与 Oi! 版本、涂装颜色、车把配色、illusion 与 SHIMANO DURA-ACE 轮组、外胎、水壶电池双电拓展、满载车包示意与尺码，支持全零件爆炸与整车称重预览。">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="/assets/figma/brand-logo.svg">
+  <link rel="canonical" href="https://cosmosebike.com/configurator/">
+  <link rel="stylesheet" href="/configurator/configurator.css">
+  <script defer src="/cosmos-metrics.js" data-cosmos-id="420d6c79-e56e-413c-af86-231d7c8f3c70" data-cosmos-qa-id="4d2210ee-ab11-4992-8c25-e6be51e2c9bc"></script>
+</head>
+<body>
+  <div class="cfg-app" id="cfg-app">
+    <!-- Top Bar (56px) -->
+    <header class="cfg-topbar">
+      <div class="cfg-topbar__left">
+        <a class="cfg-brand" href="/" aria-label="返回宇宙E-BIKE官网首页">
+          <img class="cfg-brand__logo" src="/assets/figma/brand-logo.svg" alt="宇宙E-BIKE" width="112" height="22">
+        </a>
+        <span class="cfg-topbar__badge">3D 选配中心</span>
+      </div>
+
+      <nav class="cfg-bikes" aria-label="选择车型">
+        <div class="cfg-bikes__track" role="tablist" aria-label="在售车型">
+          <button type="button" class="cfg-bikes__btn" role="tab" data-bike-switch="vapor" aria-selected="true">VAPOR Super Light</button>
+          <button type="button" class="cfg-bikes__btn" role="tab" data-bike-switch="nomad" aria-selected="false">NOMAD</button>
+          <button type="button" class="cfg-bikes__btn" role="tab" data-bike-switch="oi" aria-selected="false">Oi!</button>
+        </div>
+      </nav>
+
+      <div class="cfg-topbar__right">
+        <a class="cfg-top-link" href="/products/">返回官网</a>
+        <button type="button" class="cfg-top-btn" id="btn-pm-wechat">产品经理微信</button>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <main class="cfg-workspace">
+      <!-- Left: Real 3D WebGL Stage -->
+      <section class="cfg-stage" id="cfg-stage" aria-label="3D 实时车型展示舞台">
+        <iframe
+          id="studio-frame"
+          class="cfg-stage__iframe"
+          src="/products/vapor/studio/?bike=vapor"
+          title="宇宙E-BIKE 3D 实时车型展示"
+          allow="fullscreen"
+        ></iframe>
+
+        <!-- Top-Left Minimal Info Pill -->
+        <div class="cfg-stage-pill" id="stage-info-pill" aria-live="polite">
+          <span class="cfg-stage-pill__bike" id="pill-bike-name">VAPOR Super Light</span>
+          <span class="cfg-stage-pill__sep cfg-stage-pill__sep--build" aria-hidden="true">·</span>
+          <span class="cfg-stage-pill__build" id="pill-build-name">Elite (105 Di2)</span>
+          <span class="cfg-stage-pill__sep" aria-hidden="true">·</span>
+          <span class="cfg-stage-pill__weight" id="pill-weight">约 10.6kg</span>
+        </div>
+
+        <!-- Subtle Loading Pill -->
+        <div class="cfg-stage-loading" id="stage-loading" role="status" aria-live="polite" hidden>
+          <span class="cfg-spinner" aria-hidden="true"></span>
+          <span id="stage-loading-text">正在载入 3D 车型…</span>
+        </div>
+
+        <!-- Close-up Camera Sub-Bar -->
+        <div class="cfg-closeup-bar" id="closeup-bar" hidden role="group" aria-label="局部特写镜头">
+          <button type="button" class="cfg-chip" data-closeup="derailleur">后拨</button>
+          <button type="button" class="cfg-chip" data-closeup="barShot">一体把</button>
+          <button type="button" class="cfg-chip" data-closeup="power">牙盘曲柄</button>
+          <button type="button" class="cfg-chip" data-closeup="motor" id="closeup-motor">电机</button>
+          <button type="button" class="cfg-chip" data-closeup="rimShot">轮圈</button>
+        </div>
+
+        <!-- Expandable Part-Weight Breakdown Popover -->
+        <div class="cfg-weight-popover" id="weight-popover" role="dialog" aria-label="整车部件重量明细" hidden>
+          <div class="cfg-weight-popover__head">
+            <div>
+              <strong>整车参考重量明细</strong>
+              <span class="cfg-weight-popover__sub" id="weight-pop-sub">VAPOR Super Light · Elite (105 Di2)</span>
+            </div>
+            <button type="button" class="cfg-icon-close" id="btn-close-weight-pop" aria-label="关闭重量明细">×</button>
+          </div>
+          <div class="cfg-weight-popover__total">
+            <span>整车预估参考重量</span>
+            <strong id="weight-pop-total">约 10.6kg</strong>
+          </div>
+          <dl class="cfg-weight-list" id="weight-pop-list"></dl>
+          <p class="cfg-weight-popover__note">说明：整车重量因尺码、涂装与选配部件存在合理公差；标「待实测回填」项将随实验室实测克重持续更新，以最终实车称重为准。</p>
+        </div>
+
+        <!-- Bottom-Center Floating Minimal Dock (4 Clean Controls, 5 Curated Scenes) -->
+        <div class="cfg-dock" role="toolbar" aria-label="3D 舞台快捷控制">
+          <!-- 1. Camera Views -->
+          <div class="cfg-dock__group" role="group" aria-label="视角切换">
+            <button type="button" class="cfg-dock__btn" data-view="default" aria-pressed="true">整车</button>
+            <button type="button" class="cfg-dock__btn" data-view="front" aria-pressed="false">前斜</button>
+            <button type="button" class="cfg-dock__btn" data-view="back" aria-pressed="false">后斜</button>
+            <button type="button" class="cfg-dock__btn" data-view="drivetrain" aria-pressed="false">传动</button>
+            <button type="button" class="cfg-dock__btn" data-view="cockpit" aria-pressed="false">车头</button>
+          </div>
+
+          <span class="cfg-dock__div" aria-hidden="true"></span>
+
+          <!-- 2. Full-Parts Explode -->
+          <button type="button" class="cfg-dock__toggle" id="btn-explode" aria-pressed="false">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v3M10 14.5v3M2.5 10h3M14.5 10h3M4.7 4.7l2.1 2.1M13.2 13.2l2.1 2.1M15.3 4.7l-2.1 2.1M6.8 13.2l-2.1 2.1"/><circle cx="10" cy="10" r="2.2"/></svg>
+            <span id="explode-label">零件爆炸</span>
+          </button>
+
+          <span class="cfg-dock__div" aria-hidden="true"></span>
+
+          <!-- 3. 5 Curated Scenes -->
+          <div class="cfg-dock__group" role="group" aria-label="场景切换">
+            <button type="button" class="cfg-dock__btn" data-scene="1" aria-pressed="true">极简白棚</button>
+            <button type="button" class="cfg-dock__btn" data-scene="0" aria-pressed="false">暗黑展厅</button>
+            <button type="button" class="cfg-dock__btn" data-scene="4" aria-pressed="false">风洞</button>
+            <button type="button" class="cfg-dock__btn" data-scene="7" aria-pressed="false">珠峰大本营</button>
+            <button type="button" class="cfg-dock__btn" data-scene="9" aria-pressed="false">大海道</button>
+          </div>
+
+          <span class="cfg-dock__div" aria-hidden="true"></span>
+
+          <!-- 4. Weigh Mode -->
+          <button type="button" class="cfg-dock__toggle" id="btn-weigh" aria-pressed="false">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 15.5h13l-1.3-8.5H4.8l-1.3 8.5Z"/><path d="M7.5 7a2.5 2.5 0 0 1 5 0"/><path d="M10 12.5l1.6-2"/></svg>
+            <span>称重</span>
+          </button>
+        </div>
+
+        <!-- Mobile Compact Stage Bar (<960px) -->
+        <div class="cfg-mob-dock" role="toolbar" aria-label="移动端 3D 快捷操作">
+          <button type="button" class="cfg-mob-pill" id="mob-btn-explode" aria-pressed="false">零件爆炸</button>
+          <button type="button" class="cfg-mob-pill" id="mob-btn-scene" aria-pressed="false">场景：<span id="mob-scene-label">极简白棚</span></button>
+          <button type="button" class="cfg-mob-pill" id="mob-btn-view" aria-pressed="false">视角：<span id="mob-view-label">整车</span></button>
+          <button type="button" class="cfg-mob-pill" id="mob-btn-weigh" aria-pressed="false">称重</button>
+        </div>
+      </section>
+
+      <!-- Right: Configurator Rail (Desktop 440px / Mobile Scrollable Sheet) -->
+      <aside class="cfg-rail" id="cfg-rail" aria-label="配置面板">
+        <div class="cfg-sheet-handle" aria-hidden="true"><span></span></div>
+
+        <div class="cfg-rail__scroll" id="cfg-rail-scroll">
+          <!-- Model Intro Header -->
+          <div class="cfg-model-head">
+            <div class="cfg-model-head__kicker" id="rail-kicker">碳纤维电助力公路车</div>
+            <h1 class="cfg-model-head__title" id="rail-bike-title">VAPOR Super Light</h1>
+            <p class="cfg-model-head__meta" id="rail-bike-meta">东丽 T800+T1000 碳纤维车架 · 八方 M820 PRO 定制中置电机（峰值600W / 85N·m）· DARK STAR 02 417Wh 电池 · 100分钟充至80%</p>
+          </div>
+
+          <!-- Step 1: Version & Frameset -->
+          <section class="cfg-step" aria-labelledby="step-1-title">
+            <div class="cfg-step__head">
+              <span class="cfg-step__num">01</span>
+              <h2 class="cfg-step__title" id="step-1-title">选版本与车架</h2>
+              <span class="cfg-step__hint">点击自动匹配 3D 默认配置</span>
+            </div>
+            <div class="cfg-build-list" id="build-list" role="radiogroup" aria-label="选择配置版本"></div>
+          </section>
+
+          <!-- Step 2: Paint Color & Handlebar Color -->
+          <section class="cfg-step" aria-labelledby="step-2-title">
+            <div class="cfg-step__head">
+              <span class="cfg-step__num">02</span>
+              <h2 class="cfg-step__title" id="step-2-title">选涂装颜色与车把</h2>
+              <span class="cfg-step__value" id="selected-paint-label">载入涂装中…</span>
+            </div>
+
+            <!-- Official retail paint swatches + 1 dedicated 自定义涂装 option -->
+            <div class="cfg-paint-grid" id="paint-grid" role="radiogroup" aria-label="官方涂装与自定义涂装"></div>
+
+            <!-- Custom Paint Drawer (opens when selecting 自定义涂装) -->
+            <div class="cfg-custom-panel" id="custom-paint-panel" hidden>
+              <div class="cfg-color-row">
+                <label class="cfg-color-field" for="custom-frame-color">
+                  <span>车架主漆</span>
+                  <div class="cfg-color-input-wrap">
+                    <input type="color" id="custom-frame-color" value="#d9dde3" aria-label="选择车架主漆颜色">
+                    <input type="text" id="custom-frame-hex" class="cfg-hex-input" value="#D9DDE3" maxlength="7" spellcheck="false" aria-label="输入车架主漆十六进制色值">
+                  </div>
+                </label>
+                <label class="cfg-color-check">
+                  <input type="checkbox" id="sync-fork-color" checked>
+                  <span>前叉同色</span>
+                </label>
+              </div>
+
+              <div class="cfg-color-row" id="fork-color-row" hidden>
+                <label class="cfg-color-field" for="custom-fork-color">
+                  <span>前叉配色</span>
+                  <div class="cfg-color-input-wrap">
+                    <input type="color" id="custom-fork-color" value="#1e2024" aria-label="选择前叉颜色">
+                    <input type="text" id="custom-fork-hex" class="cfg-hex-input" value="#1E2024" maxlength="7" spellcheck="false" aria-label="输入前叉十六进制色值">
+                  </div>
+                </label>
+              </div>
+              <p class="cfg-inline-note">自定义涂装实时渲染 3D 效果，实际涂装排期与定制工艺细节请与产品经理沟通确认。</p>
+            </div>
+
+            <!-- Handlebar Color ONLY 2 options: 黑色 / 银色 -->
+            <div class="cfg-subgroup cfg-subgroup--bar" id="bar-color-group">
+              <div class="cfg-subgroup__head">
+                <span class="cfg-subgroup__label">车把颜色</span>
+                <span class="cfg-subgroup__note" id="bar-color-value">黑色</span>
+              </div>
+              <div class="cfg-pill-grid cfg-pill-grid--2" role="group" aria-label="车把颜色">
+                <button type="button" class="cfg-opt-pill cfg-opt-pill--sm" data-bar-color="black" aria-pressed="true">
+                  <i class="cfg-dot" style="background:#151618" aria-hidden="true"></i>黑色
+                </button>
+                <button type="button" class="cfg-opt-pill cfg-opt-pill--sm" data-bar-color="silver" aria-pressed="false">
+                  <i class="cfg-dot" style="background:#c8cdd4" aria-hidden="true"></i>银色
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 3: Wheels, Tires & Crankset -->
+          <section class="cfg-step" id="step-drivetrain" aria-labelledby="step-3-title">
+            <div class="cfg-step__head">
+              <span class="cfg-step__num">03</span>
+              <h2 class="cfg-step__title" id="step-3-title">选轮组、外胎与曲柄</h2>
+              <span class="cfg-step__hint">实时同步 3D 造型</span>
+            </div>
+
+            <div class="cfg-frame-only-note" id="frame-only-note" hidden>
+              当前所选为车架组方案，3D 舞台已自动切换为车架视图；如需预览整车轮组与外胎搭配，请切换到整车版本。
+            </div>
+
+            <div id="components-controls">
+              <!-- Wheelset (6 options, bright/silver logo only) -->
+              <div class="cfg-subgroup">
+                <div class="cfg-subgroup__head">
+                  <span class="cfg-subgroup__label">轮组</span>
+                  <span class="cfg-subgroup__note">统一亮银标工艺</span>
+                </div>
+                <div class="cfg-pill-grid cfg-pill-grid--2" id="wheel-grid" role="group" aria-label="选择轮组">
+                  <button type="button" class="cfg-opt-pill cfg-opt-pill--wheel" data-wheel-id="illusion-4550" aria-pressed="true">
+                    <strong>illusion 4550</strong>
+                    <small>碳纤维波浪轮</small>
+                  </button>
+                  <button type="button" class="cfg-opt-pill cfg-opt-pill--wheel" data-wheel-id="illusion-c50" aria-pressed="false">
+                    <strong>illusion C50</strong>
+                    <small>气动高框碳轮</small>
+                  </button>
+                  <button type="button" class="cfg-opt-pill cfg-opt-pill--wheel" data-wheel-id="illusion-c40" aria-pressed="false">
+                    <strong>illusion C40</strong>
+                    <small>全能轻量化碳轮</small>
+                  </button>
+                  <button type="button" class="cfg-opt-pill cfg-opt-pill--wheel" data-wheel-id="illusion-g45" aria-pressed="false">
+                    <strong>illusion G45</strong>
+                    <small>宽胎砾石碳轮</small>
+                  </button>
+                  <button type="button" class="cfg-opt-pill cfg-opt-pill--wheel" data-wheel-id="da-c50-new" aria-pressed="false">
+                    <strong>SHIMANO DURA-ACE C50（新款）</strong>
+                    <small>旗舰竞赛高框碳轮</small>
+                  </button>
+                  <button type="button" class="cfg-opt-pill cfg-opt-pill--wheel" data-wheel-id="da-c50-classic" aria-pressed="false">
+                    <strong>SHIMANO DURA-ACE C50（经典款）</strong>
+                    <small>经典竞赛高框碳轮</small>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tires (Product-page aligned; ONLY Michelin allows 黑边/黄边) -->
+              <div class="cfg-subgroup">
+                <div class="cfg-subgroup__head">
+                  <span class="cfg-subgroup__label">外胎</span>
+                  <span class="cfg-subgroup__note">适配以实车为准</span>
+                </div>
+                <div class="cfg-tire-list" id="tire-grid" role="radiogroup" aria-label="选择外胎">
+                  <button type="button" class="cfg-tire-card" data-tire-id="michelin-power-cup" role="radio" aria-checked="true">
+                    <span class="cfg-tire-card__name">米其林 Power Cup</span>
+                    <span class="cfg-tire-card__meta">28mm 公路光头胎 · 黑边 / 黄边可选</span>
+                  </button>
+                  <button type="button" class="cfg-tire-card" data-tire-id="road-28" role="radio" aria-checked="false">
+                    <span class="cfg-tire-card__name">公路竞赛黑边胎（28mm 光头）</span>
+                    <span class="cfg-tire-card__meta">铺装公路低滚阻 · 仅黑边胎</span>
+                  </button>
+                  <button type="button" class="cfg-tire-card" data-tire-id="gravel-35" role="radio" aria-checked="false">
+                    <span class="cfg-tire-card__name">全路况砾石黑边胎（35mm 点点胎）</span>
+                    <span class="cfg-tire-card__meta">城市铺装 + 轻度碎石 · 仅黑边胎</span>
+                  </button>
+                  <button type="button" class="cfg-tire-card" data-tire-id="touring-40" role="radio" aria-checked="false">
+                    <span class="cfg-tire-card__name">长途探索黑边胎（40mm 齿胎）</span>
+                    <span class="cfg-tire-card__meta">复杂砂石与非铺装长途 · 仅黑边胎</span>
+                  </button>
+                </div>
+
+                <!-- Sidewall toggle: VISIBLE ONLY for 米其林 Power Cup -->
+                <div class="cfg-sidewall-box" id="michelin-wall-box">
+                  <span class="cfg-sidewall-box__label">米其林胎边颜色</span>
+                  <div class="cfg-pill-grid cfg-pill-grid--2" role="group" aria-label="米其林外胎胎边颜色">
+                    <button type="button" class="cfg-opt-pill cfg-opt-pill--sm" data-wall="0" aria-pressed="true">
+                      <i class="cfg-dot" style="background:#18191c" aria-hidden="true"></i>黑边胎
+                    </button>
+                    <button type="button" class="cfg-opt-pill cfg-opt-pill--sm" data-wall="1" aria-pressed="false">
+                      <i class="cfg-dot" style="background:#c99455" aria-hidden="true"></i>黄边胎
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Crankset & Pedals -->
+              <div class="cfg-subgroup">
+                <div class="cfg-subgroup__head">
+                  <span class="cfg-subgroup__label">曲柄牙盘与脚踏</span>
+                </div>
+                <div class="cfg-pill-grid cfg-pill-grid--3" role="group" aria-label="曲柄牙盘材质与脚踏">
+                  <button type="button" class="cfg-opt-pill cfg-opt-pill--sm" data-drive="0" aria-pressed="true">碳纤维曲柄</button>
+                  <button type="button" class="cfg-opt-pill cfg-opt-pill--sm" data-drive="1" aria-pressed="false">铝合金曲柄</button>
+                  <button type="button" class="cfg-opt-pill cfg-opt-pill--sm" id="btn-pedals" aria-pressed="false">脚踏预览</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 4: Dual Battery (+¥1,999) & One-Click Full Bags Preview -->
+          <section class="cfg-step" aria-labelledby="step-4-title">
+            <div class="cfg-step__head">
+              <span class="cfg-step__num">04</span>
+              <h2 class="cfg-step__title" id="step-4-title">选加装配件与双电</h2>
+            </div>
+
+            <!-- Dual Battery Highlight Card (+¥1,999, VAPOR & NOMAD) -->
+            <button type="button" class="cfg-extender-card" id="btn-extender" aria-pressed="false">
+              <div class="cfg-extender-card__main">
+                <div class="cfg-extender-card__top">
+                  <span class="cfg-extender-card__title">水壶电池（双电扩展至200km）</span>
+                  <span class="cfg-extender-card__price">+¥1,999</span>
+                </div>
+                <p class="cfg-extender-card__desc" id="extender-desc">另购增程电池，参考续航可由135km扩展至200km（双电）；装配时同步加装立管架。</p>
+              </div>
+              <span class="cfg-switch" aria-hidden="true"></span>
+            </button>
+
+            <!-- Oi! Future E-assist Info Card -->
+            <div class="cfg-oi-upgrade-card" id="oi-upgrade-card" hidden>
+              <div class="cfg-oi-upgrade-card__title">预留 illusion 后驱电助力改装件接口</div>
+              <p class="cfg-oi-upgrade-card__desc">全系 Oi!（均衡版与 RS 竞技版）均支持未来无损升级电助力改装件（轮毂电机 + 水壶式电池，参考续航60km）。当前研发中，关注宇宙E-BIKE官方社交媒体获取首发信息。</p>
+            </div>
+
+            <!-- Bottle Cages -->
+            <div class="cfg-subgroup">
+              <div class="cfg-subgroup__head">
+                <span class="cfg-subgroup__label">水壶架示意</span>
+              </div>
+              <div class="cfg-pill-grid cfg-pill-grid--2" role="group" aria-label="水壶架位置">
+                <button type="button" class="cfg-opt-pill cfg-opt-pill--sm cfg-opt-pill--check" data-bottle="0" aria-pressed="false">下管架</button>
+                <button type="button" class="cfg-opt-pill cfg-opt-pill--sm cfg-opt-pill--check" data-bottle="1" aria-pressed="false">立管架</button>
+              </div>
+            </div>
+
+            <!-- ONE Crisp One-Click Full Bags Preview Toggle -->
+            <div class="cfg-subgroup">
+              <button type="button" class="cfg-bags-toggle-card" id="btn-full-bags" aria-pressed="false">
+                <div class="cfg-bags-toggle-card__main">
+                  <div class="cfg-bags-toggle-card__top">
+                    <span class="cfg-bags-toggle-card__title">一键满载车包示意</span>
+                    <span class="cfg-bags-toggle-card__tag">车包另购</span>
+                  </div>
+                  <p class="cfg-bags-toggle-card__desc" id="bags-desc">示意装包效果（车包另购，不计入下方整车总价）。一键装载当前车型全部可用旅行车包与货架。</p>
+                </div>
+                <span class="cfg-switch" aria-hidden="true"></span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Step 5: Size & Geometry -->
+          <section class="cfg-step" aria-labelledby="step-5-title">
+            <div class="cfg-step__head">
+              <span class="cfg-step__num">05</span>
+              <h2 class="cfg-step__title" id="step-5-title">选尺码</h2>
+              <span class="cfg-step__value" id="size-rec-badge">174cm · 推荐 M 码</span>
+            </div>
+
+            <div class="cfg-height-box">
+              <div class="cfg-height-box__top">
+                <label for="height-slider">参考身高</label>
+                <output for="height-slider" id="height-output">174cm</output>
+              </div>
+              <input type="range" id="height-slider" class="cfg-range" min="155" max="192" step="1" value="174" aria-label="滑动选择骑行者身高">
+              <div class="cfg-height-ticks" aria-hidden="true">
+                <span>155cm</span>
+                <span>168cm</span>
+                <span>178cm</span>
+                <span>192cm</span>
+              </div>
+            </div>
+
+            <div class="cfg-size-grid" id="size-grid" role="radiogroup" aria-label="车架尺码"></div>
+
+            <div class="cfg-geo-strip" id="geo-strip">
+              <div class="cfg-geo-item">
+                <span>适用身高</span>
+                <strong id="geo-height">168–180cm</strong>
+              </div>
+              <div class="cfg-geo-item">
+                <span>Reach 前伸量</span>
+                <strong id="geo-reach">391mm</strong>
+              </div>
+              <div class="cfg-geo-item">
+                <span>Stack 堆高</span>
+                <strong id="geo-stack">554mm</strong>
+              </div>
+            </div>
+            <p class="cfg-inline-note" id="geo-note">身高适配最终以淘宝现行商品页为准；骑行姿势偏好（激进/舒适）可联系产品经理确认尺码。</p>
+          </section>
+
+          <!-- Compliance Disclaimer & Site Footer -->
+          <footer class="cfg-rail-footer">
+            <p class="cfg-disclaimer" id="range-disclaimer">
+              续航说明：厂方测试基准为专业车手（体重65kg）、无额外负重、紧身骑行服、均速25km/h、1档助力、无起伏铺装路面。实际续航受骑行档位、体重及载重、路况、天气、电池状态、胎压与骑行习惯影响，以实际骑行情况为准。
+            </p>
+            <div class="cfg-legal-links">
+              <a href="/analytics-privacy/">访问统计说明</a>
+              <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2023052659号-4</a>
+              <span>© 2026 宇宙E-BIKE</span>
+            </div>
+          </footer>
+        </div>
+
+        <!-- Sticky Bottom Summary & Order Bar (Xiaomi SU7 Style) -->
+        <div class="cfg-summary" aria-label="实时报价与下单栏">
+          <div class="cfg-summary__top">
+            <div class="cfg-summary__price-block">
+              <span class="cfg-summary__price" id="summary-price">¥29,999</span>
+              <span class="cfg-summary__installment" id="summary-installment">24期免息约 ¥1,250/期（以结算页为准）</span>
+            </div>
+            <div class="cfg-summary__tags">
+              <button type="button" class="cfg-metric-chip" id="btn-weight-detail" aria-expanded="false" aria-controls="weight-popover">
+                <span id="summary-weight">约 10.6kg</span>
+                <small>明细</small>
+              </button>
+              <span class="cfg-metric-chip cfg-metric-chip--range" id="summary-range">单电 135km</span>
+            </div>
+          </div>
+
+          <div class="cfg-summary__actions">
+            <a
+              class="cfg-btn-primary"
+              id="btn-taobao-order"
+              href="https://item.taobao.com/item.htm?id=985603784269"
+              target="_blank"
+              rel="noopener noreferrer"
+            >淘宝官方店下单</a>
+            <button type="button" class="cfg-btn-secondary" id="btn-open-sheet">私域下单（产品经理微信）</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Private Order & Configuration Sheet Modal -->
+  <div class="cfg-modal-backdrop" id="config-modal" role="dialog" aria-modal="true" aria-labelledby="config-modal-title" hidden>
+    <div class="cfg-modal">
+      <div class="cfg-modal__head">
+        <div>
+          <span class="cfg-modal__kicker">宇宙E-BIKE · 私域专属选配单</span>
+          <h2 class="cfg-modal__title" id="config-modal-title">私域下单 · 产品经理微信</h2>
+        </div>
+        <button type="button" class="cfg-icon-close" data-close-modal="config-modal" aria-label="关闭窗口">×</button>
+      </div>
+
+      <div class="cfg-modal__body">
+        <div class="cfg-code-banner">
+          <div>
+            <span class="cfg-code-banner__label">配置编号</span>
+            <strong class="cfg-code-banner__code" id="modal-config-code">VSL-ELT-4550-28B-M</strong>
+          </div>
+          <button type="button" class="cfg-btn-copy" id="btn-copy-config">一键复制配置单</button>
+        </div>
+
+        <dl class="cfg-spec-dl" id="modal-spec-list"></dl>
+
+        <div class="cfg-modal-price-row">
+          <div>
+            <span class="cfg-modal-price-row__label">当前配置参考总价</span>
+            <small class="cfg-modal-price-row__hint" id="modal-installment">24期免息约 ¥1,250/期（以结算页为准）</small>
+          </div>
+          <strong class="cfg-modal-price-row__val" id="modal-price">¥29,999</strong>
+        </div>
+
+        <div class="cfg-pm-card">
+          <img class="cfg-pm-card__qr" src="/assets/customer-support/qr-wechat.svg" alt="宇宙E-BIKE 产品经理微信二维码" width="92" height="92">
+          <div class="cfg-pm-card__info">
+            <strong>扫码添加产品经理微信，发送配置单</strong>
+            <p>一对一核对现货涂装、尺码适配、水壶电池双电装配与发货排期。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cfg-modal__foot">
+        <a class="cfg-btn-primary" id="modal-taobao-link" href="https://item.taobao.com/item.htm?id=985603784269" target="_blank" rel="noopener noreferrer">淘宝官方店下单</a>
+        <button type="button" class="cfg-btn-secondary" data-close-modal="config-modal">继续选配</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Manager WeChat Modal (Topbar Shortcut) -->
+  <div class="cfg-modal-backdrop" id="wechat-modal" role="dialog" aria-modal="true" aria-labelledby="wechat-modal-title" hidden>
+    <div class="cfg-modal cfg-modal--compact">
+      <div class="cfg-modal__head">
+        <div>
+          <span class="cfg-modal__kicker">宇宙E-BIKE · 专属购车顾问</span>
+          <h2 class="cfg-modal__title" id="wechat-modal-title">产品经理微信</h2>
+        </div>
+        <button type="button" class="cfg-icon-close" data-close-modal="wechat-modal" aria-label="关闭窗口">×</button>
+      </div>
+      <div class="cfg-modal__body cfg-modal__body--center">
+        <img class="cfg-wechat-qr" src="/assets/customer-support/qr-wechat.svg" alt="宇宙E-BIKE 产品经理微信二维码" width="196" height="196">
+        <p class="cfg-wechat-desc">微信扫码添加产品经理，咨询现货涂装、身高尺码、避震前叉与双电拓展等细节。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Copy Toast -->
+  <div class="cfg-toast" id="cfg-toast" role="status" aria-live="polite" hidden></div>
+
+  <script defer src="/configurator/configurator.js"></script>
+</body>
+</html>
