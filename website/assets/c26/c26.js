@@ -213,63 +213,21 @@ if (prog) {
   run();
 }
 
-/* ride films: the cover is an ordinary link to Bilibili; here it plays in place. Nothing is requested from Bilibili before a click. */
-for (const film of $$('[data-bili]')) {
-  const frame = $('[data-frame]', film), out = $('[data-out]', film), picks = $$('button[data-bv]', film);
-  const play = ({ bv, aid, cid, title }) => {
-    const f = document.createElement('iframe');
-    f.src = `https://player.bilibili.com/player.html?isOutside=true&aid=${aid}&bvid=${bv}&cid=${cid}&p=1&autoplay=1&danmaku=0&high_quality=1`;
-    f.title = title;
-    f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
-    f.allowFullscreen = true;
-    frame.replaceChildren(f);
-    const r = frame.getBoundingClientRect(), top = Math.max(72, (innerHeight - r.height) / 2);
-    if (r.top < 72 || r.bottom > innerHeight) scrollBy({ top: r.top - top, behavior: calm.matches ? 'auto' : 'smooth' });
-    f.focus({ preventScroll: true });
-  };
-  frame.addEventListener('click', (e) => {
-    const a = e.target.closest('a[data-bv]');
-    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault();
-    play(a.dataset);
-  });
-  picks.forEach((b) => b.addEventListener('click', () => {
-    picks.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
-    if (out) out.href = b.dataset.href;
-    play(b.dataset);
-  }));
-}
-
-/* full-screen image viewer: arrows, arrow keys and swipes move between the page's pictures */
+/* full-screen image viewer */
 const zooms = $$('[data-zoom]');
 if (zooms.length && 'HTMLDialogElement' in window) {
-  const zh = !root.lang.startsWith('en'), box = document.createElement('dialog'), n = zooms.length;
+  const zh = !root.lang.startsWith('en'), box = document.createElement('dialog');
   box.className = 'zoom';
-  box.innerHTML = `<button type="button" aria-label="${zh ? '关闭大图' : 'Close image'}">×</button><img alt="">` + (n > 1 ? `<button type="button" data-step="-1" aria-label="${zh ? '上一张' : 'Previous image'}"></button><button type="button" data-step="1" aria-label="${zh ? '下一张' : 'Next image'}"></button><p></p>` : '');
+  box.innerHTML = `<button type="button" aria-label="${zh ? '关闭大图' : 'Close image'}">×</button><img alt="">`;
   document.body.append(box);
-  const big = $('img', box), note = $('p', box), full = (im) => im.dataset.zoom || im.currentSrc || im.src;
-  let at = 0, x0 = null;
-  const show = (i) => {
-    at = (i + n) % n;
-    big.src = full(zooms[at]);
-    big.alt = zooms[at].alt;
-    if (note) { note.textContent = `${at + 1} / ${n}${big.alt ? `\u2003${big.alt}` : ''}`; new Image().src = full(zooms[(at + 1) % n]); }
-  };
-  box.addEventListener('click', (e) => { const b = e.target.closest('[data-step]'); if (b) show(at + +b.dataset.step); else box.close(); });
-  box.addEventListener('keydown', (e) => { if (n > 1 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); show(at + (e.key === 'ArrowRight' ? 1 : -1)); } });
-  box.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
-  box.addEventListener('touchend', (e) => {
-    if (x0 === null || n < 2) return;
-    const d = e.changedTouches[0].clientX - x0;
-    if (Math.abs(d) > 48) { e.preventDefault(); show(at + (d < 0 ? 1 : -1)); }
-    x0 = null;
-  });
-  zooms.forEach((im, i) => {
+  const big = $('img', box);
+  box.addEventListener('click', () => box.close());
+  for (const im of zooms) {
     im.tabIndex = 0;
     im.setAttribute('role', 'button');
     im.setAttribute('aria-label', `${zh ? '放大查看：' : 'Enlarge: '}${im.alt || (zh ? '图片' : 'image')}`);
-    const open = () => { show(i); box.showModal(); };
+    const open = () => { big.src = im.dataset.zoom || im.currentSrc || im.src; big.alt = im.alt; box.showModal(); };
     im.addEventListener('click', open);
     im.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
-  });
+  }
 }
