@@ -275,8 +275,11 @@
     var barTypeLabel = CATALOG.barTypes[build.barType] || "";
 
     var livePaint = readLivePaintFromIframe(iframeEl);
+    var bespokeMode = st.bespokeMode || "solid";
+    var bespokeTexLabel = Number(st.bespokeTexture) === 3 ? " · 3K斜纹碳" : "";
+    var customPrefix = bespokeMode === "fade" ? "自定义渐变 " : (bespokeMode === "split" ? "自定义撞色 " : "自定义涂装 ");
     var paintName = st.customPaintHex
-      ? ("自定义涂装 " + String(st.customPaintHex).toUpperCase())
+      ? (customPrefix + String(st.customPaintHex).toUpperCase() + bespokeTexLabel)
       : (st.paintName || (livePaint && livePaint.name) || "官方涂装");
     var paintHex = st.customPaintHex ||
       st.paintHex ||
@@ -375,8 +378,16 @@
       if (st.customPaintHex) {
         u.searchParams.set("paint", "custom");
         u.searchParams.set("hex", String(st.customPaintHex).replace("#", "").toUpperCase());
-        if (st.customForkHex && st.customForkHex !== st.customPaintHex) {
+        if (st.bespokeMode && st.bespokeMode !== "solid") {
+          u.searchParams.set("bmode", st.bespokeMode);
+          if (st.bespokeAccentHex) {
+            u.searchParams.set("ahex", String(st.bespokeAccentHex).replace("#", "").toUpperCase());
+          }
+        } else if (st.customForkHex && st.customForkHex !== st.customPaintHex) {
           u.searchParams.set("fork", String(st.customForkHex).replace("#", "").toUpperCase());
+        }
+        if (Number(st.bespokeTexture) === 3) {
+          u.searchParams.set("btex", "3");
         }
       } else if (st.paintName && st.paintName !== "官方涂装") {
         u.searchParams.set("paint", st.paintName);

@@ -8,7 +8,7 @@
   <meta name="robots" content="index, follow">
   <link rel="icon" href="/assets/figma/brand-logo.svg">
   <link rel="canonical" href="https://cosmosebike.com/configurator/">
-  <link rel="stylesheet" href="./configurator.css?v=5">
+  <link rel="stylesheet" href="./configurator.css?v=6">
   <script defer src="/cosmos-metrics.js" data-cosmos-id="420d6c79-e56e-413c-af86-231d7c8f3c70" data-cosmos-qa-id="4d2210ee-ab11-4992-8c25-e6be51e2c9bc"></script>
 </head>
 <body>
@@ -122,6 +122,20 @@
               <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M14.8 9a5.8 5.8 0 1 1-1.7-4.1"/><path d="M14.8 3.6v2.8H12"/></svg>
               <span>360°</span>
             </button>
+            <button type="button" class="cfg-glass-btn cfg-glass-btn--kinetic" id="btn-kinetic" aria-pressed="false" title="开启或暂停 60fps 轮组与传动动态运转" hidden>
+              <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6"/><circle cx="9" cy="9" r="1.6"/><path d="M9 3v4.4M14.2 12l-3.8-2.2M3.8 12l3.8-2.2"/></svg>
+              <span class="cfg-btn-lbl-full">动态运转</span>
+              <span class="cfg-btn-lbl-short" aria-hidden="true">运转</span>
+            </button>
+            <button type="button" class="cfg-glass-btn cfg-glass-btn--softbox" id="btn-softbox" title="旋转棚顶柔光箱（+90° 扫光观察漆面与碳纹反光）" hidden>
+              <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M9 2v2.2M9 13.8V16M2 9h2.2M13.8 9H16M4.1 4.1l1.5 1.5M12.4 12.4l1.5 1.5M13.9 4.1l-1.5 1.5M5.6 12.4l-1.5 1.5"/></svg>
+              <span>扫光</span>
+            </button>
+            <button type="button" class="cfg-glass-btn cfg-glass-btn--fork" id="btn-pulse-fork" title="演示 40mm 气压避震前叉压缩行程" hidden>
+              <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v13M6.2 5.5 9 2.8l2.8 2.7M6.2 12.5 9 15.2l2.8-2.7"/></svg>
+              <span class="cfg-btn-lbl-full">试压40mm避震</span>
+              <span class="cfg-btn-lbl-short" aria-hidden="true">40mm避震</span>
+            </button>
           </div>
 
           <!-- Right Cluster: Studio & Environment Switcher -->
@@ -206,6 +220,40 @@
 
             <!-- Custom Paint Drawer -->
             <div class="cfg-custom-panel" id="custom-paint-panel" hidden>
+              <!-- Progressive RC3 Bespoke Studio Controls (hidden on v57, auto-shown when setBespoke58 is available) -->
+              <div class="cfg-bespoke-rc3" id="bespoke-rc3-controls" hidden>
+                <div class="cfg-segmented cfg-bespoke-modes" role="tablist" aria-label="自定义涂装构图模式">
+                  <button type="button" class="cfg-segmented__btn" role="tab" data-bespoke-mode="solid" aria-selected="true">纯色</button>
+                  <button type="button" class="cfg-segmented__btn" role="tab" data-bespoke-mode="fade" aria-selected="false">双色渐变</button>
+                  <button type="button" class="cfg-segmented__btn" role="tab" data-bespoke-mode="split" aria-selected="false">前后撞色</button>
+                </div>
+
+                <div class="cfg-bespoke-accent-row" id="bespoke-accent-row">
+                  <div class="cfg-bespoke-accent-row__head">
+                    <span class="cfg-bespoke-label">副色搭配</span>
+                    <span class="cfg-bespoke-hex" id="bespoke-accent-label">曜石黑 · #151618</span>
+                  </div>
+                  <div class="cfg-bespoke-swatches" id="bespoke-accent-swatches" role="radiogroup" aria-label="选择双色搭配副色">
+                    <button type="button" class="cfg-bespoke-dot" role="radio" data-accent-hex="#151618" data-accent-name="曜石黑" aria-checked="true" aria-label="曜石黑" title="曜石黑 #151618" style="background:#151618"></button>
+                    <button type="button" class="cfg-bespoke-dot" role="radio" data-accent-hex="#F2F3F5" data-accent-name="珍珠白" aria-checked="false" aria-label="珍珠白" title="珍珠白 #F2F3F5" style="background:#F2F3F5"></button>
+                    <button type="button" class="cfg-bespoke-dot" role="radio" data-accent-hex="#C5CCD4" data-accent-name="液态银" aria-checked="false" aria-label="液态银" title="液态银 #C5CCD4" style="background:linear-gradient(135deg,#eef2f6,#9fa7b2)"></button>
+                    <button type="button" class="cfg-bespoke-dot" role="radio" data-accent-hex="#C89B54" data-accent-name="香槟金" aria-checked="false" aria-label="香槟金" title="香槟金 #C89B54" style="background:linear-gradient(135deg,#ebd197,#a97a34)"></button>
+                    <button type="button" class="cfg-bespoke-dot" role="radio" data-accent-hex="#224E7A" data-accent-name="远洋蓝" aria-checked="false" aria-label="远洋蓝" title="远洋蓝 #224E7A" style="background:#224E7A"></button>
+                    <button type="button" class="cfg-bespoke-dot" role="radio" data-accent-hex="#1E5B4C" data-accent-name="墨玉绿" aria-checked="false" aria-label="墨玉绿" title="墨玉绿 #1E5B4C" style="background:#1E5B4C"></button>
+                    <button type="button" class="cfg-bespoke-dot" role="radio" data-accent-hex="#7D848E" data-accent-name="钛灰" aria-checked="false" aria-label="钛灰" title="钛灰 #7D848E" style="background:#7D848E"></button>
+                    <button type="button" class="cfg-bespoke-dot" role="radio" data-accent-hex="#9E2A2B" data-accent-name="暗红" aria-checked="false" aria-label="暗红" title="暗红 #9E2A2B" style="background:#9E2A2B"></button>
+                  </div>
+                </div>
+
+                <div class="cfg-bespoke-tex-row">
+                  <span class="cfg-bespoke-label">碳纹质感</span>
+                  <button type="button" class="cfg-bespoke-tex-btn" id="btn-bespoke-carbon" aria-pressed="false">
+                    <span class="cfg-bespoke-tex-swatch" aria-hidden="true"></span>
+                    <span>3K斜纹碳</span>
+                  </button>
+                </div>
+              </div>
+
               <div class="cfg-color-row">
                 <label class="cfg-color-field" for="custom-frame-color">
                   <span>车架主漆</span>
@@ -214,7 +262,7 @@
                     <input type="text" id="custom-frame-hex" class="cfg-hex-input" value="#D9DDE3" maxlength="7" spellcheck="false" aria-label="输入车架主漆十六进制色值">
                   </div>
                 </label>
-                <label class="cfg-color-check">
+                <label class="cfg-color-check" id="sync-fork-label">
                   <input type="checkbox" id="sync-fork-color" checked>
                   <span>前叉同色</span>
                 </label>
@@ -623,8 +671,8 @@
   <!-- Subtle Toast -->
   <div class="cfg-toast" id="cfg-toast" role="status" aria-live="polite" hidden></div>
 
-  <script defer src="./config-poster.js?v=5"></script>
+  <script defer src="./config-poster.js?v=6"></script>
   <script defer src="./config-advisor.js?v=5"></script>
-  <script defer src="./configurator.js?v=5"></script>
+  <script defer src="./configurator.js?v=6"></script>
 </body>
 </html>

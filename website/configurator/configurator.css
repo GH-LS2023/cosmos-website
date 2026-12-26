@@ -658,7 +658,10 @@ summary:focus-visible {
 }
 
 .cfg-glass-btn--icon svg,
-.cfg-glass-btn--orbit svg {
+.cfg-glass-btn--orbit svg,
+.cfg-glass-btn--kinetic svg,
+.cfg-glass-btn--softbox svg,
+.cfg-glass-btn--fork svg {
   width: 14px;
   height: 14px;
   stroke: currentColor;
@@ -669,13 +672,62 @@ summary:focus-visible {
   flex-shrink: 0;
 }
 
-.cfg-glass-btn--orbit {
+.cfg-glass-btn--orbit,
+.cfg-glass-btn--kinetic,
+.cfg-glass-btn--softbox,
+.cfg-glass-btn--fork {
   padding: 0 10px;
   font-variant-numeric: tabular-nums;
 }
 
-.cfg-glass-btn--orbit[aria-pressed="true"] svg {
-  animation: cfg-spin 2.6s linear infinite;
+.cfg-btn-lbl-short {
+  display: none;
+}
+
+.cfg-glass-btn--orbit[aria-pressed="true"] svg,
+.cfg-glass-btn--kinetic[aria-pressed="true"] svg {
+  animation: cfg-spin 2.2s linear infinite;
+}
+
+.cfg-glass-btn--softbox.is-sweeping svg {
+  animation: cfg-sweep-spin 0.48s var(--cfg-ease);
+}
+
+@keyframes cfg-sweep-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(90deg); }
+}
+
+.cfg-glass-btn--fork {
+  color: var(--cfg-accent);
+  font-weight: 600;
+}
+
+.cfg-glass-btn--fork:hover {
+  background: rgba(11, 122, 100, 0.1);
+  color: var(--cfg-accent);
+}
+
+.cfg-stage.stage--dark .cfg-glass-btn--fork,
+.cfg-stage.stage--outdoor .cfg-glass-btn--fork {
+  color: #8ee5d0;
+}
+
+.cfg-stage.stage--dark .cfg-glass-btn--fork:hover,
+.cfg-stage.stage--outdoor .cfg-glass-btn--fork:hover {
+  background: rgba(111, 212, 188, 0.18);
+  color: #b4f0e1;
+}
+
+.cfg-glass-btn--fork.is-pulsing svg {
+  animation: cfg-fork-bounce 0.56s var(--cfg-ease);
+}
+
+@keyframes cfg-fork-bounce {
+  0% { transform: scaleY(1); }
+  35% { transform: scaleY(0.76) translateY(1.5px); }
+  70% { transform: scaleY(1.06) translateY(-0.5px); }
+  100% { transform: scaleY(1); }
 }
 
 /* Adaptive Obsidian Dark Glass Mode (暗棚 / 风洞) & Outdoor Smoked Glass (珠峰 / 大海道) */
@@ -1334,6 +1386,119 @@ summary:focus-visible {
   border: 1px solid var(--cfg-line);
   border-radius: var(--cfg-radius-md);
   background: var(--cfg-subtle);
+}
+
+/* Progressive RC3 Bespoke Controls inside #custom-paint-panel */
+.cfg-bespoke-rc3 {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.065);
+}
+
+.cfg-bespoke-modes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 12px;
+  background: rgba(0, 0, 0, 0.055);
+}
+
+.cfg-bespoke-modes .cfg-segmented__btn {
+  height: 28px;
+  font-size: 12px;
+}
+
+.cfg-bespoke-accent-row {
+  margin-bottom: 11px;
+}
+
+.cfg-bespoke-accent-row__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.cfg-bespoke-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cfg-ink-2);
+}
+
+.cfg-bespoke-hex {
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--cfg-ink-3);
+}
+
+.cfg-bespoke-swatches {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+  align-items: center;
+}
+
+.cfg-bespoke-dot {
+  width: 24px;
+  height: 24px;
+  margin: 0 auto;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.16), 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: transform 0.16s var(--cfg-ease), box-shadow 0.16s var(--cfg-ease);
+}
+
+.cfg-bespoke-dot:hover {
+  transform: scale(1.1);
+}
+
+.cfg-bespoke-dot[aria-checked="true"] {
+  transform: scale(1.08);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18), 0 0 0 2px var(--cfg-subtle), 0 0 0 3.5px var(--cfg-active);
+}
+
+.cfg-bespoke-tex-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cfg-bespoke-tex-btn {
+  height: 30px;
+  padding: 0 11px 0 8px;
+  border-radius: 999px;
+  border: 1px solid #dcdcde;
+  background: var(--cfg-surface);
+  color: var(--cfg-ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.cfg-bespoke-tex-btn:hover {
+  border-color: #b8b8be;
+  color: var(--cfg-ink);
+}
+
+.cfg-bespoke-tex-btn[aria-pressed="true"] {
+  border-color: var(--cfg-active);
+  background: var(--cfg-active);
+  color: var(--cfg-active-fg);
+  font-weight: 600;
+}
+
+.cfg-bespoke-tex-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    #1c1e22 0 2px,
+    #454952 2px 4px
+  );
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
 }
 
 .cfg-color-row {
@@ -2916,6 +3081,16 @@ summary:focus-visible {
   }
 }
 
+@media (max-width: 1200px) and (min-width: 960px) {
+  .cfg-btn-lbl-full {
+    display: none;
+  }
+
+  .cfg-btn-lbl-short {
+    display: inline;
+  }
+}
+
 @media (max-width: 1120px) and (min-width: 960px) {
   :root {
     --cfg-rail-w: 360px;
@@ -2947,13 +3122,30 @@ summary:focus-visible {
 
   .cfg-glass-cluster {
     padding: 3px;
+    gap: 1px;
   }
 
   .cfg-glass-btn {
     height: 28px;
-    padding: 0 7px;
+    padding: 0 6px;
     font-size: 11px;
     gap: 3px;
+  }
+
+  .cfg-glass-btn--icon svg,
+  .cfg-glass-btn--orbit svg,
+  .cfg-glass-btn--kinetic svg,
+  .cfg-glass-btn--softbox svg,
+  .cfg-glass-btn--fork svg {
+    display: none;
+  }
+
+  .cfg-btn-lbl-full {
+    display: none;
+  }
+
+  .cfg-btn-lbl-short {
+    display: inline;
   }
 
   .cfg-glass-btn--orbit span {

@@ -60,6 +60,23 @@
     silver: { id: "silver", label: "银色", hex: "#c8cdd4" }
   };
 
+  var BESPOKE_MODES = {
+    solid: "纯色",
+    fade: "双色渐变",
+    split: "前后撞色"
+  };
+
+  var BESPOKE_ACCENTS = [
+    { hex: "#151618", name: "曜石黑" },
+    { hex: "#F2F3F5", name: "珍珠白" },
+    { hex: "#C5CCD4", name: "液态银" },
+    { hex: "#C89B54", name: "香槟金" },
+    { hex: "#224E7A", name: "远洋蓝" },
+    { hex: "#1E5B4C", name: "墨玉绿" },
+    { hex: "#7D848E", name: "钛灰" },
+    { hex: "#9E2A2B", name: "暗红" }
+  ];
+
   var PAINT_CODES = {
     "夜空": "YK",
     "冰川": "BC",
@@ -379,6 +396,7 @@
           id: "nomad-flat-susp",
           shortCode: "FS",
           barType: "flat",
+          suspFork: true,
           name: "平把避震",
           shortName: "平把避震",
           price: 16999,
@@ -702,6 +720,11 @@
   var qPaint = urlParams && urlParams.get("paint");
   var qHex = normalizeHex(urlParams && urlParams.get("hex"));
   var qFork = normalizeHex(urlParams && urlParams.get("fork"));
+  var qBmodeRaw = urlParams && urlParams.get("bmode");
+  var qBmode = (qBmodeRaw === "solid" || qBmodeRaw === "fade" || qBmodeRaw === "split") ? qBmodeRaw : null;
+  var qAhex = normalizeHex(urlParams && urlParams.get("ahex"));
+  var qBtexRaw = urlParams && urlParams.get("btex");
+  var qBtex = qBtexRaw === "3" ? 3 : (qBtexRaw === "0" ? 0 : null);
   var qBar = urlParams && (urlParams.get("bar") || urlParams.get("barColor"));
   var qWheel = urlParams && urlParams.get("wheel");
   var qTire = urlParams && urlParams.get("tire");
@@ -724,6 +747,9 @@
     paint: qPaint || null,
     hex: qHex || null,
     fork: qFork || null,
+    bmode: qBmode || null,
+    ahex: qAhex || null,
+    btex: qBtex,
     wheelId: (qWheel && WHEELS[qWheel]) ? qWheel : null,
     tireId: (qTire && TIRES[qTire]) ? qTire : null,
     wall: (qWall === "0" || qWall === "1") ? initialWall : null,
@@ -740,9 +766,13 @@
     paintName: "官方涂装",
     paintFinish: "官方烤漆",
     paintBg: "#151618",
+    paintHex: null,
     customPaintOpen: !!(qPaint === "custom" || qHex),
     customPaintHex: qHex || null,
     customForkHex: qFork || qHex || null,
+    bespokeMode: qBmode || "solid",
+    bespokeAccentHex: qAhex || "#151618",
+    bespokeTexture: qBtex === 3 ? 3 : 0,
     barColor: initialBarColor,
     wheelId: initialWheelId,
     tireId: initialTireId,
@@ -756,6 +786,8 @@
     exploded: false,
     weighing: false,
     turntable: false,
+    kinetic: false,
+    softboxAngle: 0,
     height: initialSizeObj ? initialSizeObj.ideal : 174,
     sizeKey: initialSizeObj ? initialSizeObj.key : "M",
     manualOrbit: false,
@@ -765,15 +797,21 @@
   };
 
   /* =========================================================================
-   * 3. Same-Origin 3D Studio Engine Bridge (Defensive RC2 + Smooth 360° Orbit)
+   * 3. Same-Origin 3D Studio Engine Bridge (Progressive RC3 11-API + v57 Fallback)
    * ========================================================================= */
   var EMBED_CSS = [
-    "/* Injected by 宇宙E-BIKE 3D Configurator v5 */",
+    "/* Injected by 宇宙E-BIKE 3D Configurator v6 */",
     "html, body, #studio40 { background: #f4f4f6 !important; overflow: hidden !important; }",
+    "#studio40[data-studio=\"0\"], #studio40[data-lab] { background: #0d0e11 !important; }",
     "#studio40 header, #studio40 #models, #studio40 #detail, #studio40 #editor, #studio40 footer,",
     "#studio40 #info, #studio40 #choose28, #studio40 #lab28, #studio40 #rtDock34, #studio40 #faces,",
     "#studio40 #forkTool, #studio40 #aperture25, #studio40 #mixer37, #studio40 #hint39, #studio40 #sources45,",
-    "#studio40 #preview, #studio40 #traceStatus28 {",
+    "#studio40 #preview, #studio40 #traceStatus28,",
+    "#studio40 #finishBar58, #studio40 #mobileTop58, #studio40 #mobile58, #studio40 #shelf58,",
+    "#studio40 #views58, #studio40 #presets58, #studio40 #lang58, #studio40 #langDesk58,",
+    "#studio40 #film58, #studio40 #hand58, #studio40 #veil58, #studio40 #keysModal58, #studio40 #moreMenu58,",
+    "#studio40 #softbox58, #studio40 #bespoke58, #studio40 #kinetic58, #studio40 #nomadForkBlock58,",
+    "#studio40 #story60, #studio40 #cmp60 {",
     "  display: none !important; visibility: hidden !important; pointer-events: none !important; opacity: 0 !important;",
     "}",
     "#studio40 #framing21, #studio40 canvas, #studio40 #viewport21 {",
@@ -809,8 +847,65 @@
     this.turntableX = 0;
     this.turntableY = 0;
     this.turntableLastTime = 0;
+    this.kineticActive = false;
+    this.lastQualityTier = null;
     this._bindIframe();
   }
+
+  StudioBridge.prototype.hasApi = function (name) {
+    var win = this._win();
+    return !!(win && typeof win[name] === "function");
+  };
+
+  StudioBridge.prototype.syncQuality = function (force) {
+    var win = this._win();
+    if (!win || typeof win.setQuality58 !== "function") return;
+    var tier = window.innerWidth <= 959 ? "mobile" : "auto";
+    if (!force && this.lastQualityTier === tier) return;
+    this.lastQualityTier = tier;
+    try {
+      win.setQuality58(tier);
+    } catch (e) {}
+  };
+
+  StudioBridge.prototype.setNomadFork = function (option) {
+    var mode = option === "susp" ? "susp" : "rigid";
+    this.enqueue(function (doc, win) {
+      if (win && typeof win.setNomadFork58 === "function") {
+        try { win.setNomadFork58(mode); } catch (e) {}
+      }
+    });
+  };
+
+  StudioBridge.prototype.pulseFork = function () {
+    var win = this._win();
+    if (win && typeof win.pulseFork58 === "function") {
+      try { return !!win.pulseFork58(); } catch (e) { return false; }
+    }
+    return false;
+  };
+
+  StudioBridge.prototype.setKinetic = function (enable) {
+    var self = this;
+    this.enqueue(function (doc, win) {
+      if (win && typeof win.setKinetic58 === "function") {
+        try {
+          var res = win.setKinetic58(!!enable);
+          self.kineticActive = !!(res && res.on);
+        } catch (e) {}
+      }
+    });
+  };
+
+  StudioBridge.prototype.setSoftboxAngle = function (deg) {
+    var win = this._win();
+    if (win && typeof win.setSoftboxAngle58 === "function") {
+      try {
+        return win.setSoftboxAngle58(deg);
+      } catch (e) {}
+    }
+    return null;
+  };
 
   StudioBridge.prototype._doc = function () {
     try { return this.iframe && this.iframe.contentDocument; } catch (e) { return null; }
@@ -914,10 +1009,20 @@
         self.ready = true;
         self._attachObservers();
         self._bindCanvasInteraction();
+        self.syncQuality(true);
 
         if (!self.initializedWhiteStudio) {
           self.initializedWhiteStudio = true;
-          self._clickSelector('[data-set="' + (state.scene || "1") + '"]');
+          var initScene = state.scene || "1";
+          if ((initScene === "0" || initScene === "1") && typeof win.setStudioPreset58 === "function") {
+            try {
+              win.setStudioPreset58(initScene === "0" ? "dark" : "white");
+            } catch (e) {
+              self._clickSelector('[data-set="' + initScene + '"]');
+            }
+          } else {
+            self._clickSelector('[data-set="' + initScene + '"]');
+          }
           self._clickSelector('[data-transfer="0"]');
           self._forceRecenter();
         }
@@ -1106,20 +1211,37 @@
     this.turntableRaf = requestAnimationFrame(step);
   };
 
+  function buildPbrSwatchCss(spec) {
+    if (!spec || !spec.hex) return null;
+    var hex = spec.hex;
+    var accent = spec.accentHex || hex;
+    if (spec.flip) {
+      return "radial-gradient(circle at 30% 26%, " + hex + " 0%, " + accent + " 82%, #111316 100%)";
+    }
+    if (typeof spec.metal === "number" && spec.metal >= 0.72) {
+      return "linear-gradient(135deg, " + hex + " 0%, #f5f7fa 34%, " + hex + " 62%, " + accent + " 100%)";
+    }
+    return "radial-gradient(circle at 34% 28%, #ffffff38 0%, " + hex + " 46%, " + hex + " 100%)";
+  }
+
   StudioBridge.prototype.getPaintPresets = function () {
     var doc = this._doc();
     var win = this._win();
     if (!doc) return [];
-    var rc2Specs = {};
+    var rc3ByName = {};
+    var rc3ByIndex = {};
     if (win && typeof win.getPaintSpecs58 === "function") {
       try {
         var specs = win.getPaintSpecs58();
         if (Array.isArray(specs)) {
           specs.forEach(function (item) {
-            if (item && item.name) rc2Specs[item.name] = item;
+            if (!item) return;
+            if (item.nameZh) rc3ByName[item.nameZh] = item;
+            if (item.name) rc3ByName[item.name] = item;
+            if (typeof item.index === "number") rc3ByIndex[item.index] = item;
           });
         } else if (specs && typeof specs === "object") {
-          rc2Specs = specs;
+          rc3ByName = specs;
         }
       } catch (e) {}
     }
@@ -1130,18 +1252,27 @@
       if (btn.id === "own" || btn.id === "luck" || btn.hidden) continue;
       var dot = btn.querySelector("i");
       var label = btn.textContent.trim();
-      var spec = rc2Specs[label] || null;
+      var spec = rc3ByName[label] || rc3ByIndex[i] || null;
       var bg =
-        (spec && (spec.swatch || spec.background)) ||
         PAINT_SWATCH_CRAFT[label] ||
+        (spec && (spec.swatch || spec.background || buildPbrSwatchCss(spec))) ||
         (dot ? dot.style.background || dot.style.backgroundImage || "#cccccc" : "#cccccc");
       var rawTitle = btn.getAttribute("title") || "";
-      var finish = (spec && (spec.finish || spec.subtitle)) || PAINT_FINISHES[label] || (rawTitle && rawTitle !== label ? rawTitle : "官方烤漆");
+      var finish =
+        PAINT_FINISHES[label] ||
+        (spec && (spec.tagZh || spec.finish || spec.subtitle)) ||
+        (rawTitle && rawTitle !== label ? rawTitle : "官方烤漆");
       presets.push({
         index: i,
         name: label,
         finish: finish,
         background: bg,
+        hex: (spec && spec.hex) || null,
+        accentHex: (spec && spec.accentHex) || null,
+        metal: spec && typeof spec.metal === "number" ? spec.metal : null,
+        rough: spec && typeof spec.rough === "number" ? spec.rough : null,
+        clearcoat: spec && typeof spec.clearcoat === "number" ? spec.clearcoat : null,
+        flip: !!(spec && spec.flip),
         active: btn.getAttribute("aria-pressed") === "true"
       });
     }
@@ -1157,8 +1288,32 @@
     });
   };
 
-  StudioBridge.prototype.applyCustomPaint = function (frameHex, forkHex) {
-    this.enqueue(function (doc) {
+  StudioBridge.prototype.applyCustomPaint = function (frameHex, forkHex, bespokeOpts) {
+    this.enqueue(function (doc, win) {
+      if (win && typeof win.setBespoke58 === "function") {
+        var opts = bespokeOpts || {};
+        var mode = (opts.mode === "fade" || opts.mode === "split") ? opts.mode : "solid";
+        try {
+          win.setBespoke58({
+            mode: mode,
+            primaryHex: frameHex,
+            accentHex: opts.accentHex || frameHex,
+            finish: opts.finish || "gloss",
+            decalHex: opts.decalHex,
+            split: typeof opts.split === "number" ? opts.split : 50,
+            texture: typeof opts.texture === "number" ? opts.texture : 0
+          });
+          if (mode === "solid" && forkHex && forkHex !== frameHex && doc) {
+            var fk = doc.getElementById("fork-body-hex");
+            if (fk) {
+              fk.value = forkHex;
+              fk.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+          }
+          return;
+        } catch (e) {}
+      }
+
       if (!doc) return;
       var ownBtn = doc.getElementById("own");
       var frameInput = doc.getElementById("frame-body-hex");
@@ -1321,7 +1476,7 @@
       if (enable) {
         for (var i = 0; i < bagIds.length; i++) {
           var btn = doc.querySelector('#cargo [data-bag="' + bagIds[i] + '"]');
-          if (btn && !btn.hidden && btn.getAttribute("aria-pressed") !== "true") {
+          if (btn && !btn.hidden && !btn.disabled && btn.getAttribute("aria-pressed") !== "true") {
             btn.click();
           }
         }
@@ -1339,7 +1494,17 @@
 
   StudioBridge.prototype.setScene = function (sceneId) {
     var self = this;
-    this.enqueue(function (doc) {
+    this.enqueue(function (doc, win) {
+      if ((sceneId === "0" || sceneId === "1") && win && typeof win.setStudioPreset58 === "function") {
+        try {
+          var preset = sceneId === "0" ? "dark" : "white";
+          var res = win.setStudioPreset58(preset);
+          if (res && res.ok) {
+            self._forceRecenter();
+            return;
+          }
+        } catch (e) {}
+      }
       if (!doc) return;
       var btn = doc.querySelector('[data-set="' + sceneId + '"]');
       if (btn) btn.click();
@@ -1430,6 +1595,28 @@
 
   function currentWheel() { return WHEELS[state.wheelId] || WHEELS["illusion-4550"]; }
   function currentTire() { return TIRES[state.tireId] || TIRES["michelin-power-cup"]; }
+
+  function isSuspForkBuild(bike, build) {
+    return !!(bike && bike.id === "nomad" && build && (build.suspFork || build.id === "nomad-flat-susp" || build.id === "nomad-pro-susp"));
+  }
+
+  function contrastDecalHex(primaryHex) {
+    var clean = String(primaryHex || "").replace("#", "");
+    if (!/^[0-9a-fA-F]{6}$/.test(clean)) return "#F2F3F5";
+    var r = parseInt(clean.slice(0, 2), 16) / 255;
+    var g = parseInt(clean.slice(2, 4), 16) / 255;
+    var b = parseInt(clean.slice(4, 6), 16) / 255;
+    var luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    return luma > 0.56 ? "#151618" : "#F2F3F5";
+  }
+
+  function bespokeAccentName(hex) {
+    var norm = normalizeHex(hex);
+    for (var i = 0; i < BESPOKE_ACCENTS.length; i++) {
+      if (BESPOKE_ACCENTS[i].hex === norm) return BESPOKE_ACCENTS[i].name;
+    }
+    return "定制副色";
+  }
 
   function isDarkStage() {
     return !state.weighing && !!DARK_SCENES[state.scene];
@@ -1702,10 +1889,11 @@
     }
   }
 
-  function updatePaintReadout(name, finish, bg) {
+  function updatePaintReadout(name, finish, bg, hex) {
     state.paintName = name;
     state.paintFinish = finish || "官方烤漆";
     if (bg) state.paintBg = bg;
+    if (hex !== undefined) state.paintHex = hex;
     var build = currentBuild();
     var bar = BAR_COLORS[state.barColor] || BAR_COLORS.black;
     /* Right header label shows only secondary bar finish — eliminates 3× paint-name repetition */
@@ -1713,6 +1901,41 @@
     $("paint-readout-name").textContent = name;
     $("paint-readout-finish").textContent = state.paintFinish;
     $("paint-readout-dot").style.background = state.paintBg;
+  }
+
+  function renderBespokeControls() {
+    var box = $("bespoke-rc3-controls");
+    if (!box) return;
+    var hasBespoke = bridge.hasApi("setBespoke58");
+    box.hidden = !hasBespoke;
+
+    var syncForkLabel = $("sync-fork-label");
+    var forkRow = $("fork-color-row");
+    var syncForkEl = $("sync-fork-color");
+    var isTwoTone = hasBespoke && state.bespokeMode !== "solid";
+
+    if (syncForkLabel) syncForkLabel.hidden = isTwoTone;
+    if (forkRow) forkRow.hidden = isTwoTone || (syncForkEl && syncForkEl.checked);
+
+    if (!hasBespoke) return;
+
+    box.querySelectorAll("[data-bespoke-mode]").forEach(function (btn) {
+      btn.setAttribute("aria-selected", String(btn.dataset.bespokeMode === state.bespokeMode));
+    });
+
+    var accentLabel = $("bespoke-accent-label");
+    if (accentLabel) {
+      accentLabel.textContent = bespokeAccentName(state.bespokeAccentHex) + " · " + state.bespokeAccentHex;
+    }
+
+    box.querySelectorAll("[data-accent-hex]").forEach(function (btn) {
+      btn.setAttribute("aria-checked", String(normalizeHex(btn.dataset.accentHex) === normalizeHex(state.bespokeAccentHex)));
+    });
+
+    var carbonBtn = $("btn-bespoke-carbon");
+    if (carbonBtn) {
+      carbonBtn.setAttribute("aria-pressed", String(state.bespokeTexture === 3));
+    }
   }
 
   function renderPaintSwatches() {
@@ -1749,7 +1972,7 @@
         state.paintIndex = preset.index;
         $("custom-paint-panel").hidden = true;
         bridge.selectPaintPreset(preset.index);
-        updatePaintActiveUI(preset.index, preset.name, preset.finish, preset.background);
+        updatePaintActiveUI(preset.index, preset.name, preset.finish, preset.background, preset.hex);
         if (state.view === "cockpit" || state.view === "drivetrain") {
           choreographCamera("frame", "front");
         }
@@ -1774,6 +1997,7 @@
       state.customPaintOpen = true;
       var panel = $("custom-paint-panel");
       panel.hidden = false;
+      renderBespokeControls();
       commitCustomPaint();
       try {
         panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -1783,17 +2007,18 @@
     grid.appendChild(customBtn);
 
     if (state.customPaintHex) {
-      updatePaintReadout("自定义 " + state.customPaintHex, "专属定制烤漆", state.customPaintHex);
+      updateCustomPaintReadout();
     } else if (activePreset) {
       state.paintIndex = activePreset.index;
-      updatePaintReadout(activePreset.name, activePreset.finish, activePreset.background);
+      updatePaintReadout(activePreset.name, activePreset.finish, activePreset.background, activePreset.hex);
     } else if (presets[0]) {
       state.paintIndex = presets[0].index;
-      updatePaintReadout(presets[0].name, presets[0].finish, presets[0].background);
+      updatePaintReadout(presets[0].name, presets[0].finish, presets[0].background, presets[0].hex);
     }
+    renderBespokeControls();
   }
 
-  function updatePaintActiveUI(activeDomIndex, name, finish, bg) {
+  function updatePaintActiveUI(activeDomIndex, name, finish, bg, hex) {
     $("paint-grid").querySelectorAll(".cfg-paint-btn").forEach(function (btn) {
       if (btn.id === "btn-custom-paint-swatch") {
         btn.setAttribute("aria-checked", String(state.customPaintOpen || !!state.customPaintHex));
@@ -1802,7 +2027,28 @@
         btn.setAttribute("aria-checked", String(!state.customPaintOpen && !state.customPaintHex && idx === activeDomIndex));
       }
     });
-    updatePaintReadout(name, finish, bg);
+    updatePaintReadout(name, finish, bg, hex);
+  }
+
+  function updateCustomPaintReadout() {
+    var fHex = state.customPaintHex || "#D9DDE3";
+    var aHex = state.bespokeAccentHex || "#151618";
+    var hasBespoke = bridge.hasApi("setBespoke58");
+    var mode = hasBespoke ? state.bespokeMode : "solid";
+    var texSuffix = hasBespoke && state.bespokeTexture === 3 ? " · 3K斜纹碳" : "";
+    var bg = fHex;
+    var label = "自定义 " + fHex;
+    var finish = "专属定制烤漆" + texSuffix;
+    if (mode === "fade") {
+      bg = "linear-gradient(135deg, " + fHex + " 0%, " + aHex + " 100%)";
+      label = "自定义渐变 " + fHex;
+      finish = "双色渐变 · " + bespokeAccentName(aHex) + texSuffix;
+    } else if (mode === "split") {
+      bg = "linear-gradient(135deg, " + fHex + " 0%, " + fHex + " 50%, " + aHex + " 50%, " + aHex + " 100%)";
+      label = "自定义撞色 " + fHex;
+      finish = "前后撞色 · " + bespokeAccentName(aHex) + texSuffix;
+    }
+    updatePaintActiveUI(-1, label, finish, bg, fHex);
   }
 
   function renderBarColorUI() {
@@ -1962,6 +2208,46 @@
         renderMobTray();
       });
       tray.appendChild(orb);
+
+      if (bridge.hasApi("setKinetic58") && !currentBuild().defaults.frameOnly) {
+        var kin = document.createElement("button");
+        kin.type = "button";
+        kin.className = "cfg-mob-tray__btn";
+        kin.setAttribute("aria-pressed", String(state.kinetic));
+        kin.textContent = state.kinetic ? "停止运转" : "动态运转";
+        kin.addEventListener("click", function () {
+          toggleKinetic();
+          state.mobTrayMode = null;
+          renderMobTray();
+        });
+        tray.appendChild(kin);
+      }
+
+      if (!state.weighing && (state.scene === "0" || state.scene === "1") && bridge.hasApi("setSoftboxAngle58")) {
+        var sbx = document.createElement("button");
+        sbx.type = "button";
+        sbx.className = "cfg-mob-tray__btn";
+        sbx.textContent = "扫光";
+        sbx.addEventListener("click", function () {
+          sweepSoftbox90();
+          state.mobTrayMode = null;
+          renderMobTray();
+        });
+        tray.appendChild(sbx);
+      }
+
+      if (isSuspForkBuild(currentBike(), currentBuild()) && bridge.hasApi("pulseFork58")) {
+        var frk = document.createElement("button");
+        frk.type = "button";
+        frk.className = "cfg-mob-tray__btn";
+        frk.textContent = "试压40mm避震";
+        frk.addEventListener("click", function () {
+          triggerPulseFork();
+          state.mobTrayMode = null;
+          renderMobTray();
+        });
+        tray.appendChild(frk);
+      }
     }
 
     tray.hidden = false;
@@ -1990,6 +2276,25 @@
 
     var ttBtn = $("btn-turntable");
     if (ttBtn) ttBtn.setAttribute("aria-pressed", String(state.turntable));
+
+    var kinBtn = $("btn-kinetic");
+    if (kinBtn) {
+      var hasKinetic = bridge.hasApi("setKinetic58");
+      kinBtn.hidden = !hasKinetic;
+      kinBtn.setAttribute("aria-pressed", String(state.kinetic));
+    }
+
+    var softboxBtn = $("btn-softbox");
+    if (softboxBtn) {
+      var canSoftbox = !state.weighing && (state.scene === "0" || state.scene === "1") && bridge.hasApi("setSoftboxAngle58");
+      softboxBtn.hidden = !canSoftbox;
+    }
+
+    var forkBtn = $("btn-pulse-fork");
+    if (forkBtn) {
+      var canPulseFork = isSuspForkBuild(currentBike(), currentBuild()) && bridge.hasApi("pulseFork58");
+      forkBtn.hidden = !canPulseFork;
+    }
 
     $("btn-weigh").setAttribute("aria-pressed", String(state.weighing));
     $("weigh-btn-label").textContent = state.weighing ? "退出 3D 称重预览" : "在 3D 舞台中开启称重预览";
@@ -2100,7 +2405,7 @@
   function buildShareUrl() {
     try {
       var u = new URL(window.location.href);
-      ["bike", "build", "paint", "hex", "fork", "bar", "barColor", "wheel", "tire", "wall", "drive", "bags", "ext", "size", "scene"].forEach(function (k) {
+      ["bike", "build", "paint", "hex", "fork", "bmode", "ahex", "btex", "bar", "barColor", "wheel", "tire", "wall", "drive", "bags", "ext", "size", "scene"].forEach(function (k) {
         u.searchParams.delete(k);
       });
       u.searchParams.set("bike", state.bikeId);
@@ -2108,8 +2413,16 @@
       if (state.customPaintHex) {
         u.searchParams.set("paint", "custom");
         u.searchParams.set("hex", state.customPaintHex.replace("#", ""));
-        if (state.customForkHex && state.customForkHex !== state.customPaintHex) {
+        if (state.bespokeMode && state.bespokeMode !== "solid") {
+          u.searchParams.set("bmode", state.bespokeMode);
+          if (state.bespokeAccentHex) {
+            u.searchParams.set("ahex", state.bespokeAccentHex.replace("#", ""));
+          }
+        } else if (state.customForkHex && state.customForkHex !== state.customPaintHex) {
           u.searchParams.set("fork", state.customForkHex.replace("#", ""));
+        }
+        if (state.bespokeTexture === 3) {
+          u.searchParams.set("btex", "3");
         }
       } else if (state.paintName && state.paintName !== "官方涂装") {
         u.searchParams.set("paint", state.paintName);
@@ -2141,7 +2454,9 @@
     var total = currentTotalPrice();
     var acc = getSelectedAccessoryNames();
     var paintText = state.customPaintHex
-      ? "自定义涂装 " + state.customPaintHex + (state.customForkHex && state.customForkHex !== state.customPaintHex ? " / 前叉 " + state.customForkHex : "")
+      ? (state.bespokeMode !== "solid"
+        ? "自定义" + (BESPOKE_MODES[state.bespokeMode] || "") + " " + state.customPaintHex + " / " + state.bespokeAccentHex + (state.bespokeTexture === 3 ? "（3K斜纹碳）" : "")
+        : "自定义涂装 " + state.customPaintHex + (state.customForkHex && state.customForkHex !== state.customPaintHex ? " / 前叉 " + state.customForkHex : "") + (state.bespokeTexture === 3 ? "（3K斜纹碳）" : ""))
       : state.paintName + "（" + state.paintFinish + "）";
 
     var lines = [
@@ -2224,7 +2539,9 @@
     $("modal-weight-range").textContent = build.weight + " · " + rangeDisplay;
 
     var paintText = state.customPaintHex
-      ? "自定义 " + state.customPaintHex + (state.customForkHex && state.customForkHex !== state.customPaintHex ? " / 前叉 " + state.customForkHex : "")
+      ? (state.bespokeMode !== "solid"
+        ? "自定义" + (BESPOKE_MODES[state.bespokeMode] || "") + " " + state.customPaintHex + " / " + state.bespokeAccentHex + (state.bespokeTexture === 3 ? " · 3K斜纹碳" : "")
+        : "自定义 " + state.customPaintHex + (state.customForkHex && state.customForkHex !== state.customPaintHex ? " / 前叉 " + state.customForkHex : "") + (state.bespokeTexture === 3 ? " · 3K斜纹碳" : ""))
       : state.paintName + " · " + state.paintFinish;
 
     /* Compact 6-row merged spec grid (3 visual rows in 2 columns on desktop -> 0 scroll at 1440×900) */
@@ -2313,6 +2630,9 @@
       paintBg: state.customPaintHex || state.paintBg || "#151618",
       customPaintHex: state.customPaintHex || null,
       customForkHex: state.customForkHex || null,
+      bespokeMode: state.bespokeMode || "solid",
+      bespokeAccentHex: state.bespokeAccentHex || "#151618",
+      bespokeTexture: state.bespokeTexture === 3 ? 3 : 0,
       barColor: state.barColor,
       wheelId: state.wheelId,
       wheelLabel: build.defaults.frameOnly ? "自选轮组" : wheel.shortLabel,
@@ -2395,11 +2715,13 @@
         state.customPaintOpen = true;
         state.customPaintHex = snap.customPaintHex;
         state.customForkHex = snap.customForkHex || snap.customPaintHex;
+        state.bespokeMode = snap.bespokeMode || "solid";
+        state.bespokeAccentHex = snap.bespokeAccentHex || "#151618";
+        state.bespokeTexture = snap.bespokeTexture === 3 ? 3 : 0;
         $("custom-paint-panel").hidden = false;
         $("custom-frame-color").value = state.customPaintHex;
         $("custom-frame-hex").value = state.customPaintHex;
-        bridge.applyCustomPaint(state.customPaintHex, state.customForkHex);
-        updatePaintActiveUI(-1, "自定义 " + state.customPaintHex, "专属定制烤漆", state.customPaintHex);
+        commitCustomPaint();
       } else {
         state.customPaintOpen = false;
         state.customPaintHex = null;
@@ -2609,8 +2931,17 @@
     frameHexEl.value = fHex;
     forkColorEl.value = kHex;
     forkHexEl.value = kHex;
-    bridge.applyCustomPaint(fHex, kHex);
-    updatePaintActiveUI(-1, "自定义 " + fHex, "专属定制烤漆", fHex);
+    bridge.applyCustomPaint(fHex, kHex, {
+      mode: state.bespokeMode,
+      primaryHex: fHex,
+      accentHex: state.bespokeAccentHex,
+      finish: "gloss",
+      decalHex: contrastDecalHex(fHex),
+      split: 50,
+      texture: state.bespokeTexture
+    });
+    renderBespokeControls();
+    updateCustomPaintReadout();
   }
 
   function selectBuild(buildId, sync3D, isUserClick) {
@@ -2636,13 +2967,22 @@
     state.wall = build.defaults.wall;
     state.drive = build.defaults.drive;
 
+    if (build.defaults.frameOnly && state.kinetic) {
+      state.kinetic = false;
+      bridge.setKinetic(false);
+    }
+
     renderBuilds();
     renderComponentsUI();
     renderAccessoriesUI();
+    renderStageControls();
     renderSummaryAndPills(!!isUserClick);
 
     if (sync3D) {
       bridge.setFrameOnly(!!build.defaults.frameOnly);
+      if (bike.id === "nomad") {
+        bridge.setNomadFork(isSuspForkBuild(bike, build) ? "susp" : "rigid");
+      }
       if (!build.defaults.frameOnly) {
         if (build.barType === "drop" || build.barType === "flat") {
           bridge.setBarType(build.barType);
@@ -2688,6 +3028,10 @@
     state.exploded = false;
     state.fullBags = false;
     state.turntable = false;
+    if (state.kinetic) {
+      state.kinetic = false;
+      bridge.setKinetic(false);
+    }
     state.view = "default";
     state.manualOrbit = false;
     state.mobTrayMode = null;
@@ -2723,6 +3067,11 @@
 
     bridge.switchBike(bikeId, function () {
       setStageLoading("");
+      var presets = bridge.getPaintPresets();
+      var hasActivePreset = presets.some(function (p) { return p.active; });
+      if (!hasActivePreset && presets[0]) {
+        bridge.selectPaintPreset(presets[0].index);
+      }
       renderPaintSwatches();
       if (state.weighing) {
         bridge.setWeighMode(true, state.scene);
@@ -2755,9 +3104,99 @@
     var next = typeof forceState === "boolean" ? forceState : !state.weighing;
     state.weighing = next;
     state.turntable = false;
-    if (next) state.exploded = false;
+    if (next) {
+      state.exploded = false;
+      if (state.kinetic) {
+        state.kinetic = false;
+        bridge.setKinetic(false);
+      }
+    }
     renderStageControls();
     bridge.setWeighMode(next, state.scene);
+  }
+
+  function toggleKinetic(forceState) {
+    if (!bridge.hasApi("setKinetic58")) return;
+    var next = typeof forceState === "boolean" ? forceState : !state.kinetic;
+    if (next) {
+      if (currentBuild().defaults.frameOnly) {
+        showToast("车架组模式下暂无轮组与传动可运转");
+        return;
+      }
+      if (state.exploded) {
+        state.exploded = false;
+        bridge.toggleExplode();
+      }
+      if (state.weighing) {
+        state.weighing = false;
+        bridge.setScene(state.scene);
+      }
+    }
+    state.kinetic = next;
+    renderStageControls();
+    bridge.setKinetic(next);
+  }
+
+  var softboxRaf = 0;
+  function sweepSoftbox90() {
+    if (!bridge.hasApi("setSoftboxAngle58")) return;
+    if (softboxRaf) cancelAnimationFrame(softboxRaf);
+    var startDeg = state.softboxAngle || 0;
+    var targetDeg = (startDeg + 90) % 360;
+    var btn = $("btn-softbox");
+    if (btn) {
+      btn.classList.remove("is-sweeping");
+      void btn.offsetWidth;
+      btn.classList.add("is-sweeping");
+    }
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      state.softboxAngle = targetDeg;
+      bridge.setSoftboxAngle(targetDeg);
+      showDeltaChip("扫光 " + targetDeg + "°", true);
+      return;
+    }
+    var startTime = performance.now();
+    var duration = 480;
+    function step(now) {
+      var t = Math.min(1, (now - startTime) / duration);
+      var eased = 1 - Math.pow(1 - t, 3);
+      var cur = (startDeg + 90 * eased) % 360;
+      bridge.setSoftboxAngle(cur);
+      if (t < 1) {
+        softboxRaf = requestAnimationFrame(step);
+      } else {
+        softboxRaf = 0;
+        state.softboxAngle = targetDeg;
+        bridge.setSoftboxAngle(targetDeg);
+        if (btn) btn.classList.remove("is-sweeping");
+      }
+    }
+    softboxRaf = requestAnimationFrame(step);
+    showDeltaChip("扫光 " + targetDeg + "°", true);
+  }
+
+  function triggerPulseFork() {
+    if (!isSuspForkBuild(currentBike(), currentBuild()) || !bridge.hasApi("pulseFork58")) return;
+    if (state.exploded) {
+      state.exploded = false;
+      bridge.toggleExplode();
+      renderStageControls();
+    }
+    if (state.weighing) {
+      state.weighing = false;
+      bridge.setScene(state.scene);
+      renderStageControls();
+    }
+    var btn = $("btn-pulse-fork");
+    if (btn) {
+      btn.classList.remove("is-pulsing");
+      void btn.offsetWidth;
+      btn.classList.add("is-pulsing");
+      setTimeout(function () { btn.classList.remove("is-pulsing"); }, 600);
+    }
+    bridge.pulseFork();
+    showDeltaChip("40mm 气压避震行程", false);
   }
 
   function selectScene(sceneId) {
@@ -2871,25 +3310,27 @@
     if (h.paint === "custom" || h.hex) {
       var fHex = h.hex || "#D9DDE3";
       var kHex = h.fork || fHex;
+      if (h.bmode) state.bespokeMode = h.bmode;
+      if (h.ahex) state.bespokeAccentHex = h.ahex;
+      if (h.btex === 3 || h.btex === 0) state.bespokeTexture = h.btex;
       $("custom-frame-color").value = fHex;
       $("custom-frame-hex").value = fHex;
       $("custom-fork-color").value = kHex;
       $("custom-fork-hex").value = kHex;
       $("sync-fork-color").checked = (kHex === fHex);
-      $("fork-color-row").hidden = (kHex === fHex);
+      $("fork-color-row").hidden = (kHex === fHex) || (bridge.hasApi("setBespoke58") && state.bespokeMode !== "solid");
       $("custom-paint-panel").hidden = false;
       state.customPaintOpen = true;
       state.customPaintHex = fHex;
       state.customForkHex = kHex;
-      bridge.applyCustomPaint(fHex, kHex);
-      updatePaintActiveUI(-1, "自定义 " + fHex, "专属定制烤漆", fHex);
+      commitCustomPaint();
     } else if (h.paint) {
       var presets = bridge.getPaintPresets();
       var match = presets.find(function (p) { return p.name === h.paint; });
       if (match) {
         state.paintIndex = match.index;
         bridge.selectPaintPreset(match.index);
-        updatePaintActiveUI(match.index, match.name, match.finish, match.background);
+        updatePaintActiveUI(match.index, match.name, match.finish, match.background, match.hex);
       }
     }
 
@@ -2920,6 +3361,8 @@
     onReady: function () {
       setStageLoading("");
       renderPaintSwatches();
+      renderStageControls();
+      renderBespokeControls();
       selectBuild(state.buildId, true, false);
       if (state.bottles["2"] && currentBike().supportsExtender) {
         bridge.setToggleAttr("data-bottle", "2", true);
@@ -2928,6 +3371,10 @@
     },
     onExplodeChange: function (pressed, text) {
       state.exploded = pressed;
+      if (pressed && state.kinetic) {
+        state.kinetic = false;
+        bridge.setKinetic(false);
+      }
       if (text === "准备中…") {
         setStageLoading("正在载入爆炸图模型…");
       } else {
@@ -3036,13 +3483,27 @@
     var ttBtn = $("btn-turntable");
     if (ttBtn) ttBtn.addEventListener("click", function () { toggleTurntable(); });
 
+    var kinBtn = $("btn-kinetic");
+    if (kinBtn) kinBtn.addEventListener("click", function () { toggleKinetic(); });
+
+    var softboxBtn = $("btn-softbox");
+    if (softboxBtn) softboxBtn.addEventListener("click", function () { sweepSoftbox90(); });
+
+    var forkBtn = $("btn-pulse-fork");
+    if (forkBtn) forkBtn.addEventListener("click", function () { triggerPulseFork(); });
+
     var onExplodeClick = function () {
       if (state.weighing) {
         state.weighing = false;
         bridge.setScene(state.scene);
       }
       state.turntable = false;
-      state.exploded = !state.exploded;
+      var nextExplode = !state.exploded;
+      if (nextExplode && state.kinetic) {
+        state.kinetic = false;
+        bridge.setKinetic(false);
+      }
+      state.exploded = nextExplode;
       renderStageControls();
       bridge.toggleExplode();
     };
@@ -3109,7 +3570,43 @@
       setWeightPopoverOpen(false);
     });
 
-    // Step 02: Custom Paint & Handlebar Color
+    // Step 02: Custom Paint, Progressive RC3 Bespoke & Handlebar Color
+    document.querySelectorAll("[data-bespoke-mode]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var mode = btn.dataset.bespokeMode;
+        if (mode !== "solid" && mode !== "fade" && mode !== "split") return;
+        state.bespokeMode = mode;
+        state.customPaintOpen = true;
+        commitCustomPaint();
+      });
+    });
+
+    document.querySelectorAll("[data-accent-hex]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var hex = normalizeHex(btn.dataset.accentHex);
+        if (!hex) return;
+        state.bespokeAccentHex = hex;
+        if (state.bespokeMode === "solid") {
+          state.bespokeMode = "fade";
+        }
+        state.customPaintOpen = true;
+        commitCustomPaint();
+      });
+    });
+
+    var carbonTexBtn = $("btn-bespoke-carbon");
+    if (carbonTexBtn) {
+      carbonTexBtn.addEventListener("click", function () {
+        state.bespokeTexture = state.bespokeTexture === 3 ? 0 : 3;
+        state.customPaintOpen = true;
+        commitCustomPaint();
+      });
+    }
+
+    window.addEventListener("resize", function () {
+      bridge.syncQuality(false);
+    }, { passive: true });
+
     var frameColorEl = $("custom-frame-color");
     var frameHexEl = $("custom-frame-hex");
     var forkColorEl = $("custom-fork-color");
