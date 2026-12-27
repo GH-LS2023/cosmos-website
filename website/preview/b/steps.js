@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s),money=n=>'¥'+n.toLocaleString('zh-CN'),{bikes,images,colors}=catalog;
-const paintViews=['侧面','斜前','特写'];
+const paintViews=['侧面','斜前','正面','特写'];
 const kitNames={cues:'Shimano CUES 11速机械',apex:'SRAM APEX 12速无线电变',r7150:'Shimano 105 Di2 12速',rival:'SRAM RIVAL XPLR 13速',r8150:'ULTEGRA Di2 12速',r9250:'DURA-ACE Di2 12速'};
 const rimNames={'illusion-4550':'illusion 4550 波浪碳轮','illusion-c40':'illusion C40','illusion-c50':'illusion C50','illusion-g45':'illusion G45 砾石碳轮','da-c50-new':'DURA-ACE C50','alloy-700':'700C 铝合金轮组'};
 const isWeChat=/MicroMessenger/i.test(navigator.userAgent||'');
@@ -53,9 +53,18 @@ if(Object.hasOwn(bikes,q.get('bike'))){
 let editing=false;
 const titles=['车型','颜色','配置','尺码','清单'];
 const radio=(k,key,text,desc,right,on)=>'<button class="opt" data-'+k+'="'+key+'" aria-pressed="'+on+'"><i></i><span><b>'+text+'</b><small>'+desc+'</small></span><strong>'+right+'</strong></button>';
+function sizesFor(b,v){
+ return b.sizes.map(x=>{
+  if(x.key==='XL'){
+   if(v.barType==='drop')return Object.assign({},x,{max:190,range:x.min+'–190cm',dropExtended:true});
+   if(v.barType==='flat')return Object.assign({},x,{max:187,range:x.min+'–187cm',dropExtended:false});
+  }
+  return x;
+ });
+}
 function get(){
- const b=bikes[state.bike],s=cache[b.id],v=b.builds.find(x=>x.id===s.build),size=b.sizes.find(x=>x.key===s.size),im=images[b.id].find(x=>x[1]===s.paint);
- return {b,s,v,size,im,total:v.price+(s.ext?1999:0)};
+ const b=bikes[state.bike],s=cache[b.id],v=b.builds.find(x=>x.id===s.build),sizes=sizesFor(b,v),size=sizes.find(x=>x.key===s.size),im=images[b.id].find(x=>x[1]===s.paint);
+ return {b,s,v,sizes,size,im,total:v.price+(s.ext?1999:0)};
 }
 
 let toastTimer=null;
@@ -146,16 +155,19 @@ function spotCoords(b,v,viewIndex){
  if(b.id==='oi'){
   if(viewIndex===0)return {kit:[24,71],wheel:[86,52]};
   if(viewIndex===1)return {kit:[30,61],wheel:[79,55]};
+  if(viewIndex===2)return {wheel:[50,56]};
   return {kit:[14,83],wheel:[93,46]};
  }
  if(b.id==='vapor'){
   if(viewIndex===0)return {kit:[24,71],wheel:[86,52],seat:[35,16],meter:[56,26],battery:[51,52],crank:[35,65],ring:[47,61]};
   if(viewIndex===1)return {kit:[31,61],wheel:[79,55],seat:[37,20],meter:[54,31],battery:[46,54],crank:[37,59],ring:[46,64]};
+  if(viewIndex===2)return {meter:[50,17],wheel:[50,56]};
   return {kit:[14,83],wheel:[93,46],meter:[58,12],battery:[52,54],crank:[35,76],ring:[48,68]};
  }
  const drop=v.barType==='drop';
  if(viewIndex===0)return {kit:[24,71],wheel:[87,50],fork:[68,39],seat:[35,14],meter:drop?[71,17]:[62,15],battery:[52,48],crank:[35,65],ring:[47,61]};
  if(viewIndex===1)return {kit:[30,61],wheel:[80,58],fork:[64,46],seat:[38,18],meter:drop?[65,22]:[57,21],battery:[47,50],crank:[37,62],ring:[46,66]};
+ if(viewIndex===2)return {meter:[50,15],fork:[50,38],wheel:[50,62]};
  return {kit:[15,83],wheel:[94,48],fork:[76,33],battery:[53,50],crank:[35,75],ring:[49,67]};
 }
 
@@ -239,12 +251,12 @@ function showPhoto(){
   gallery.dataset.bar=barMode;
   if(focus){
    const idx=parts.indexOf(focus)+1;
-   $('#angles').innerHTML='<button type="button" class="focus-back" data-close-focus="1">← 返回'+paintViews[angle]+'</button><span class="focus-pill">'+detailLabels[focus]+' · '+idx+'/'+parts.length+'</span>';
+   $('#angles').innerHTML='<button type="button" class="focus-back" data-close-focus="1">← 返回</button><span class="focus-pill">'+detailLabels[focus]+' · '+idx+'/'+parts.length+'</span>';
   }else{
    $('#angles').innerHTML=paintViews.map((name,i)=>'<button type="button" data-angle="'+i+'">'+name+'</button>').join('');
   }
  }
- $('#close-focus').textContent='✕ 返回'+paintViews[angle];
+ $('#close-focus').textContent='✕ 返回';
 
  if(focus){gallery.dataset.focus=focus;hideStageHint()}
  else gallery.removeAttribute('data-focus');
@@ -257,8 +269,8 @@ function showPhoto(){
  }else{
   const prefix='assets/gallery/'+v.id+'-'+im[0]+'-';
   path=prefix+(angle?'angles':Number(s.ext)+'-0')+'.webp';
-  rows=angle?(b.supportsExtender&&!v.defaults.frameOnly?4:2):1;
-  row=angle?Number(s.ext)*2+angle-1:0;
+  rows=angle?(b.supportsExtender&&!v.defaults.frameOnly?6:3):1;
+  row=angle?Number(s.ext)*3+angle-1:0;
   desc=[s.paint,displayName(v),s.ext?'含增程电池':''].filter(Boolean).join(' · ');
  }
 
@@ -540,8 +552,8 @@ function fitControls(){
  return '<div id="fit"><h2>按身高推荐</h2><label class="measure"><span>身高</span><input type="range" aria-label="身高" id="h" min="140" max="205" value="'+fit.h+'"><output for="h">'+fit.h+'cm</output></label><div id="match" aria-live="polite"></div></div>';
 }
 function updateFit(){
- const {b,s}=get();
- const matches=b.sizes.filter(x=>x.min<=fit.h&&x.max>=fit.h);
+ const {b,s,v,sizes}=get();
+ const matches=sizes.filter(x=>x.min<=fit.h&&x.max>=fit.h);
  const ranked=matches.slice().sort((a,b)=>Math.abs(a.ideal-fit.h)-Math.abs(b.ideal-fit.h));
  const best=ranked[0];
  let line='';
@@ -553,7 +565,10 @@ function updateFit(){
    line+='<p>你在 '+a.key+' 和 '+c.key+' 之间（前伸量差 '+(parseFloat(c.reach)-parseFloat(a.reach))+'mm）：想要更紧凑利落选 '+a.key+'，想要坐姿更舒展选 '+c.key+'。</p>';
   }else if(matches.length>2){
    line+='<p>多个尺码都在范围内：喜欢紧凑利落选 '+matches[0].key+'，喜欢舒展放松选 '+matches.at(-1).key+'。</p>';
-  }else line+='<p>'+best.key+' 码适配 '+best.range+'，前伸量 '+best.reach+'。</p>';
+  }else{
+   const stemTip=best.dropExtended&&fit.h>=188?'（弯把可配合延长把立适配到 190cm）':'';
+   line+='<p>'+best.key+' 码适配 '+best.range+'，前伸量 '+best.reach+'。'+stemTip+'</p>';
+  }
   line+='<button data-suggest="'+best.key+'" class="use" '+(s.size===best.key?'disabled':'')+'>'+(s.size===best.key?'已选':'选用')+' '+best.key+' 码</button>';
  }
  $('#match').innerHTML=line;
@@ -596,7 +611,7 @@ function render(reset=true){
   if(parts)html+='<details '+(frame?'open':'')+'><summary>仅购买车架组</summary>'+parts+'</details>';
   if(b.supportsExtender&&!frame)html+='<label><input type="checkbox" id="extra" '+(s.ext?'checked':'')+'>加装增程电池<b>+¥1,999</b></label>';
  }else if(i===3){
-  html='<small>'+b.name+' · '+s.paint+' · '+displayName(v)+'</small><h1>选择尺码</h1><div class="sizes">'+b.sizes.map(x=>'<button class="opt" data-size="'+x.key+'" aria-pressed="'+(x===size)+'"><b>'+x.label+'</b><small>'+x.range+'</small></button>').join('')+'</div>'+fitControls()+'<button class="wx" data-contact>微信咨询尺码 ↗</button>';
+  html='<small>'+b.name+' · '+s.paint+' · '+displayName(v)+'</small><h1>选择尺码</h1><div class="sizes">'+config.sizes.map(x=>'<button class="opt" data-size="'+x.key+'" aria-pressed="'+(x===size)+'"><b>'+x.label+'</b><small>'+x.range+'</small></button>').join('')+'</div>'+fitControls()+'<button class="wx" data-contact>微信咨询尺码 ↗</button>';
  }else{
   const edit=(j,name,val)=>'<button class="edit" data-edit="'+j+'"><span>'+name+'</span><b>'+val+'</b> ›</button>';
   const pMeta=paintMeta(b.id,s.paint);
