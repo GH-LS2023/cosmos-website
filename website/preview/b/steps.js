@@ -137,7 +137,7 @@ function spotTip({b,v},key){
  if(key==='seat')return b.id==='vapor'?'带孔减震座管':isPro(v)?'四连杆座管':'坐垫座管';
  if(key==='meter')return b.id==='vapor'?'上管彩屏':v.barType==='flat'?'C080 彩屏':'前置彩屏';
  if(key==='fork')return isSusp(v)?'气压避震叉':'碳纤维硬叉';
- if(key==='battery')return '增程电池位';
+ if(key==='battery')return '水壶增程位';
  return detailLabels[key];
 }
 
@@ -211,8 +211,8 @@ function componentView({b,s,v,im},key){
  }
  if(key==='battery'){
   const group=Math.floor(index/3),rows=2*Math.min(3,images[b.id].length-3*group);
-  return ['assets/focus/'+b.id+'-battery-'+group+'.webp',rows,index%3*2+Number(s.ext),s.ext?'已加装增程电池':'未加装增程电池',
-    s.ext?pin('增程电池',48,40,6,16):pin('安装位',43,54,6,24)];
+  return ['assets/focus/'+b.id+'-battery-'+group+'.webp',rows,index%3*2+Number(s.ext),s.ext?'已加装水壶增程电池':'未加装水壶增程电池',
+    s.ext?pin('水壶增程电池',48,40,6,16):pin('水壶增程位',43,54,6,24)];
  }
  const carbon=isMaster(v);
  const arm=carbon?'碳纤维曲柄':'铝合金曲柄',plate=carbon?'48T 碳面铝齿牙盘':'44T 铝合金牙盘';
@@ -297,7 +297,7 @@ function buildShareText(config){
  const {b,s,v,size,total}=config;
  const frame=v.defaults.frameOnly;
  const lines=[
-  '【宇宙E-BIKE 选车配置单】',
+  '【我的梦中情车配置单 · 宇宙E-BIKE】',
   '车型：'+b.name+'（'+b.kicker+'）',
   '涂装：'+s.paint+'（'+paintMeta(b.id,s.paint).tag+'）',
   (frame?'车架组：':'配置：')+displayName(v)+'（'+money(v.price)+'）',
@@ -305,7 +305,7 @@ function buildShareText(config){
   '尺码：'+(size?size.label+'（参考身高 '+size.range+'）':'待确认')
  ];
  if(b.supportsExtender&&!frame){
-  lines.push('增程电池：'+(s.ext?'已加装（+¥1,999）':'未加装'));
+  lines.push('水壶增程电池：'+(s.ext?'已加装（+¥1,999）':'未加装'));
  }
  if(isMaster(v)){
   lines.push('标配碳件：已含碳纤维曲柄＋48T碳面铝齿牙盘');
@@ -412,7 +412,7 @@ async function openConfigCard(config){
  ctx.fillStyle='#60646b';
  ctx.font='500 24px '+fontSans;
  ctx.textAlign='right';
- ctx.fillText('我的选车配置单 · 宇宙E-BIKE',W-px,110);
+ ctx.fillText('我的梦中情车配置单 · 宇宙E-BIKE',W-px,110);
  ctx.textAlign='left';
 
  const sx=px,sy=154,sw=W-px*2,sh=530;
@@ -461,7 +461,7 @@ async function openConfigCard(config){
  y+=96;
  drawField(px,y,'车架尺码',size?size.label+'（'+size.range+'）':'尺码待确认');
  if(b.supportsExtender&&!frame){
-  drawField(col2,y,'增程电池',s.ext?'已加装（+¥1,999）':'未加装');
+  drawField(col2,y,'水壶增程电池',s.ext?'已加装（+¥1,999）':'未加装');
  }else{
   drawField(col2,y,'车型特点',frame?'原厂车架组':'纯人力 · 预留加电接口');
  }
@@ -595,7 +595,7 @@ function render(reset=true){
  $('nav').innerHTML=titles.map((x,j)=>'<button data-step="'+j+'" aria-current="'+(i===j)+'" '+(j===4&&!size?'disabled':'')+'>'+x+'</button>').join('');
  let html='',next=['选颜色','选配置','选尺码','看清单',isWeChat?'发客服下单':'去淘宝选购'][i];
  if(i===0){
-  html='<h1>选一款车</h1>';
+  html='<h1>选择你的宇宙E-BIKE</h1>';
   for(let x of Object.values(bikes))html+=radio('bike',x.id,x.name,x.kicker,money(Math.min(...x.builds.filter(y=>!y.defaults.frameOnly).map(y=>y.price)))+'<small>整车起</small>',x===b);
  }else if(i===1){
   const curMeta=paintMeta(b.id,s.paint);
@@ -609,19 +609,19 @@ function render(reset=true){
    if(x.defaults.frameOnly)parts+=item;else html+=item;
   }
   if(parts)html+='<details '+(frame?'open':'')+'><summary>仅购买车架组</summary>'+parts+'</details>';
-  if(b.supportsExtender&&!frame)html+='<label><input type="checkbox" id="extra" '+(s.ext?'checked':'')+'>加装增程电池<b>+¥1,999</b></label>';
+  if(b.supportsExtender&&!frame)html+='<label><input type="checkbox" id="extra" '+(s.ext?'checked':'')+'>加装水壶增程电池<b>+¥1,999</b></label>';
  }else if(i===3){
   html='<small>'+b.name+' · '+s.paint+' · '+displayName(v)+'</small><h1>选择尺码</h1><div class="sizes">'+config.sizes.map(x=>'<button class="opt" data-size="'+x.key+'" aria-pressed="'+(x===size)+'"><b>'+x.label+'</b><small>'+x.range+'</small></button>').join('')+'</div>'+fitControls()+'<button class="wx" data-contact>微信咨询尺码 ↗</button>';
  }else{
   const edit=(j,name,val)=>'<button class="edit" data-edit="'+j+'"><span>'+name+'</span><b>'+val+'</b> ›</button>';
   const pMeta=paintMeta(b.id,s.paint);
-  html='<h1>我的配置单</h1>'+edit(0,'车型',b.name)+edit(1,'涂装',s.paint+' · '+pMeta.tag)+edit(2,frame?'车架组':'配置',displayName(v)+'　'+money(v.price))+'<p class="note">'+v.spec+'</p>'+edit(3,'尺码',size.label)+(s.ext?edit(2,'增程电池','+¥1,999'):'')+(isMaster(v)?'<p class="note">已含碳纤维曲柄和48T碳面铝齿牙盘</p>':'')+'<div class="total">合计<b>'+money(total)+'</b></div><div id="share-row"><button type="button" class="action outline" data-card="1">生成配置卡片图</button><button type="button" class="action outline" data-copy="1">复制配置发客服</button></div><div id="more"><a class="action quiet" href="'+$('#view').getAttribute('href')+'">查看 3D</a><button class="action quiet wx" data-contact>微信咨询</button></div><p class="note">库存、价格与分期以店铺结算页为准，下单前可发卡片或文字给客服核实尺码。</p>';
+  html='<h1>我的梦中情车配置单</h1>'+edit(0,'车型',b.name)+edit(1,'涂装',s.paint+' · '+pMeta.tag)+edit(2,frame?'车架组':'配置',displayName(v)+'　'+money(v.price))+'<p class="note">'+v.spec+'</p>'+edit(3,'尺码',size.label)+(s.ext?edit(2,'水壶增程电池','+¥1,999'):'')+(isMaster(v)?'<p class="note">已含碳纤维曲柄和48T碳面铝齿牙盘</p>':'')+'<div class="total">合计<b>'+money(total)+'</b></div><div id="share-row"><button type="button" class="action outline" data-card="1">生成梦中情车卡片</button><button type="button" class="action outline" data-copy="1">复制配置发客服</button></div><div id="more"><a class="action quiet" href="'+$('#view').getAttribute('href')+'">查看 3D</a><button class="action quiet wx" data-contact>微信咨询</button></div><p class="note">库存、价格与分期以店铺结算页为准，下单前可发卡片或文字给客服核实尺码。</p>';
  }
  const scroll=$('main').scrollTop;
  $('section').innerHTML=html;
  if(i===3)updateFit();
  const cta=i===4?(isWeChat?'<button type="button" class="action orange" data-wx-buy="1">'+next+'</button>':'<a class="action orange" href="'+v.taobaoUrl+'" target="_blank" rel="noopener">'+next+'</a>'):'<button id="next" class="action" '+(i===3&&!size?'disabled':'')+'>'+(editing&&size?'回到清单':next)+'</button>';
- $('footer').innerHTML='<div aria-live="polite"><small>'+(i===0?(s.ext?'含增程电池':v.shortName):frame?'车架组合计':'合计')+'</small><b>'+money(total)+'</b></div>'+(i?'<button id="back">上一步</button>':'')+cta;
+ $('footer').innerHTML='<div aria-live="polite"><small>'+(i===0?(s.ext?'含水壶增程电池':v.shortName):frame?'车架组合计':'合计')+'</small><b>'+money(total)+'</b></div>'+(i?'<button id="back">上一步</button>':'')+cta;
  $('main').scrollTop=reset?0:scroll;
 }
 
