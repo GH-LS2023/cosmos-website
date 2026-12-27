@@ -8,10 +8,12 @@
   <meta name="robots" content="index, follow">
   <link rel="icon" href="/assets/figma/brand-logo.svg">
   <link rel="canonical" href="https://cosmosebike.com/configurator/">
-  <link rel="stylesheet" href="./configurator.css?v=6">
+  <link rel="stylesheet" href="./configurator.css?v=7">
+  <link rel="stylesheet" href="/assets/customer-support/widget.css?v=8">
+  <script type="module" src="/assets/customer-support/widget.js?v=7"></script>
   <script defer src="/cosmos-metrics.js" data-cosmos-id="420d6c79-e56e-413c-af86-231d7c8f3c70" data-cosmos-qa-id="4d2210ee-ab11-4992-8c25-e6be51e2c9bc"></script>
 </head>
-<body>
+<body data-assistant-mode="topbar">
   <div class="cfg-app" id="cfg-app">
     <!-- Top Header (56px) -->
     <header class="cfg-topbar">
@@ -36,6 +38,10 @@
         <button type="button" class="cfg-top-advisor" id="btn-top-advisor" aria-label="30秒帮我选车型与版本">
           <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.2 10.6 7l4.8 1.6-4.8 1.6L9 15l-1.6-4.8L2.6 8.6 7.4 7 9 2.2Z"/></svg>
           <span>30秒帮我选</span>
+        </button>
+        <button type="button" class="cfg-top-assistant" id="btn-top-assistant" data-assistant-open aria-label="打开宇宙智能助手对话窗">
+          <span class="cfg-top-assistant__dot" aria-hidden="true"></span>
+          <span>智能助手</span>
         </button>
         <button type="button" class="cfg-top-consult" id="btn-pm-wechat" aria-label="联系产品经理咨询">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.2c-4.1 0-7.4 2.8-7.4 6.2 0 1.8.9 3.4 2.4 4.5l-.6 2.7 2.8-1.3c.9.3 1.8.4 2.8.4 4.1 0 7.4-2.8 7.4-6.3S14.1 3.2 10 3.2Z"/></svg>
