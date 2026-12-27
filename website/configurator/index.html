@@ -6,11 +6,14 @@
   <title>选配中心 · 宇宙E-BIKE</title>
   <meta name="description" content="宇宙E-BIKE 实时 3D 交互选配中心：在线配置 VAPOR Super Light、NOMAD 与 Oi! 版本、烤漆涂装、车把配色、illusion 与 Shimano DURA-ACE 轮组、外胎、下管水壶电池双电拓展、满载车包示意与车架尺码。">
   <meta name="robots" content="index, follow">
-  <link rel="icon" href="/assets/figma/brand-logo.svg">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=2">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/c26/icon-48.png?v=2">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/c26/icon.svg?v=2">
+  <link rel="apple-touch-icon" href="/assets/c26/icon-180.png?v=2">
   <link rel="canonical" href="https://cosmosebike.com/configurator/">
-  <link rel="stylesheet" href="./configurator.css?v=7">
-  <link rel="stylesheet" href="/assets/customer-support/widget.css?v=8">
-  <script type="module" src="/assets/customer-support/widget.js?v=7"></script>
+  <link rel="stylesheet" href="./configurator.css?v=8">
+  <link rel="stylesheet" href="/assets/customer-support/widget.css?v=9">
+  <script type="module" src="/assets/customer-support/widget.js?v=8"></script>
   <script defer src="/cosmos-metrics.js" data-cosmos-id="420d6c79-e56e-413c-af86-231d7c8f3c70" data-cosmos-qa-id="4d2210ee-ab11-4992-8c25-e6be51e2c9bc"></script>
 </head>
 <body data-assistant-mode="topbar">
@@ -53,15 +56,23 @@
     <!-- Main Split Workspace -->
     <main class="cfg-workspace">
       <!-- Left: 3D Gallery Stage -->
-      <section class="cfg-stage" id="cfg-stage" aria-label="3D 实时车型展示舞台">
+      <section class="cfg-stage is-loading" id="cfg-stage" aria-busy="true" aria-label="3D 实时车型展示舞台">
         <iframe
           id="studio-frame"
           class="cfg-stage__iframe"
-          src="/products/vapor/studio/?bike=vapor"
+          data-src="/products/vapor/studio/"
           title="宇宙E-BIKE 3D 实时车型展示"
           allow="fullscreen"
         ></iframe>
 
+        <div class="cfg-stage-cover" id="stage-cover">
+          <img id="stage-placeholder" alt="" width="1440" height="900">
+          <div class="cfg-stage-cover__status" role="status">
+            <span class="cfg-spinner" aria-hidden="true"></span>
+            <span id="cover-message">正在载入 3D 预览…</span>
+            <button type="button" id="retry-preview" hidden>重试</button>
+          </div>
+        </div>
         <!-- Top-Left Minimal Frosted Badge + Whisper-Quiet Telemetry Delta Chip -->
         <div class="cfg-stage-top-left">
           <button
@@ -76,7 +87,7 @@
             <span class="cfg-stage-badge__dot" aria-hidden="true">·</span>
             <span class="cfg-stage-badge__build" id="pill-build-name">Elite</span>
             <span class="cfg-stage-badge__divider" aria-hidden="true"></span>
-            <span class="cfg-stage-badge__weight" id="pill-weight">10.6kg</span>
+            <span class="cfg-stage-badge__weight" id="pill-weight">9.9–12.8kg</span>
             <svg class="cfg-stage-badge__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg>
           </button>
           <span class="cfg-delta-chip" id="stage-delta-chip" role="status" aria-live="polite" hidden></span>
@@ -89,7 +100,7 @@
         </div>
 
         <!-- Weight Breakdown Popover -->
-        <div class="cfg-weight-popover" id="weight-popover" role="dialog" aria-label="整车部件重量与核心构成" hidden>
+        <div class="cfg-weight-popover" id="weight-popover" role="dialog" aria-label="整车参考重量与核心构成" hidden>
           <div class="cfg-weight-popover__head">
             <div>
               <strong>参考重量与核心构成</strong>
@@ -98,8 +109,8 @@
             <button type="button" class="cfg-icon-close" id="btn-close-weight-pop" aria-label="关闭重量明细">×</button>
           </div>
           <div class="cfg-weight-popover__total">
-            <span>整车预估参考重量</span>
-            <strong id="weight-pop-total">约10.6kg</strong>
+            <span id="weight-pop-label">系列整车参考重量</span>
+            <strong id="weight-pop-total">9.9–12.8kg</strong>
           </div>
           <dl class="cfg-weight-list" id="weight-pop-list"></dl>
           <div class="cfg-weight-popover__actions">
@@ -108,7 +119,7 @@
               <span id="weigh-btn-label">在 3D 舞台中开启称重预览</span>
             </button>
           </div>
-          <p class="cfg-weight-popover__note">说明：整车参考重量按标准整车测算，因尺码、涂装及选配存在合理公差，以实车称重为准。</p>
+          <p class="cfg-weight-popover__note" id="weight-pop-note">按车型系列提供参考值。尺码、涂装和配件会影响重量，以实车称重为准。</p>
         </div>
 
         <!-- Bottom Floating Controls: 2 Minimal Frosted-Glass Clusters -->
@@ -180,6 +191,7 @@
           <!-- Sticky Mini Step Jump-Nav -->
           <nav class="cfg-step-nav" id="cfg-step-nav" aria-label="配置步骤导航">
             <button type="button" class="cfg-step-nav__item is-active" data-jump-step="step-build">版本</button>
+            <button type="button" class="cfg-step-nav__item" data-jump-step="step-kit">套件</button>
             <button type="button" class="cfg-step-nav__item" data-jump-step="step-paint">涂装</button>
             <button type="button" class="cfg-step-nav__item" data-jump-step="step-wheels">轮组</button>
             <button type="button" class="cfg-step-nav__item" data-jump-step="step-accessories">配件</button>
@@ -206,10 +218,21 @@
             <p class="cfg-inline-note" id="bar-3d-note" hidden></p>
           </section>
 
-          <!-- Step 02: Paint & Handlebar Finish -->
+          <!-- Step 02: Drivetrain -->
+          <section class="cfg-step" id="step-kit" aria-labelledby="step-kit-title">
+            <div class="cfg-step__head">
+              <span class="cfg-step__num">02</span>
+              <h2 class="cfg-step__title" id="step-kit-title">选变速套件</h2>
+              <span class="cfg-step__value" id="step-kit-value" aria-live="polite"></span>
+            </div>
+            <div class="cfg-wheel-grid" id="kit-list" role="group" aria-label="选择变速套件" aria-describedby="kit-hint"></div>
+            <p class="cfg-inline-note" id="kit-hint"></p>
+          </section>
+
+          <!-- Step 03: Paint & Handlebar Finish -->
           <section class="cfg-step" id="step-paint" aria-labelledby="step-2-title">
             <div class="cfg-step__head cfg-step__head--tight">
-              <span class="cfg-step__num">02</span>
+              <span class="cfg-step__num">03</span>
               <h2 class="cfg-step__title" id="step-2-title">选涂装</h2>
               <span class="cfg-step__value" id="selected-paint-label">黑色车把</span>
             </div>
@@ -302,10 +325,10 @@
             </div>
           </section>
 
-          <!-- Step 03: Wheels, Tires & Drivetrain Preview -->
+          <!-- Step 04: Wheels, Tires & Drivetrain Preview -->
           <section class="cfg-step" id="step-wheels" aria-labelledby="step-3-title">
             <div class="cfg-step__head">
-              <span class="cfg-step__num">03</span>
+              <span class="cfg-step__num">04</span>
               <h2 class="cfg-step__title" id="step-3-title">轮组与外胎</h2>
               <span class="cfg-step__value" id="step-3-value">illusion 4550</span>
             </div>
@@ -315,36 +338,48 @@
             </div>
 
             <div id="components-controls">
-              <!-- Wheelset (6 options, bright silver logo) -->
+              <!-- Wheelset previews -->
               <div class="cfg-subgroup">
                 <div class="cfg-subgroup__head">
                   <span class="cfg-subgroup__label">轮组</span>
-                  <span class="cfg-subgroup__note">亮银标 · 3D 搭配预览（实际标配见版本）</span>
+                  <span class="cfg-subgroup__note">3D 搭配预览 · 实际配置见版本</span>
                 </div>
                 <div class="cfg-wheel-grid" id="wheel-grid" role="group" aria-label="选择轮组">
                   <button type="button" class="cfg-choice-card" data-wheel-id="illusion-4550" aria-pressed="true">
-                    <span class="cfg-choice-card__top"><strong>illusion 4550</strong><span class="cfg-choice-card__std" hidden>当前标配</span></span>
+                    <span class="cfg-choice-card__top"><strong>illusion 4550</strong><span class="cfg-choice-card__std" hidden>标配</span></span>
                     <small>碳纤维波浪轮</small>
                   </button>
                   <button type="button" class="cfg-choice-card" data-wheel-id="illusion-c50" aria-pressed="false">
-                    <span class="cfg-choice-card__top"><strong>illusion C50</strong><span class="cfg-choice-card__std" hidden>当前标配</span></span>
+                    <span class="cfg-choice-card__top"><strong>illusion C50</strong><span class="cfg-choice-card__std" hidden>标配</span></span>
                     <small>气动高框碳轮</small>
                   </button>
                   <button type="button" class="cfg-choice-card" data-wheel-id="illusion-c40" aria-pressed="false">
-                    <span class="cfg-choice-card__top"><strong>illusion C40</strong><span class="cfg-choice-card__std" hidden>当前标配</span></span>
+                    <span class="cfg-choice-card__top"><strong>illusion C40</strong><span class="cfg-choice-card__std" hidden>标配</span></span>
                     <small>轻量全能碳轮</small>
                   </button>
                   <button type="button" class="cfg-choice-card" data-wheel-id="illusion-g45" aria-pressed="false">
-                    <span class="cfg-choice-card__top"><strong>illusion G45</strong><span class="cfg-choice-card__std" hidden>当前标配</span></span>
+                    <span class="cfg-choice-card__top"><strong>illusion G45</strong><span class="cfg-choice-card__std" hidden>标配</span></span>
                     <small>宽胎砾石碳轮</small>
                   </button>
                   <button type="button" class="cfg-choice-card" data-wheel-id="da-c50-new" aria-pressed="false">
-                    <span class="cfg-choice-card__top"><strong>DURA-ACE C50</strong><span class="cfg-choice-card__std" hidden>当前标配</span></span>
-                    <small>Shimano 新款旗舰</small>
+                    <span class="cfg-choice-card__top"><strong>DURA-ACE C50</strong><span class="cfg-choice-card__std" hidden>标配</span></span>
+                    <small>新款 R9370 · 21辐条</small>
                   </button>
                   <button type="button" class="cfg-choice-card" data-wheel-id="da-c50-classic" aria-pressed="false">
-                    <span class="cfg-choice-card__top"><strong>DURA-ACE C50</strong><span class="cfg-choice-card__std" hidden>当前标配</span></span>
-                    <small>Shimano 经典款</small>
+                    <span class="cfg-choice-card__top"><strong>DURA-ACE C50</strong><span class="cfg-choice-card__std" hidden>标配</span></span>
+                    <small>经典款 R9270 · 24辐条</small>
+                  </button>
+                  <button type="button" class="cfg-choice-card" data-wheel-id="da-c60" aria-pressed="false">
+                    <span class="cfg-choice-card__top"><strong>DURA-ACE C60</strong><span class="cfg-choice-card__std" hidden>标配</span></span>
+                    <small>60mm 高框 · 24辐条</small>
+                  </button>
+                  <button type="button" class="cfg-choice-card" data-wheel-id="alloy-700" aria-pressed="false">
+                    <span class="cfg-choice-card__top"><strong>700C 铝轮</strong><span class="cfg-choice-card__std" hidden>标配</span></span>
+                    <small>铝合金轮组</small>
+                  </button>
+                  <button type="button" class="cfg-choice-card" data-wheel-id="zipp-353" aria-pressed="false">
+                    <span class="cfg-choice-card__top"><strong>ZIPP 353 NSW</strong><span class="cfg-choice-card__std" hidden>标配</span></span>
+                    <small>碳纤维气动轮组</small>
                   </button>
                 </div>
                 <p class="cfg-inline-note cfg-inline-note--preview" id="wheel-preview-note" hidden>当前为 3D 效果预览；若需定制更换轮组，下单前可联系产品经理确认差价与交期。</p>
@@ -405,10 +440,10 @@
             </div>
           </section>
 
-          <!-- Step 04: Accessories & Dual Battery -->
+          <!-- Step 05: Accessories & Dual Battery -->
           <section class="cfg-step" id="step-accessories" aria-labelledby="step-4-title">
             <div class="cfg-step__head">
-              <span class="cfg-step__num">04</span>
+              <span class="cfg-step__num">05</span>
               <h2 class="cfg-step__title" id="step-4-title">配件与双电</h2>
               <span class="cfg-step__value" id="step-4-value">标准配置</span>
             </div>
@@ -446,15 +481,16 @@
             </div>
           </section>
 
-          <!-- Step 05: Size & Geometry -->
+          <!-- Step 06: Size & Geometry -->
           <section class="cfg-step cfg-step--last" id="step-size" aria-labelledby="step-5-title">
             <div class="cfg-step__head">
-              <span class="cfg-step__num">05</span>
+              <span class="cfg-step__num">06</span>
               <h2 class="cfg-step__title" id="step-5-title">尺码与几何</h2>
               <span class="cfg-step__value" id="size-rec-badge">M 码 · 168–180cm</span>
             </div>
 
             <div class="cfg-size-grid" id="size-grid" role="radiogroup" aria-label="车架尺码"></div>
+            <p class="cfg-inline-note cfg-inline-note--preview" id="fit-check" role="status" hidden></p>
 
             <div class="cfg-height-card">
               <div class="cfg-height-card__top">
@@ -524,10 +560,10 @@
           <div class="cfg-summary__top">
             <div class="cfg-summary__price-wrap">
               <span class="cfg-summary__price" id="summary-price">¥29,999</span>
-              <span class="cfg-summary__meta" id="summary-meta">单电135km* · 约10.6kg</span>
+              <span class="cfg-summary__meta" id="summary-meta">单电135km* · 整车9.9–12.8kg</span>
             </div>
             <div class="cfg-summary__right">
-              <span class="cfg-summary__installment" id="summary-installment">24期免息 · 约¥1,250/期</span>
+              <span class="cfg-summary__installment" id="summary-installment">分期以结算页为准</span>
               <div class="cfg-summary__links">
                 <button type="button" class="cfg-summary__compare-pill" id="btn-dock-compare" hidden>
                   对比 <span id="dock-compare-count">0/2</span>
@@ -582,11 +618,16 @@
         <!-- Live 16:9 Captured 3D Studio Hero Strip -->
         <div class="cfg-modal-hero" id="modal-hero-strip">
           <img class="cfg-modal-hero__img" id="modal-hero-img" src="/assets/c26/img/bike-vapor-1.webp" alt="当前配置 3D 预览快照">
+          <div class="cfg-hero-side">
+          <strong id="modal-bike-title"></strong>
           <div class="cfg-modal-hero__meta">
             <span class="cfg-modal-hero__dot" id="modal-hero-dot" aria-hidden="true"></span>
             <span id="modal-hero-caption">VAPOR Super Light · 夜空</span>
           </div>
+          <div id="modal-kit-label"></div>
+          <div id="modal-wheel-label"></div>
           <span class="cfg-modal-hero__tag" id="modal-hero-tag">3D 实时快照</span>
+          </div>
         </div>
 
         <div class="cfg-code-banner">
@@ -606,11 +647,11 @@
         <div class="cfg-modal-price-row">
           <div>
             <span class="cfg-modal-price-row__label">当前配置参考总价</span>
-            <small class="cfg-modal-price-row__hint" id="modal-installment">24期免息 · 约¥1,250/期｜以淘宝结算页为准</small>
+            <small class="cfg-modal-price-row__hint" id="modal-installment">实际价格和分期以淘宝结算页为准</small>
           </div>
           <div class="cfg-modal-price-row__right">
             <strong class="cfg-modal-price-row__val" id="modal-price">¥29,999</strong>
-            <span class="cfg-modal-price-row__sub" id="modal-weight-range">约10.6kg · 单电135km*</span>
+            <span class="cfg-modal-price-row__sub" id="modal-weight-range">整车9.9–12.8kg · 单电135km*</span>
           </div>
         </div>
 
@@ -622,7 +663,7 @@
           </div>
         </div>
 
-        <p class="cfg-modal-footnote">*参考续航，实际随体重、坡度、挡位及路况变化（测试基准：65kg车手、均速25km/h、1档助力、无起伏铺装路面）。</p>
+        <p class="cfg-modal-footnote">搭配仅作预览，参考总价不含改配差价或另购车包。实际配置请在下单前确认。<br><span id="modal-range-note">*参考续航，实际随体重、坡度、挡位及路况变化（测试基准：65kg车手、均速25km/h、1档助力、无起伏铺装路面）。</span></p>
       </div>
 
       <div class="cfg-modal__foot cfg-modal__foot--triple">
@@ -677,8 +718,8 @@
   <!-- Subtle Toast -->
   <div class="cfg-toast" id="cfg-toast" role="status" aria-live="polite" hidden></div>
 
-  <script defer src="./config-poster.js?v=6"></script>
-  <script defer src="./config-advisor.js?v=5"></script>
-  <script defer src="./configurator.js?v=6"></script>
+  <script defer src="./config-poster.js?v=7"></script>
+  <script defer src="./config-advisor.js?v=6"></script>
+  <script defer src="./configurator.js?v=7"></script>
 </body>
 </html>

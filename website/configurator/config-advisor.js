@@ -24,7 +24,7 @@
       buildName: "平把机械",
       bar: "flat",
       price: 23999,
-      weight: "约11.2kg",
+      weight: "9.9–12.8kg",
       range: "单电130km*",
       spec: "东丽 T800+T1000 碳架 · Shimano CUES 11速机械 · illusion 4550 碳轮"
     },
@@ -35,7 +35,7 @@
       buildName: "平把电变",
       bar: "flat",
       price: 26999,
-      weight: "约11.0kg",
+      weight: "9.9–12.8kg",
       range: "单电130km*",
       spec: "东丽 T800+T1000 碳架 · SRAM APEX 12速无线电变 · illusion 4550 碳轮"
     },
@@ -46,7 +46,7 @@
       buildName: "Elite (105 Di2)",
       bar: "drop",
       price: 29999,
-      weight: "约10.6kg",
+      weight: "9.9–12.8kg",
       range: "单电135km*",
       spec: "东丽 T800+T1000 碳架 · Shimano 105 Di2 12速电变 · illusion 4550 碳轮"
     },
@@ -57,7 +57,7 @@
       buildName: "Pro (RIVAL 13速)",
       bar: "drop",
       price: 34999,
-      weight: "约10.5kg",
+      weight: "9.9–12.8kg",
       range: "单电135km*",
       spec: "东丽 T800+T1000 碳架 · SRAM RIVAL XPLR AXS 13速 · 40mm胎容"
     },
@@ -68,9 +68,9 @@
       buildName: "Max (ULTEGRA Di2)",
       bar: "drop",
       price: 36999,
-      weight: "约10.2kg",
+      weight: "9.9–12.8kg",
       range: "单电135km*",
-      spec: "Shimano ULTEGRA Di2 12速电变 · Shimano DURA-ACE C50 碳轮"
+      spec: "Shimano ULTEGRA Di2 12速电变 · Shimano DURA-ACE C50/C60 碳轮"
     },
     "vapor-master": {
       bike: "vapor",
@@ -79,9 +79,9 @@
       buildName: "Master (DURA-ACE Di2)",
       bar: "drop",
       price: 45999,
-      weight: "约9.9kg",
+      weight: "9.9–12.8kg",
       range: "单电135km*",
-      spec: "Shimano DURA-ACE Di2 12速电变 · Shimano DURA-ACE C50 碳轮"
+      spec: "Shimano DURA-ACE Di2 12速电变 · Shimano DURA-ACE C50/C60 碳轮"
     },
     "vapor-frameset": {
       bike: "vapor",
@@ -101,7 +101,7 @@
       buildName: "平把铝轮",
       bar: "flat",
       price: 14999,
-      weight: "约14.6kg",
+      weight: "13.8kg起",
       range: "单电125km*",
       spec: "航空铝合金车架 · 硬叉17个拓展孔位 · Shimano CUES 11速"
     },
@@ -112,7 +112,7 @@
       buildName: "Pro 碳纤维瓜轮",
       bar: "flat",
       price: 18999,
-      weight: "约13.8kg",
+      weight: "13.8kg起",
       range: "单电125km*",
       spec: "Selle Italia 坐垫 · ZOOM 四连杆避震座管 · illusion G45 碳纤维瓜轮"
     },
@@ -123,9 +123,9 @@
       buildName: "弯把电变",
       bar: "drop",
       price: 23000,
-      weight: "约13.9kg",
+      weight: "13.8kg起",
       range: "单电125km*",
-      spec: "航空铝合金车架 · Shimano 105 Di2 12速分体弯把 · illusion G45 碳轮"
+      spec: "航空铝合金车架 · Shimano 105 Di2 12速分体弯把 · illusion 4550 碳轮"
     },
     "oi-elite": {
       bike: "oi",
@@ -134,9 +134,9 @@
       buildName: "Elite 平把",
       bar: "flat",
       price: 9999,
-      weight: "约7.8kg",
-      range: "纯人力 · 预留加电",
-      spec: "东丽 T800+T1000 均衡版碳架（15孔位）· Shimano 11速机械平把 · 40mm胎容"
+      weight: "约7kg",
+      range: "纯人力骑行",
+      spec: "东丽 T800+T1000 均衡版碳架（15孔位）· Shimano CUES 11速机械平把 · 40mm胎容"
     },
     "oi-pro": {
       bike: "oi",
@@ -145,8 +145,8 @@
       buildName: "Pro 弯把 (105 Di2)",
       bar: "drop",
       price: 14999,
-      weight: "约7.4kg",
-      range: "纯人力 · 预留加电",
+      weight: "约7kg",
+      range: "纯人力骑行",
       spec: "东丽 T800+T1000 碳架 · Shimano 105 Di2 12速电变 · 40mm胎容"
     },
     "oi-max": {
@@ -156,8 +156,8 @@
       buildName: "Max 弯把 (ULTEGRA Di2)",
       bar: "drop",
       price: 29999,
-      weight: "约7.1kg",
-      range: "纯人力 · 预留加电",
+      weight: "约7kg",
+      range: "纯人力骑行",
       spec: "东丽 T800+T1000 碳架 · Shimano ULTEGRA Di2 12速 · DURA-ACE C50 碳轮"
     },
     "oi-master": {
@@ -167,8 +167,8 @@
       buildName: "Master (DURA-ACE Di2)",
       bar: "drop",
       price: 36999,
-      weight: "约6.9kg",
-      range: "纯人力 · 预留加电",
+      weight: "约7kg",
+      range: "纯人力骑行",
       spec: "RS 竞技版碳架 · Shimano DURA-ACE Di2 12速 · DURA-ACE C50 碳轮"
     },
     "oi-frame-bal": {
@@ -179,7 +179,7 @@
       bar: "frame",
       price: 6999,
       weight: "车架组",
-      range: "纯人力 · 预留加电",
+      range: "纯人力骑行",
       spec: "东丽 T800+T1000 均衡版碳架与前叉 · 15个拓展孔位 · 40mm胎容"
     },
     "oi-frame-rs": {
@@ -190,7 +190,7 @@
       bar: "frame",
       price: 7999,
       weight: "RS 车架组",
-      range: "纯人力 · 预留加电",
+      range: "纯人力骑行",
       spec: "东丽 T800+T1000 RS 竞技版碳架与前叉 · 无孔位轻量化竞速取向"
     }
   };
@@ -203,7 +203,7 @@
       key: "scene",
       stepNum: "01",
       title: "你平时主要怎么骑？",
-      subtitle: "按真实骑行场景选底子，比盯着参数表更准。",
+      subtitle: "按真实骑行场景选，稍后再比较车型配置。",
       options: [
         {
           id: "speed",
@@ -217,8 +217,8 @@
         },
         {
           id: "pure",
-          title: "先玩纯人力轻量化公路/瓜车，未来再看是否加电",
-          desc: "整车约7kg纯人力起步，保留后续无损加装电助力改装件的可能"
+          title: "以纯人力骑行为主",
+          desc: "希望车身轻便，日常靠自己踩踏"
         }
       ]
     },
@@ -249,7 +249,7 @@
       key: "budget",
       stepNum: "03",
       title: "这台车的预算大概在哪个区间？",
-      subtitle: "不推贵的，只选在预算内真正一步到位的版本。",
+      subtitle: "先看把型和用途，按预算上限筛选。车架组报价不含整车配件。",
       options: [
         {
           id: "u15",
@@ -259,7 +259,7 @@
         {
           id: "15_25",
           title: "¥15,000 – ¥25,000",
-          desc: "主流甜点区间，配置均衡，买回去直接开骑"
+          desc: "可选电助力瓜车或碳纤维平把公路车"
         },
         {
           id: "25_35",
@@ -268,8 +268,8 @@
         },
         {
           id: "35_plus",
-          title: "¥35,000+ 一步到位",
-          desc: "高阶电变配旗舰碳轮，把轻量化和传动手感拉满"
+          title: "¥35,000 以上",
+          desc: "重点对比套件、轮组和把型"
         }
       ]
     }
@@ -311,14 +311,14 @@
         if (budget === "25_35" || budget === "35_plus") {
           return makeResult(
             "oi-frame-rs",
-            "手上有套件且预算充裕，直接上 Oi! 竞技版 RS 车架组，踩踏刚性更直接，车架干净利落。哪怕选了 RS 竞技版，全系同样预留了无损加装电助力改装件的接口，以后想加电也不用换车。",
-            "全系 Oi! 电助力改装件研发中，无需为未来升级妥协当下重量。"
+            "你已有套件，想组一台轻量公路车。Oi! 竞技版（RS）车架没有装载孔，适合以铺装路面骑行为主的装车方案。",
+            "需要挂包时，可以比较有15个拓展孔位的均衡版。"
           );
         }
         return makeResult(
           "oi-frame-bal",
-          "想先自组一台纯人力碳纤维车，选 Oi! 均衡版车架组就够了，自带15个拓展孔位和40mm胎容，公路巡航与轻度挂包都能兼顾。未来想体验电助力时，原架直接无损加装改装件就行。",
-          "均衡版车架带15孔位，兼容公路与瓜车双取向装车。"
+          "先用手头的套件装一台纯人力公路车，可以选 Oi! 均衡版车架。15个拓展孔位方便加装车包，最大胎容40mm。",
+          "下单前请核对现有轮组、刹车和传动规格。"
         );
       }
 
@@ -326,29 +326,29 @@
         if (scene === "touring") {
           return makeResult(
             "oi-frame-bal",
-            "预算在 ¥15,000 以内想单买车架自组骑旅车，Oi! 均衡版车架组自带15个拓展孔位和40mm胎容，把预算留给手头套件更稳妥。它和全系 Oi! 一样支持后续无损加装电助力。",
-            "注：NOMAD 目前按整车交付，不单独销售车架组。"
+            "预算内可选 Oi! 均衡版车架组。15个拓展孔位方便挂包，最大胎容40mm。这个报价不含电助力系统。",
+            "需要现成电助力时，可以比较 NOMAD 平把铝轮整车。"
           );
         }
         return makeResult(
           "oi-frame-rs",
-          "¥15,000 以内想自组轻快公路车，直接选 Oi! 竞技版 RS 车架组，东丽 T800+T1000 碳架刚性直接，公路零件全兼容。全系均预留无损加电接口，后面想加电助力随时能升。",
-          "若需要电助力原厂车架三电组，可看 VAPOR Super Light 车架组（¥21,999）。"
+          "你已有套件，Oi! 竞技版（RS）适合装一台轻量纯人力公路车。若要装货架，可改选有15个拓展孔位的均衡版。",
+          "需要原厂电助力系统时，VAPOR Super Light 车架组参考价为21,999元。"
         );
       }
 
       if (scene === "touring") {
         return makeResult(
           "vapor-frameset",
-          "NOMAD 目前只做整车交付，想用自有套件自组电助力，直接拿 VAPOR Super Light 车架组，原厂碳架配八方 M820 PRO 定制电机和 417Wh 电池一次配齐。车架支持40mm宽胎和双电增程，装上宽胎同样能跑长途。",
-          "公路车标准零件全兼容，装车前可与产品经理核对套件规格。"
+          "VAPOR Super Light 车架组包含碳纤维车架、前叉和原厂三电系统。最大胎容40mm，装车时可按常跑路面选外胎。",
+          "如果需要较多挂包位置，建议同时看看 NOMAD 硬叉版整车。"
         );
       }
 
       return makeResult(
         "vapor-frameset",
-        "手上有现成公路套件又想一步上电助力，单买 VAPOR Super Light 电助力车架组省心，东丽 T800+T1000 碳架与定制三电系统直接到位。公路车标准零件全兼容，移植主力套件上路就能骑出轻快发力感。",
-        "车架兼容下管水壶电池拓展，长途日骑可扩展至双电200km*。"
+        "你已有公路套件，想加上电助力。VAPOR Super Light 车架组包含碳纤维车架、前叉和原厂三电系统。",
+        "装车前请核对现有轮组、平把或弯把和传动规格。"
       );
     }
 
@@ -358,23 +358,21 @@
         if (budget === "u15") {
           return makeResult(
             "nomad-flat-alloy",
-            "¥15,000 以内想买平把电助力爬坡代步，选 NOMAD 平把铝轮直接给到同源八方 M820 PRO 定制电机（峰值600W / 85N·m），上坡毫不费力。如果更在意7kg级纯人力轻快感，也可以在右侧切到 Oi! Elite 平把。",
-            "同款 417Wh 电池与100分钟充至80%快充协议。"
+            "预算内想要平把和上坡助力，可先看 NOMAD 平把铝轮版。Shimano CUES 11速机械变速，硬叉款有17个拓展孔位，通勤也方便带行李。",
+            "标配417Wh电池，使用配套快充从0充至80%约需100分钟。"
           );
         }
         if (budget === "15_25") {
           return makeResult(
             "vapor-flat-mech",
-            "预算刚好摸到碳纤维电助力公路车门槛，选 VAPOR Super Light 平把机械版，整车约11.2kg并标配 illusion 4550 碳轮，腰背直立上手快。这套车架后面也支持换套件改弯把，留足升级余地。",
-            "平把好上手，且保留碳纤维公路车架的轻快加速底子。"
+            "平把适合经常在市区起停的骑法。VAPOR Super Light 平把机械版搭配 Shimano CUES 11速和 illusion 4550 波浪碳轮。",
+            "同款车架后续可换套件改弯把，改装前请确认适配。"
           );
         }
         return makeResult(
           "vapor-flat-elec",
-          "想要平把的自在姿势又不想牺牲轻快加速，直接选 VAPOR Super Light 平把电变版，SRAM APEX 12速无线电变配 illusion 4550 碳轮，整车约11.0kg。日常巡航轻快，长坡开助力也干脆。",
-          budget === "35_plus"
-            ? "剩余预算可加装下管水壶电池拓展双电200km*；若想试弯把，右侧可切 Max / Master。"
-            : "同车架未来可改弯把，支持下管双电增程。"
+          "平把适合视线经常要在路口和车流之间切换的骑法。这款配 SRAM APEX 12速无线电变和 illusion 4550 波浪碳轮。",
+          "可以在套件栏切回平把机械版，直接比较两种配置。"
         );
       }
 
@@ -382,28 +380,28 @@
       if (budget === "u15") {
         return makeResult(
           "oi-pro",
-          "预算定在 ¥15,000 以内又要公路弯把速度感，直接选 Oi! Pro 105 Di2，东丽 T800+T1000 碳架整车约7.4kg，踩上去就是利落的耐力公路车节奏。全系预留无损加电接口，以后想加电不用换车。",
-          "105 Di2 无线电变一步给足，40mm宽胎容让烂路也不颠手。"
+          "你想在预算内骑弯把公路车。Oi! Pro 是纯人力车型，配 Shimano 105 Di2 12速电变。",
+          "需要现成电助力时，预算内可改看 NOMAD 平把铝轮版。"
         );
       }
       if (budget === "15_25") {
         return makeResult(
           "nomad-drop-elec",
-          "¥15,000–¥25,000 区间想要电助力弯把，NOMAD 弯把电变直接配齐 105 Di2 电变和 illusion G45 碳轮，三电系统与 VAPOR Super Light 同源。长坡巡航动力充沛，预算完全不超支。",
-          "若希望整车进一步轻至约10.6kg，可加预算看 VAPOR Super Light Elite（¥29,999）。"
+          "想在铺装路上巡航和爬坡，又希望长骑能换握姿，NOMAD 弯把电变版配 Shimano 105 Di2 12速和 illusion 4550 波浪碳轮。",
+          "碳纤维硬叉版有17个拓展孔位，周末骑旅也能挂包。"
         );
       }
       if (budget === "25_35") {
         return makeResult(
           "vapor-elite",
-          "VAPOR Super Light Elite 是全系出货很稳的主力方案，碳纤维车架配 105 Di2 电变和 illusion 4550 碳纤维波浪轮，整车仅约10.6kg。上车像骑普通轻量化公路车，打开助力后爬坡和拉扯都从容。",
-          "弯把版单电参考续航135km*，标配6pin氮化镓快充100分钟充至80%。"
+          "你常骑铺装公路和长坡。VAPOR Super Light Elite 配 Shimano 105 Di2 12速电变和 illusion 4550 波浪碳轮。",
+          "可在传动视角查看后拨，切换套件比较其他版本。"
         );
       }
       return makeResult(
         "vapor-max",
-        "有骑行基础且预算到位，直接上 VAPOR Super Light Max，ULTEGRA Di2 电变搭配 Shimano DURA-ACE C50 碳轮，整车压到约10.2kg，传动手感和惯性维持都更上一层。这就是电助力公路车里一步到位的踏实选法。",
-        "如追求约9.9kg全套 DURA-ACE Di2 旗舰配置，可在右侧一键切至 Master（¥45,999）。"
+        "这款侧重公路巡航，配 ULTEGRA Di2 12速电变和 DURA-ACE 碳轮。",
+        "C50 或 C60 的具体规格请在下单前确认。"
       );
     }
 
@@ -413,21 +411,21 @@
         if (budget === "u15") {
           return makeResult(
             "oi-pro",
-            "预算 ¥15,000 以内要弯把兼顾轻装骑旅，Oi! Pro 均衡版碳架自带15个拓展孔位和40mm胎容，标配 105 Di2 变速，长距离抓握姿态丰富。先轻装纯人力出发，未来想加电也能无损升级。",
-            "均衡版车架留足挂包孔位，长途和日常公路都能切换。"
+            "预算内想用弯把轻装出行，可选 Oi! Pro 均衡版。它是纯人力车型，15个拓展孔位方便挂包，最大胎容40mm。",
+            "需要电助力时，同一预算可比较 NOMAD 平把铝轮版。"
           );
         }
         if (budget === "15_25") {
           return makeResult(
             "nomad-drop-elec",
-            "长途骑旅想要弯把抗风，又要铝合金车架皮实不心疼、17个孔位能挂包，直接选 NOMAD 弯把电变版。105 Di2 分体弯把配 illusion G45 碳轮与八方 M820 PRO 电机，铺装和碎石长路都能稳稳走完。",
-            "兼容下管水壶电池双电拓展，单日长途补能更从容。"
+            "长途骑行时可以换握姿，硬叉版17个拓展孔位便于挂包。NOMAD 弯把电变版搭配 Shimano 105 Di2 12速和 illusion 4550 波浪碳轮。",
+            "在配件里可以预览车包，车包需另购。"
           );
         }
         return makeResult(
           "vapor-pro",
-          "预算充裕又偏好弯把和轻量化山路探索，VAPOR Super Light Pro 给到 SRAM RIVAL XPLR 13速大飞轮宽齿比和40mm胎容，整车仅约10.5kg。爬陡坡和轻度碎石路衔接干脆，装上双电水壶电池就能跑更远。",
-          "如果计划重装满载挂包穿越烂路，也可以在右侧切到铝合金车架的 NOMAD 弯把电变。"
+          "你偏好弯把，又常骑长坡。VAPOR Super Light Pro 配 SRAM RIVAL XPLR AXS 13速，最大胎容40mm。",
+          "如果经常带较多行李，建议同时比较有17个拓展孔位的 NOMAD 硬叉版。"
         );
       }
 
@@ -435,16 +433,14 @@
       if (budget === "u15") {
         return makeResult(
           "nomad-flat-alloy",
-          "长途骑旅和山路探索选 NOMAD 平把铝轮很实在，航空铝合金车架出门磕碰不心疼，硬叉17个拓展孔位能挂满一个月的行李。接近山地车的舒适几何配八方 M820 PRO 电机，连骑几小时腰背也放松。",
-          "单电参考续航125km*，后45mm/前55mm大胎容轻松压过碎石路。"
+          "NOMAD 平把铝轮版采用铝合金车架和碳纤维硬叉，全车17个拓展孔位。需要带行李时，可先在配件里预览挂包位置。",
+          "硬叉版最大胎容为前55mm、后45mm。"
         );
       }
       return makeResult(
         "nomad-pro-carbon",
-        "NOMAD Pro 碳纤维瓜轮版是长途骑旅里非常省心的一步到位方案，直接升级 Selle Italia 坐垫、ZOOM 四连杆避震座管和 illusion G45 碳轮，整车压到约13.8kg，烂路滤震体感提升明显。铝合金车架不怕磕碰，只管放心往远方骑。",
-        budget === "25_35" || budget === "35_plus"
-          ? "长途不靠盲目堆高价，剩余预算直接配下管水壶电池（双电200km*）和旅行车包更实用。"
-          : "可在下方一步加装下管水壶电池，一键预览满载车包效果。"
+        "长途混合路面可选 NOMAD Pro 碳纤维瓜轮版。它配四连杆避震座管、Selle Italia 坐垫和 illusion G45 砾石碳轮。",
+        "可以在配件里预览备用电池和车包，车包需另购。"
       );
     }
 
@@ -452,8 +448,8 @@
     if (bar === "flat") {
       return makeResult(
         "oi-elite",
-        "想先从纯人力碳纤维车轻松骑起来，选 Oi! Elite 平把就对了，东丽 T800+T1000 均衡版碳架自带15个孔位和40mm胎容，整车约7.8kg，通勤休闲和周末长骑都很轻便。以后骑顺了想加电助力，全系都支持无损加装改装件。",
-        "一台车兼顾平把通勤、轻度瓜车与未来无损电助力升级。"
+        "你想靠自己踩踏，日常又习惯平把。Oi! Elite 配 Shimano CUES 11速机械变速和 illusion 4550 波浪碳轮。",
+        "均衡版车架有15个拓展孔位，方便加装车包。"
       );
     }
 
@@ -461,21 +457,21 @@
     if (budget === "u15" || budget === "15_25") {
       return makeResult(
         "oi-pro",
-        "先玩纯人力弯把公路车，Oi! Pro 是很均衡的起点，碳纤维车架配 105 Di2 12速电变，整车约7.4kg，耐力公路几何不挑腰背且兼容40mm宽胎。以后想要更强爬坡能力，原车可直接无损升级电助力改装件。",
-        "可按需求选均衡版（15孔位挂包）或 RS 竞技版（无孔位更轻快）。"
+        "你想骑纯人力弯把公路车。Oi! Pro 搭配 Shimano 105 Di2 12速电变，最大胎容40mm。",
+        "常挂包可以选均衡版，需要无孔车架可以比较竞技版（RS）。"
       );
     }
     if (budget === "25_35") {
       return makeResult(
         "oi-max",
-        "预算充裕想直接体验高阶纯人力公路车，Oi! Max 配齐 ULTEGRA Di2 电变和 Shimano DURA-ACE C50 碳轮，整车约7.1kg，高速巡航与爬坡反馈直接。它同样预留了无损加电接口，以后想拓展骑行半径随时能升级。",
-        "耐力公路几何加40mm宽胎容，比传统纯竞技架更适合日常长骑。"
+        "以纯人力公路巡航为主，Oi! Max 配 ULTEGRA Di2 12速电变和 DURA-ACE C50 碳轮。",
+        "在套件栏可以切到 105 Di2，比较版本、后拨和价格。"
       );
     }
     return makeResult(
       "oi-master",
-      "纯人力一步到位直接看 Oi! Master，RS 竞技版碳架配全套 DURA-ACE Di2 电变和 C50 旗舰碳轮，整车压到约6.9kg，发力响应非常利落。即便选择了 RS 竞技版，全系同样支持未来无损加装电助力改装件。",
-      "全系 Oi! 电助力改装件研发中，现阶段先享受约6.9kg纯人力轻快体感。"
+      "你常骑铺装路面，侧重轻量化。Oi! Master 采用竞技版（RS）碳纤维车架，配 DURA-ACE Di2 12速电变和 C50 碳轮。",
+      "竞技版车架没有装载孔，需要挂包时可比较均衡版。"
     );
   }
 

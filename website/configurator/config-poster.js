@@ -46,8 +46,11 @@
       "illusion-c50": { label: "illusion C50 气动碳轮", shortLabel: "illusion C50", code: "C50" },
       "illusion-c40": { label: "illusion C40 轻量化碳轮", shortLabel: "illusion C40", code: "C40" },
       "illusion-g45": { label: "illusion G45 碳纤维瓜轮", shortLabel: "illusion G45", code: "G45" },
-      "da-c50-new": { label: "Shimano DURA-ACE C50（新款）", shortLabel: "DURA-ACE C50", code: "DAC50N" },
-      "da-c50-classic": { label: "Shimano DURA-ACE C50（经典款）", shortLabel: "DURA-ACE C50", code: "DAC50C" }
+      "da-c50-new": { label: "Shimano DURA-ACE C50 新款 R9370", shortLabel: "DURA-ACE C50 R9370", code: "DAC50N" },
+      "da-c50-classic": { label: "Shimano DURA-ACE C50 经典款 R9270", shortLabel: "DURA-ACE C50 R9270", code: "DAC50C" },
+      "alloy-700": { label: "700C 铝合金轮组", shortLabel: "700C 铝轮", code: "AL700" },
+      "zipp-353": { label: "ZIPP 353 NSW 碳纤维轮组", shortLabel: "ZIPP 353 NSW", code: "Z353" },
+      "da-c60": { label: "Shimano DURA-ACE C60 HR", shortLabel: "DURA-ACE C60", code: "DAC60" }
     },
     tires: {
       "michelin-power-cup": { label: "米其林 Power Cup 28mm", code: "MPC", allowTanWall: true },
@@ -83,12 +86,12 @@
           XL: { label: "XL 码", range: "178–188cm", reach: "418mm", stack: "589mm" }
         },
         builds: {
-          "vapor-flat-mech": { shortCode: "FM", barType: "flat", name: "平把机械", drivetrain: "Shimano CUES 11速机械", price: 23999, weight: "约11.2kg", rangeSingle: "单电130km", frameOnly: false },
-          "vapor-flat-elec": { shortCode: "FE", barType: "flat", name: "平把电变", drivetrain: "SRAM APEX 12速无线电变", price: 26999, weight: "约11.0kg", rangeSingle: "单电130km", frameOnly: false },
-          "vapor-elite": { shortCode: "ELT", barType: "drop", name: "Elite (105 Di2)", drivetrain: "Shimano 105 Di2 12速电变", price: 29999, weight: "约10.6kg", rangeSingle: "单电135km", frameOnly: false },
-          "vapor-pro": { shortCode: "PRO", barType: "drop", name: "Pro (RIVAL 13速)", drivetrain: "SRAM RIVAL XPLR AXS 13速", price: 34999, weight: "约10.5kg", rangeSingle: "单电135km", frameOnly: false },
-          "vapor-max": { shortCode: "MAX", barType: "drop", name: "Max (ULTEGRA Di2)", drivetrain: "Shimano ULTEGRA Di2 12速", price: 36999, weight: "约10.2kg", rangeSingle: "单电135km", frameOnly: false },
-          "vapor-master": { shortCode: "MST", barType: "drop", name: "Master (DURA-ACE Di2)", drivetrain: "Shimano DURA-ACE Di2 12速", price: 45999, weight: "约9.9kg", rangeSingle: "单电135km", frameOnly: false },
+          "vapor-flat-mech": { shortCode: "FM", barType: "flat", name: "平把机械", drivetrain: "Shimano CUES 11速机械", price: 23999, weight: "9.9–12.8kg", rangeSingle: "单电130km", frameOnly: false },
+          "vapor-flat-elec": { shortCode: "FE", barType: "flat", name: "平把电变", drivetrain: "SRAM APEX 12速无线电变", price: 26999, weight: "9.9–12.8kg", rangeSingle: "单电130km", frameOnly: false },
+          "vapor-elite": { shortCode: "ELT", barType: "drop", name: "Elite (105 Di2)", drivetrain: "Shimano 105 Di2 12速电变", price: 29999, weight: "9.9–12.8kg", rangeSingle: "单电135km", frameOnly: false },
+          "vapor-pro": { shortCode: "PRO", barType: "drop", name: "Pro (RIVAL 13速)", drivetrain: "SRAM RIVAL XPLR AXS 13速", price: 34999, weight: "9.9–12.8kg", rangeSingle: "单电135km", frameOnly: false },
+          "vapor-max": { shortCode: "MAX", barType: "drop", name: "Max (ULTEGRA Di2)", drivetrain: "Shimano ULTEGRA Di2 12速", price: 36999, weight: "9.9–12.8kg", rangeSingle: "单电135km", frameOnly: false },
+          "vapor-master": { shortCode: "MST", barType: "drop", name: "Master (DURA-ACE Di2)", drivetrain: "Shimano DURA-ACE Di2 12速", price: 45999, weight: "9.9–12.8kg", rangeSingle: "单电135km", frameOnly: false },
           "vapor-frameset": { shortCode: "FRM", barType: "frame", name: "电助力车架组", drivetrain: "T800+T1000 碳架含原厂三电", price: 21999, weight: "车架三电组", rangeSingle: "单电135km", frameOnly: true }
         }
       },
@@ -106,12 +109,12 @@
           XL: { label: "XL 码", range: "182–188cm", reach: "416mm", stack: "611mm" }
         },
         builds: {
-          "nomad-flat-alloy": { shortCode: "FA", barType: "flat", name: "平把铝轮", drivetrain: "Shimano CUES 11速 · 硬叉17孔", price: 14999, weight: "约14.6kg", rangeSingle: "单电125km", frameOnly: false },
-          "nomad-flat-carbon": { shortCode: "FC", barType: "flat", name: "平把碳轮", drivetrain: "Shimano CUES 11速 · 硬叉17孔", price: 16999, weight: "约14.0kg", rangeSingle: "单电125km", frameOnly: false },
-          "nomad-flat-susp": { shortCode: "FS", barType: "flat", name: "平把避震", drivetrain: "40mm气压避震前叉 · 11孔", price: 16999, weight: "约15.1kg", rangeSingle: "单电125km", frameOnly: false },
-          "nomad-pro-alloy": { shortCode: "PA", barType: "flat", name: "Pro 铝轮", drivetrain: "Selle Italia 坐垫 · 避震座管", price: 16999, weight: "约14.5kg", rangeSingle: "单电125km", frameOnly: false },
-          "nomad-pro-carbon": { shortCode: "PC", barType: "flat", name: "Pro 碳纤维瓜轮", drivetrain: "Selle Italia 坐垫 · 避震座管", price: 18999, weight: "约13.8kg", rangeSingle: "单电125km", frameOnly: false },
-          "nomad-drop-elec": { shortCode: "DE", barType: "drop", name: "弯把电变", drivetrain: "Shimano 105 Di2 分体弯把", price: 23000, weight: "约13.9kg", rangeSingle: "单电125km", frameOnly: false }
+          "nomad-flat-alloy": { shortCode: "FA", barType: "flat", name: "平把铝轮", drivetrain: "Shimano CUES 11速 · 硬叉17孔", price: 14999, weight: "13.8kg起", rangeSingle: "单电125km", frameOnly: false },
+          "nomad-flat-carbon": { shortCode: "FC", barType: "flat", name: "平把碳轮", drivetrain: "Shimano CUES 11速 · 硬叉17孔", price: 16999, weight: "13.8kg起", rangeSingle: "单电125km", frameOnly: false },
+          "nomad-flat-susp": { shortCode: "FS", barType: "flat", name: "平把避震", drivetrain: "Shimano CUES 11速 · 40mm避震叉", price: 16999, weight: "13.8kg起", rangeSingle: "单电125km", frameOnly: false },
+          "nomad-pro-alloy": { shortCode: "PA", barType: "flat", name: "Pro 铝轮", drivetrain: "Shimano CUES 11速 · 避震座管", price: 16999, weight: "13.8kg起", rangeSingle: "单电125km", frameOnly: false },
+          "nomad-pro-carbon": { shortCode: "PC", barType: "flat", name: "Pro 碳纤维瓜轮", drivetrain: "Shimano CUES 11速 · 避震座管", price: 18999, weight: "13.8kg起", rangeSingle: "单电125km", frameOnly: false },
+          "nomad-drop-elec": { shortCode: "DE", barType: "drop", name: "弯把电变", drivetrain: "Shimano 105 Di2 分体弯把", price: 23000, weight: "13.8kg起", rangeSingle: "单电125km", frameOnly: false }
         }
       },
       oi: {
@@ -128,11 +131,11 @@
           XL: { label: "XL (56)", range: "182–190cm", reach: "398mm", stack: "580mm" }
         },
         builds: {
-          "oi-elite": { shortCode: "ELT", barType: "flat", name: "Elite 平把", drivetrain: "均衡版15孔碳架 · 11速机械", price: 9999, weight: "约7.8kg", rangeSingle: "纯人力 · 预留加电", frameOnly: false },
-          "oi-pro": { shortCode: "PRO", barType: "drop", name: "Pro 弯把 (105 Di2)", drivetrain: "Shimano 105 Di2 12速电变", price: 14999, weight: "约7.4kg", rangeSingle: "纯人力 · 预留加电", frameOnly: false },
-          "oi-max": { shortCode: "MAX", barType: "drop", name: "Max 弯把 (ULTEGRA Di2)", drivetrain: "Shimano ULTEGRA Di2 12速", price: 29999, weight: "约7.1kg", rangeSingle: "纯人力 · 预留加电", frameOnly: false },
-          "oi-limited": { shortCode: "LTD", barType: "drop", name: "Limited 限定", drivetrain: "RS 竞技架 · RIVAL 13速", price: 32999, weight: "约7.1kg", rangeSingle: "纯人力 · 预留加电", frameOnly: false },
-          "oi-master": { shortCode: "MST", barType: "drop", name: "Master (DURA-ACE Di2)", drivetrain: "RS 竞技架 · DURA-ACE Di2", price: 36999, weight: "约6.9kg", rangeSingle: "纯人力 · 预留加电", frameOnly: false },
+          "oi-elite": { shortCode: "ELT", barType: "flat", name: "Elite 平把", drivetrain: "Shimano CUES 11速机械", price: 9999, weight: "约7kg", rangeSingle: "纯人力 · 预留加电", frameOnly: false },
+          "oi-pro": { shortCode: "PRO", barType: "drop", name: "Pro 弯把 (105 Di2)", drivetrain: "Shimano 105 Di2 12速电变", price: 14999, weight: "约7kg", rangeSingle: "纯人力 · 预留加电", frameOnly: false },
+          "oi-max": { shortCode: "MAX", barType: "drop", name: "Max 弯把 (ULTEGRA Di2)", drivetrain: "Shimano ULTEGRA Di2 12速", price: 29999, weight: "约7kg", rangeSingle: "纯人力 · 预留加电", frameOnly: false },
+          "oi-limited": { shortCode: "LTD", barType: "drop", name: "Limited 限定", drivetrain: "SRAM RIVAL XPLR AXS 13速", price: 32999, weight: "约7kg", rangeSingle: "纯人力 · 预留加电", frameOnly: false },
+          "oi-master": { shortCode: "MST", barType: "drop", name: "Master (DURA-ACE Di2)", drivetrain: "Shimano DURA-ACE Di2 12速", price: 36999, weight: "约7kg", rangeSingle: "纯人力 · 预留加电", frameOnly: false },
           "oi-frame-bal": { shortCode: "FRB", barType: "frame", name: "均衡版车架组", drivetrain: "T800+T1000 碳架 · 15孔位", price: 6999, weight: "车架组", rangeSingle: "纯人力 · 预留加电", frameOnly: true },
           "oi-frame-rs": { shortCode: "FRS", barType: "frame", name: "竞技版 RS 车架组", drivetrain: "T800+T1000 轻量化竞技架", price: 7999, weight: "RS 车架组", rangeSingle: "纯人力 · 预留加电", frameOnly: true }
         }
@@ -258,7 +261,6 @@
     var totalPrice = typeof st.totalPrice === "number"
       ? st.totalPrice
       : (basePrice + (dualOn ? EXTENDER_PRICE : 0));
-    var monthly = Math.round(totalPrice / 24);
 
     var wheel = CATALOG.wheels[st.wheelId] || CATALOG.wheels["illusion-4550"];
     var tire = CATALOG.tires[st.tireId] || CATALOG.tires["michelin-power-cup"];
@@ -297,15 +299,15 @@
     } else if (st.fullBags) {
       accMain = "满载旅行车包示意";
       accSub = "车包另购 · 不计入整车报价";
-    } else if (st.pedals) {
-      accMain = "标准配置 · 含脚踏预览";
     }
 
     var sizeKey = (st.sizeKey && bike.sizes[st.sizeKey]) ? st.sizeKey : "M";
     var sizeInfo = bike.sizes[sizeKey];
     var heightNum = st.height ? parseInt(st.height, 10) : null;
     var sizeText = sizeInfo.label + (heightNum ? (" · 身高" + heightNum + "cm") : (" · " + sizeInfo.range));
-    var sizeSubText = "Reach " + sizeInfo.reach + " / Stack " + sizeInfo.stack;
+    var sizeBounds = sizeInfo.range.match(/[0-9]+/g) || [];
+    var needCheck = heightNum && sizeBounds.length >= 2 && (heightNum < Number(sizeBounds[0]) || heightNum > Number(sizeBounds[1]));
+    var sizeSubText = needCheck ? "超出参考范围，请确认尺码" : "Reach " + sizeInfo.reach + " / Stack " + sizeInfo.stack;
 
     var rangeText = bike.supportsExtender
       ? (dualOn ? bike.rangeDual : build.rangeSingle)
@@ -355,7 +357,7 @@
       sizeSubText: sizeSubText,
       totalPrice: totalPrice,
       priceFormatted: formatPrice(totalPrice),
-      installmentText: "24期免息 · 约" + formatPrice(monthly) + "/期｜以淘宝结算页为准",
+      installmentText: "实际价格和分期以淘宝结算页为准",
       buildCode: buildCode,
       dateStamp: formatDateStamp(opts.date),
       sceneLabel: sceneMeta.label,
@@ -552,7 +554,7 @@
         resolve(null);
         return;
       }
-      if (!doc || !win) {
+      if (!doc || !win || !win.ready || document.getElementById("stage-cover")?.hidden === false) {
         resolve(null);
         return;
       }
@@ -560,7 +562,7 @@
       /* 1. Primary path: synchronous captureStudio58() right inside WebGL2 render tick */
       if (typeof win.captureStudio58 === "function") {
         try {
-          var liveDataUrl = win.captureStudio58();
+          var liveDataUrl = win.captureStudio58("image/png", undefined, 1080);
           if (liveDataUrl && liveDataUrl.length > 1500) {
             loadImage(liveDataUrl).then(function (img) {
               var imgStats = analyzeImageFrame(img);
@@ -783,7 +785,16 @@
 
     ctx.fillStyle = theme.ink3;
     ctx.font = "500 18px " + FONT_MONO;
-    drawTrackedText(ctx, cfg.buildCode + "  ·  " + cfg.dateStamp, W - M, 98, 1.0, "right");
+    var rightStamp = cfg.buildCode + "  ·  " + cfg.dateStamp;
+    var room = W - M - (dotX + 181);
+    if (ctx.measureText(rightStamp).width + rightStamp.length <= room) {
+      drawTrackedText(ctx, rightStamp, W - M, 98, 1.0, "right");
+    } else {
+      drawTrackedText(ctx, cfg.dateStamp, W - M, 98, 1.0, "right");
+      ctx.textAlign = "left";
+      ctx.font = "500 17px " + FONT_MONO;
+      ctx.fillText(cfg.buildCode, M, 124, CW);
+    }
 
     ctx.beginPath();
     ctx.moveTo(M, 136);
@@ -1011,7 +1022,7 @@
         chipHex: cfg.paintHex
       },
       {
-        label: "轮组外胎",
+        label: cfg.frameOnly ? "轮组外胎" : "轮组外胎预览",
         value: cfg.wheelText,
         sub: cfg.tireSubText
       },
@@ -1021,12 +1032,12 @@
         sub: cfg.accessoriesSubText
       },
       {
-        label: "预估整重",
+        label: cfg.frameOnly ? "方案类型" : "系列参考重量",
         value: cfg.weightText,
         sub: cfg.rangeText + (cfg.hasRangeNumber ? "*" : "")
       },
       {
-        label: "推荐尺码",
+        label: "所选尺码",
         value: cfg.sizeText,
         sub: cfg.sizeSubText
       }
@@ -1190,7 +1201,7 @@
     drawTrackedText(ctx, "COSMOSEBIKE.COM/CONFIGURATOR", M, 1874, 1.8, "left");
     ctx.font = "400 15.5px " + FONT_SANS;
     ctx.textAlign = "right";
-    ctx.fillText("配置单仅供参考，以淘宝官方店及实车交付为准", W - M, 1874);
+    ctx.fillText("搭配仅作预览，改配差价与实物请在下单前确认", W - M, 1874);
     ctx.restore();
 
     return canvas;

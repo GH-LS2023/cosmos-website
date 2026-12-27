@@ -92,7 +92,7 @@
       "三款车怎么选？",
       "续航和充电怎么样？",
       "身高尺码怎么选？",
-      "价格与24期免息",
+      "价格与分期",
       "质保、发货与售后",
       "Oi! 怎么加装电助力？",
       "来杭州展厅看车",
@@ -110,7 +110,7 @@
     const bikeEl = document.getElementById("pill-bike-name");
     const buildEl = document.getElementById("pill-build-name");
     const weightEl = document.getElementById("pill-weight");
-    const summary = summaryEl?.textContent?.trim() || "";
+    const summary = window.CosmosCurrentBuild?.()?.summary || summaryEl?.textContent?.trim() || "";
     const bike = bikeEl?.textContent?.trim() || "";
     const build = buildEl?.textContent?.trim() || "";
     const weight = weightEl?.textContent?.trim() || "";
@@ -167,14 +167,24 @@
     if (heightCm || /(尺码|身高|多大码|选码|车架尺寸|腿长|跨高|\bs码|\bm码|\bl码|\bxl码)/i.test(ql)) {
       let fitLine = "";
       if (heightCm) {
-        if (heightCm < 157) fitLine = `按你提到的 **${heightCm}cm**，接近 S 码下限，建议把跨高和日常骑行姿态发给产品经理 1 对 1 确认后再下单。`;
-        else if (heightCm <= 167) fitLine = `按你提到的 **${heightCm}cm**，通常优先看 **S码**（Oi! 对应 S(49)）。`;
-        else if (heightCm <= 176) fitLine = `按你提到的 **${heightCm}cm**，通常优先看 **M码**（Oi! 对应 M(52)）；若在临界区间建议结合跨高确认。`;
-        else if (heightCm <= 183) fitLine = `按你提到的 **${heightCm}cm**，通常优先看 **L码**（Oi! 对应 L(54)）。`;
-        else fitLine = `按你提到的 **${heightCm}cm**，通常优先看 **XL码**（Oi! 对应 XL(56)）。`;
+        const sizes = {
+          vapor: ["VAPOR Super Light", [[157,170],[168,180],[175,185],[178,188]]],
+          nomad: ["NOMAD", [[160,170],[168,176],[176,182],[182,188]]],
+          oi: ["Oi!", [[159,170],[168,176],[176,182],[182,190]]]
+        };
+        const requested = /nomad|诺玛/.test(ql) ? "nomad" : /vapor|超轻/.test(ql) ? "vapor" : /\boi!?/.test(ql) ? "oi" : "";
+        const current = requested || window.CosmosCurrentBuild?.()?.bikeId || location.pathname.split("/")[2];
+        const keys = Object.hasOwn(sizes,current) ? [current] : Object.keys(sizes);
+        const lines = keys.map(key=>{
+          const [name,ranges] = sizes[key];
+          const labels = key==="oi" ? ["S(49)","M(52)","L(54)","XL(56)"] : ["S","M","L","XL"];
+          const matches = labels.filter((_,index)=>heightCm>=ranges[index][0] && heightCm<=ranges[index][1]);
+          return name + " " + (matches.length ? "**" + matches.join(" 或 ") + "**" : "超出建议身高范围，建议先试骑");
+        });
+        fitLine = "按你填写的 **" + heightCm + "cm** 初选，" + lines.join("，") + "。";
       }
       return {
-        reply: `${fitLine ? fitLine + "\n\n" : ""}全系主力车型均提供 **S / M / L / XL** 四个尺码（Oi! 标注为 S(49) / M(52) / L(54) / XL(56)），大体覆盖约 157–190cm。\n不同车型的几何和把立长度有差异，最终尺码对应范围以**淘宝现行商品页**为准；发货前支持改尺码，下单前也可以直接发身高和跨高给产品经理确认。`,
+        reply: `${fitLine ? fitLine + "\n\n" : ""}全系主力车型均提供 **S / M / L / XL** 四个尺码（Oi! 标注为 S(49) / M(52) / L(54) / XL(56)）。\n不同车型的几何和把立长度有差异，最终尺码对应范围以**淘宝现行商品页**为准。下单前可以把身高和跨高发给产品经理确认。`,
         showWechatQr: Boolean(heightCm),
         actions: [
           { type: "wx", label: "发身高给产品经理1对1选码" },
@@ -237,7 +247,7 @@
     // 8. Pricing / installment / 24期免息 / budget
     if (/(价格|多少钱|售价|报价|分期|免息|24期|12期|优惠|活动|预算|怎么买|在哪买|购买|京东|淘宝)/.test(q)) {
       return {
-        reply: "三款主力车型官方常驻零售价：\n• **VAPOR Super Light**：机械平把 **23,999元** / 电变平把 **26,999元** / Elite 弯把 **29,999元** / PRO **34,999元** / MAX **36,999元** / Master **45,999元** / 单独车架组 **21,999元**\n• **NOMAD**：标准款平把 **14,999元起**（碳轮16,999元） / NOMAD Pro **16,999元起**（碳轮18,999元）\n• **Oi!**：Elite **9,999元** / Pro **14,999元** / Max **29,999元** / Limited **32,999元** / Master **36,999元** / 车架组 **6,999元起**\n\n**分期政策**：淘宝官方店指定链接支持 VAPOR Super Light、NOMAD Pro、NOMAD 弯把、Oi! 与车架组至高 **24期免息**，NOMAD 平把至高 **12期免息**（至2027年3月31日，实际可用期数、额度、优惠与库存以实时结算页为准）。",
+        reply: "三款主力车型官方常驻零售价：\n• **VAPOR Super Light**：机械平把 **23,999元** / 电变平把 **26,999元** / Elite 弯把 **29,999元** / Pro **34,999元** / Max **36,999元** / Master **45,999元** / 单独车架组 **21,999元**\n• **NOMAD**：标准款平把 **14,999元起**（碳轮16,999元） / NOMAD Pro **16,999元起**（碳轮18,999元）\n• **Oi!**：Elite **9,999元** / Pro **14,999元** / Max **29,999元** / Limited **32,999元** / Master **36,999元** / 车架组 **6,999元起**\n\n**分期**" + (Date.now() < Date.UTC(2027,2,31,16) && !q.includes("京东") ? "：淘宝指定链接中，VAPOR Super Light 弯把、NOMAD Pro、Oi! 整车至高 **24期免息**，NOMAD 标准平把至高 **12期免息**，活动截至2027年3月31日。" : "：") + "具体可选期数、额度和费用以买家实时结算页为准。",
         actions: [
           { type: "tb", label: "去淘宝看实时实付价 / 找客服", url: LINKS.taobaoShop },
           { type: "link", label: "去京东旗舰店", url: LINKS.jdShop },
@@ -249,7 +259,7 @@
     // 9. Specific model: VAPOR Super Light
     if (/(vapor|vsl|电助力公路|公路电助力|碳纤维电助力)/i.test(ql) && !/(nomad|oi!?|三款|区别|对比|怎么选)/i.test(ql)) {
       return {
-        reply: "**VAPOR Super Light** 是竞赛级碳纤维电助力公路车：\n• **重量与车架**：东丽 T800+T1000 碳纤维，整车 **9.9–12.8kg**。\n• **动力与续航**：八方 M820 PRO 宇宙定制中置电机（峰值600W / 85N·m），417Wh 电池，续航弯把 **135km** / 平把 **130km**，标配 6pin 氮化镓 4A 快充（100分钟充至80%）。\n• **胎容与把型**：弯把最大胎容 40mm，平把 42mm（平把支持后续换套件改弯把）。\n• **官方零售价**：平把 **23,999元起**，弯把 **29,999元起**，车架组 **21,999元**。",
+        reply: "**VAPOR Super Light** 是竞赛级碳纤维电助力公路车：\n• **重量与车架**：东丽 T800+T1000 碳纤维，整车 **9.9–12.8kg**。\n• **动力与续航**：八方 M820 PRO 宇宙定制中置电机（峰值600W / 85N·m），417Wh 电池，续航弯把 **135km** / 平把 **130km**，标配 6pin 氮化镓 4A 快充（100分钟充至80%）。\n• **胎容与把型**：平把和弯把最大胎容均为40mm（平把支持后续换套件改弯把）。\n• **官方零售价**：平把 **23,999元起**，弯把 **29,999元起**，车架组 **21,999元**。",
         note: RANGE_NOTE_ZH,
         actions: [
           { type: "tb", label: "淘宝看弯把版", url: LINKS.vaporDrop },
@@ -263,7 +273,7 @@
     // 10. Specific model: NOMAD / suspension fork / gravel / long distance
     if (/(nomad|瓜车|避震前叉|避震叉|长途|摩旅|川藏|挂包|孔位|碎石|砾石)/i.test(ql) && !/(vapor|oi!?|三款|区别|对比|怎么选)/i.test(ql)) {
       return {
-        reply: "**NOMAD**（含 NOMAD Pro）是面向长途探索与多路况的航空级铝合金电助力瓜车：\n• **定位与重量**：舒适几何，整车 **13.8+kg**，八方 M820 PRO 宇宙定制中置电机（峰值600W / 85N·m）＋ 417Wh 电池，续航 **125km**，100分钟充至80%。\n• **装载与前叉**：硬叉版提供 **17个拓展孔位**（最大胎容前55mm / 后45mm）；可选配 **40mm气压避震前叉**（油压锁死，11个拓展孔位，避震叉胎容按实车配置核对），也可选弯把版。\n• **官方零售价**：标准款 **14,999元起**，NOMAD Pro（升级 SLR 坐垫＋四连杆避震座管）**16,999元起**（配 `illusion` G45 碳轮 **18,999元**）。",
+        reply: "**NOMAD**（含 NOMAD Pro）是面向长途探索与多路况的航空级铝合金电助力瓜车：\n• **定位与重量**：舒适几何，整车 **13.8kg起**，八方 M820 PRO 宇宙定制中置电机（峰值600W / 85N·m）＋ 417Wh 电池，续航 **125km**，100分钟充至80%。\n• **装载与前叉**：硬叉版提供 **17个拓展孔位**（最大胎容前55mm / 后45mm）；可选配 **40mm气压避震前叉**（油压锁死，11个拓展孔位，避震叉胎容按实车配置核对），也可选弯把版。\n• **官方零售价**：标准款 **14,999元起**，NOMAD Pro（升级 SLR 坐垫＋四连杆避震座管）**16,999元起**（配 `illusion` G45 碳轮 **18,999元**）。",
         note: RANGE_NOTE_ZH,
         actions: [
           { type: "tb", label: "淘宝看 NOMAD Pro", url: LINKS.nomadPro },
@@ -277,7 +287,7 @@
     // 11. Specific model: Oi!
     if (/(^|[^a-z])oi!?([^a-z]|$)|不带电|纯人力|均衡版|竞技版|rs版/i.test(ql) && !/(vapor|nomad|三款|区别|对比|怎么选)/i.test(ql)) {
       return {
-        reply: "**Oi!** 是不带电的碳纤维公路车，主打「今天是公路车，未来可无损升级电助力」：\n• **核心规格**：东丽 T800/T1000 碳纤维，整车约 **7kg**，UDH 尾勾，最大胎容 **40mm**。\n• **两个版本**：**均衡版**（15个拓展孔位，可挂包装载）与 **竞技版 RS**（无拓展孔位，偏轻量化竞速）；两个版本未来都可无损加装电助力改装件（研发中，关注官方社媒）。\n• **官方零售价**：整车 **9,999元起**（Pro 14,999元 / Max 29,999元 / Limited 32,999元 / Master 36,999元）；车架组均衡版 **6,999元** / RS **9,999元**。",
+        reply: "**Oi!** 是不带电的碳纤维公路车，主打「今天是公路车，未来可无损升级电助力」：\n• **核心规格**：东丽 T800/T1000 碳纤维，整车约 **7kg**，UDH 尾勾，最大胎容 **40mm**。\n• **两个版本**：**均衡版**（15个拓展孔位，可挂包装载）与 **竞技版 RS**（无拓展孔位，偏轻量化竞速）；两个版本未来都可无损加装电助力改装件（研发中，关注官方社媒）。\n• **官方零售价**：整车 **9,999元起**（Pro 14,999元 / Max 29,999元 / Limited 32,999元 / Master 36,999元）；车架组 **6,999元起**，实付价格以结算页为准。",
         actions: [
           { type: "tb", label: "淘宝看 Oi! 整车", url: LINKS.oiBike },
           { type: "tb", label: "淘宝看 Oi! 车架组", url: LINKS.oiFrame },
@@ -438,9 +448,24 @@
     </div>
   `;
 
-  const anchor = document.querySelector("footer") || document.body.lastElementChild;
-  if (anchor && anchor.parentNode === document.body) anchor.before(root);
-  else document.body.appendChild(root);
+  // Keep the original controls and listeners. On phones the bar docks below the range note.
+  const stage = document.querySelector("#products.stage");
+  const note = stage?.querySelector(".stage__note");
+  if (note && !IS_TOPBAR_MODE) {
+    const slot = document.createElement("div");
+    slot.className = "wxw-slot";
+    note.after(slot);
+    slot.appendChild(root);
+    root.querySelectorAll(".wxw__bar > *").forEach(el => { el.title = el.textContent.trim(); });
+    const observer = new IntersectionObserver(([entry]) => {
+      root.classList.toggle("wxw--stage", entry.isIntersecting);
+    }, { rootMargin: "0px 0px -12px" });
+    observer.observe(stage);
+  } else {
+    const anchor = document.querySelector("footer") || document.body.lastElementChild;
+    if (anchor && anchor.parentNode === document.body) anchor.before(root);
+    else document.body.appendChild(root);
+  }
 
   const aiBtn = root.querySelector(".wxw__ai");
   const wxBtn = root.querySelector(".wxw__btn");
@@ -534,7 +559,7 @@
     const cbtn = wrap.querySelector("[data-copy-build]");
     if (cbtn && build) {
       cbtn.addEventListener("click", async () => {
-        const text = `你好，我在宇宙E-BIKE官网3D选配中心看中了：${build.summary}，想咨询现货涂装、尺码与发货时间。`;
+        const text = window.CosmosCurrentBuild?.()?.sheet || `你好，我在宇宙E-BIKE官网3D选配中心看中了：${build.summary}，想咨询现货涂装、尺码与发货时间。`;
         try {
           await navigator.clipboard.writeText(text);
           cbtn.textContent = UI.copied;

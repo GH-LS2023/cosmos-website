@@ -130,9 +130,24 @@
   html:not(.hd-on) .wxw:not(.is-open,.is-chat,:hover,:focus-within) .wxw__tb{width:46px;max-width:46px;height:46px;padding:0;justify-content:center;gap:0;font-size:0}
 }
 
+/* Home model comparison: keep all shortcuts in the right gutter, even on hover or focus. */
+@media(min-width:761px){
+  .wxw.wxw--stage:not(.wxw--topbar){right:max(14px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom))}
+  .wxw--stage .wxw__bar{flex-direction:column;gap:8px}
+  .wxw--stage .wxw__bar>:is(.wxw__ai,.wxw__tb,.wxw__btn){width:46px;height:46px;padding:0;gap:0;justify-content:center;font-size:0;box-shadow:0 0 0 1px rgba(15,16,18,.1),0 4px 14px rgba(0,0,0,.14);transition:transform .28s,box-shadow .28s}
+  .wxw--stage :is(.wxw__card,.wxw__chat){right:calc(100% + 14px);bottom:0;transform-origin:100% 100%}
+  .wxw--stage .wxw__card:after{inset:0 auto 0 100%;width:16px;height:auto}
+  .wxw--stage .wxw__chat{max-height:calc(100dvh - 36px);min-height:0}
+}
+
 /* Mobile sheet layout */
 @media(max-width:760px){
   .wxw:not(.wxw--topbar){right:12px;bottom:max(14px,env(safe-area-inset-bottom))}
+  .wxw-slot{min-height:44px;margin-top:20px}
+  .wxw--stage .wxw__chat{min-height:min(360px,calc(100dvh - 20px))}
+  .wxw--stage .wxw__card{max-height:calc(100dvh - max(14px,env(safe-area-inset-bottom)) - 14px);overflow-y:auto}
+  .wxw--stage .wxw__card img{width:clamp(140px,100dvh - 195px,228px);height:auto}
+  .wxw.wxw--stage:not(.wxw--topbar){position:relative;inset:auto;width:fit-content;margin-inline:auto}
   .wxw__bar{gap:8px}
   .wxw__tb{display:none}
   .wxw__ai,.wxw__btn{height:44px;padding:0 14px 0 11px;font-size:13.5px;gap:6px}

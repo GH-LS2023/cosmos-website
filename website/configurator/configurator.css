@@ -1055,7 +1055,7 @@ summary:focus-visible {
   margin: 0 calc(var(--cfg-pad-x) * -1);
   padding: 0 var(--cfg-pad-x);
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: saturate(180%) blur(18px);
   -webkit-backdrop-filter: saturate(180%) blur(18px);
@@ -3291,7 +3291,8 @@ summary:focus-visible {
 
   @media (max-width: 430px) {
     .cfg-brand__logo {
-      width: 82px;
+      width: clamp(88px, 29vw, 125px);
+      height: auto;
     }
     .cfg-top-advisor span {
       display: none;
@@ -3626,3 +3627,68 @@ summary:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Groupsets and wheel references share the component card layout. */
+.cfg-choice-card { min-width: 0; padding: 11px 12px; }
+.cfg-choice-card__top { flex-wrap: wrap; gap: 4px; }
+.cfg-choice-card strong { text-wrap: balance; }
+.cfg-kit { gap: 5px; justify-content: space-between; }
+.cfg-kit span { font-size: 12px; font-variant-numeric: tabular-nums; font-weight: 500; }
+.cfg-kit[aria-pressed="true"] span { color: var(--cfg-accent); }
+#kit-hint { margin: 10px 0 0; }
+#modal-config-code, .cfg-compare-card__code, .cfg-spec-dl dd { overflow-wrap: anywhere; }
+@media (max-width: 374px) {
+  .cfg-choice-card { padding: 10px 8px; }
+  .cfg-choice-card strong { font-size: 12.5px; }
+  .cfg-kit span { font-size: 11.5px; }
+}
+
+/* Never show the base model before restoring a shared build. */
+.cfg-stage-cover {
+  position: absolute; inset: 0; z-index: 5; background: #f7f7f8;
+  display: grid; place-items: center; text-align: center; overflow: hidden;
+}
+.cfg-stage-cover img { position: absolute; width: 94%; height: 75%; object-fit: contain; mix-blend-mode: multiply; }
+.cfg-stage-cover__status {
+  position: absolute; bottom: 6%; display: flex; gap: 9px; align-items: center;
+  padding: 8px 14px; border-radius: 16px; max-width: 94%; line-height: 1.4;
+  background: rgba(26,26,28,.88); color: white; font-size: 12px;
+}
+#retry-preview { color: white; font-weight: 600; text-decoration: underline; min-height: 28px; flex-shrink: 0; }
+.cfg-stage:is(.is-loading,.no-preview) :is(.cfg-mob-dock,.cfg-stage-controls,.cfg-mob-tray,#stage-loading) { visibility: hidden; }
+.cfg-stage:is(.is-loading,.no-preview) #studio-frame { opacity: 0; pointer-events: none; }
+.cfg-stage.no-preview .cfg-spinner { display: none; }
+@media(max-height:520px) { .cfg-stage-cover__status { bottom: 2%; } }
+
+/* A complete photograph and a readable build summary, including narrow phones. */
+.cfg-modal--sheet { width: min(710px,100%); }
+.cfg-modal-hero { display: grid; grid-template-columns: 49% 1fr; height: auto; min-height: 172px; background: var(--cfg-subtle); }
+.cfg-modal-hero__img { position: absolute; inset: 0 auto 0 0; width: 49%; height: 100%; object-fit: contain; object-position: center; }
+.cfg-hero-side { grid-column: 2; align-self: center; display: grid; gap: 4px; padding: 14px 12px; font-size: 12px; line-height: 1.45; }
+.cfg-hero-side strong { font-size: 19px; letter-spacing: -.025em; }
+.cfg-modal-hero.is-dark .cfg-hero-side { color: white; }
+.cfg-modal-hero__meta, .cfg-modal-hero__tag { position: static; color: inherit; height: auto; padding: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.cfg-modal-hero__tag { opacity: .78; }
+.cfg-modal-hero__dot { flex-shrink: 0; }
+#modal-hero-caption { overflow-wrap: anywhere; }
+.cfg-spec-dl__row dd { white-space: normal; text-overflow: clip; overflow: visible; line-height: 1.5; }
+.cfg-spec-dl__row dt { white-space: nowrap; }
+.cfg-code-banner > :first-child, .cfg-compare-card__head > :first-child { min-width: 0; }
+.cfg-modal__body { overscroll-behavior: contain; }
+#fit-check { color: #813b00; background: #fff3dd; }
+@media (max-width: 620px) {
+ .cfg-modal-backdrop { padding: 10px; }
+ .cfg-modal-hero { min-height: 0; grid-template-columns: 1fr; }
+ .cfg-modal-hero__img { position: static; width: 100%; height: clamp(144px,25dvh,220px); }
+ .cfg-hero-side { display: flex; flex-wrap: wrap; column-gap: 10px; grid-column: 1; padding: 10px 12px; align-items: baseline; }
+ #modal-hero-tag, #modal-kit-label, #modal-wheel-label { display: none; }
+ .cfg-hero-side strong { font-size: 14px; }
+ .cfg-modal-price-row { flex-wrap: wrap; gap: 6px; }
+ .cfg-code-banner__actions { width: 100%; flex-wrap: wrap; }
+ .cfg-modal__foot--triple { padding-inline: 12px; }
+}
+
+#btn-weigh[hidden]{display:none!important}
+
+.cfg-weight-popover{overscroll-behavior:contain;max-height:calc(100% - 82px);overflow-y:auto}
+@media(max-width:900px){.cfg-weight-popover{max-height:calc(100% - 55px)}}
