@@ -12,19 +12,51 @@
   <link rel="apple-touch-icon" href="/assets/c26/icon-180.png?v=2">
   <link rel="canonical" href="https://cosmosebike.com/configurator/">
   <script>(function(){
+  const qs=new URLSearchParams(location.search);
+  try{
+    const builds={
+      vapor:['vapor-flat-mech','vapor-flat-elec','vapor-elite','vapor-pro','vapor-max','vapor-master','vapor-frameset'],
+      nomad:['nomad-flat-alloy','nomad-flat-carbon','nomad-flat-susp','nomad-pro-alloy','nomad-pro-carbon','nomad-drop-elec'],
+      oi:['oi-elite','oi-pro','oi-max','oi-limited','oi-master','oi-frame-bal','oi-frame-rs']
+    };
+    const defBuild={vapor:'vapor-elite',nomad:'nomad-pro-carbon',oi:'oi-pro'};
+    const rowsMap={
+      vapor:[[0,'夜空'],[1,'冰川'],[2,'海洋'],[3,'月光'],[4,'恒星'],[5,'镜面银'],[6,'银流'],[7,'金银'],[8,'冲刷'],[9,'分裂'],[10,'收束'],[11,'藏蓝'],[12,'甲壳虫']],
+      nomad:[[11,'冰川'],[12,'夜空']],
+      oi:[[9,'夜空'],[10,'冰川'],[11,'月光'],[12,'甲壳虫']]
+    };
+    const qb=qs.get('bike');
+    const bikeId=builds[qb]?qb:'vapor';
+    const qBuild=qs.get('build');
+    const buildId=builds[bikeId].includes(qBuild)?qBuild:defBuild[bikeId];
+    let qPaint=qs.get('paint');
+    if(qPaint==='错位')qPaint='分裂';
+    if(qPaint==='变色龙')qPaint='甲壳虫';
+    const rows=rowsMap[bikeId];
+    const fb=buildId==='oi-limited'?'甲壳虫':rows[0][1];
+    const row=rows.find(r=>r[1]===qPaint)||rows.find(r=>r[1]===fb);
+    const frameOnly=buildId==='vapor-frameset'||buildId==='oi-frame-bal'||buildId==='oi-frame-rs';
+    const ext=bikeId!=='oi'&&!frameOnly&&qs.get('ext')==='1';
+    const still=document.createElement('link');
+    still.rel='preload';
+    still.as='image';
+    still.fetchPriority='high';
+    still.href='/preview/b/assets/gallery/'+buildId+'-'+row[0]+'-'+(ext?1:0)+'-0.webp?v=1231c';
+    document.head.appendChild(still);
+  }catch{}
   if(!window.WebGL2RenderingContext || !window.AbortController || !window.fetch) return;
   const engine=document.createElement('link');
   engine.rel='preload';
   engine.as='script';
-  engine.href='/products/vapor/studio/studio.js?v=77f7aae585ad905';
+  engine.href='/products/vapor/studio/studio.js?v=6ea1d3e48cd7b6a';
   document.head.appendChild(engine);
-  const bike=(new URLSearchParams(location.search).get('bike')||'').trim().toLowerCase();
+  const bike=(qs.get('bike')||'').trim().toLowerCase();
   const id=bike==='nomad'||bike==='2'?2:bike==='oi'||bike==='3'?3:1;
   const url='/products/vapor/studio/'+["vapor-bcccfc9b911bf28.bin", "nomad-453597f4f519dfe.bin", "oi-53d8ee018f66bbc.bin"][id-1];
   try{if(window.parent!==window && window.parent.prepared31?.url===url)return}catch{}
   if(window.prepared31?.url===url)return;
   const ctrl=new AbortController();
-  const timeout=setTimeout(()=>ctrl.abort(),18000);
+  const timeout=0;
   const response=fetch(url,{signal:ctrl.signal}).catch(()=>null);
   window.prepared31={url,ctrl,response,timeout};
 })();
@@ -636,7 +668,7 @@
       <div class="cfg-modal__body">
         <!-- Live 16:9 Captured 3D Studio Hero Strip -->
         <div class="cfg-modal-hero" id="modal-hero-strip">
-          <img class="cfg-modal-hero__img" id="modal-hero-img" src="/assets/c26/img/bike-vapor-1.webp" alt="当前配置 3D 预览快照">
+          <img class="cfg-modal-hero__img" id="modal-hero-img" loading="lazy" decoding="async" alt="当前配置 3D 预览快照">
           <div class="cfg-hero-side">
           <strong id="modal-bike-title"></strong>
           <div class="cfg-modal-hero__meta">
@@ -739,5 +771,6 @@
 
   <script defer src="./config-poster.js?v=138a07cd29bda42"></script>
   <script defer src="./config-advisor.js?v=6"></script>
+  <script defer src="./perf58.js?v=1"></script>
 </body>
 </html>
