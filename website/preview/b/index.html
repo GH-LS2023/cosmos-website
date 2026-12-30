@@ -180,6 +180,12 @@ figure[data-focus] #close-focus{display:inline-flex;align-items:center;gap:4px}
 figure:not([data-has-spots="1"]) #spot-hint,figure[data-focus] #spot-hint{display:none!important}
 #spot-hint i{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.45),0 0 8px #fff;flex:none}
 @media(min-width:900px){#spot-hint{left:18px;bottom:64px;font-size:12.5px}}
+@media(max-width:500px){
+ figure #spot-toggle{left:8px;right:auto;top:7px;padding:5px 7px;gap:5px}
+ #spot-toggle .sw{width:24px}
+ #spot-toggle[aria-pressed="true"] .sw::after{transform:translateX(8px)}
+}
+@media(max-width:350px){figure #spot-toggle{left:5px;padding:5px 5px;gap:4px;font-size:11px}}
 </style>
 </head>
 <body>
