@@ -3260,6 +3260,9 @@
   // switchPaint31: the studio remembers each bike's preset independently.
   // Save only a settled model. A pending thumbnail is not a paint choice.
   var lastStudioPaint31 = Object.create(null);
+  // Mirror the studio's temporary removal of an already selected extender on Oi!.
+  // Per page only. A bare frame clears it, and a stored build has priority.
+  var parkedExtender31 = false;
   function nextStudioPaint31(bikeId, build, saved) {
     if ($("cfg-stage").classList.contains("no-preview")) return state.paintName;
     var doc = bridge._doc();
@@ -3322,7 +3325,13 @@
     state.mobTrayMode = null;
 
     if (!nextBike.supportsExtender) {
+      parkedExtender31 = !!(bridge.ready && !$("cfg-stage").classList.contains("no-preview") && state.bottles["2"]);
       state.bottles["2"] = false;
+    } else {
+      if (targetBuild.defaults.frameOnly) state.bottles["2"] = false;
+      else if (saved31) state.bottles["2"] = !!saved31.extender;
+      else if (parkedExtender31) state.bottles["2"] = true;
+      parkedExtender31 = false;
     }
 
     var rec = recommendedSizeForHeight(nextBike, state.height);
@@ -3378,6 +3387,11 @@
           viewer31.view();
           state.lastCameraZone = "reset";
         }
+      }
+      // A user can turn the extender on or off while the target model is loading.
+      // Apply that current choice before reading back the mounted bike.
+      if (nextBike.supportsExtender && !currentBuild().defaults.frameOnly) {
+        bridge.setToggleAttr("data-bottle", "2", !!state.bottles["2"]);
       }
       var liveBottles = bridge.readBottleStates();
       if (liveBottles) {
