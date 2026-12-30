@@ -1776,10 +1776,23 @@
     toastTimer = setTimeout(function () { el.hidden = true; }, 2400);
   }
 
-  function stillPhoto30(){
+  function stillPaintRow(name) {
     var rows={"vapor": [[0, "夜空"], [1, "冰川"], [2, "海洋"], [3, "月光"], [4, "恒星"], [5, "镜面银"], [6, "银流"], [7, "金银"], [8, "冲刷"], [9, "错位"], [10, "收束"], [11, "藏蓝"], [12, "甲壳虫"]], "nomad": [[11, "冰川"], [12, "夜空"]], "oi": [[9, "夜空"], [10, "冰川"], [11, "月光"], [12, "甲壳虫"]]}[state.bikeId];
-    var paint=(pendingUrlHydration && pendingUrlHydration.paint)||state.paintName;
-    var row=rows.find(function(x){return x[1]===paint;})||rows[0];
+    var fallback = state.buildId === "oi-limited" ? "甲壳虫" : rows[0][1];
+    return rows.find(function (row) { return row[1] === name; }) ||
+      rows.find(function (row) { return row[1] === fallback; });
+  }
+
+  // A share or a sheet can be created before WebGL ever becomes ready.
+  function applyStillPaint(name) {
+    if (state.customPaintOpen || state.customPaintHex) return;
+    var row = stillPaintRow(name);
+    state.paintIndex = row[0];
+    updatePaintReadout(row[1], PAINT_FINISHES[row[1]], PAINT_SWATCH_CRAFT[row[1]], null);
+  }
+
+  function stillPhoto30(){
+    var row = stillPaintRow((pendingUrlHydration && pendingUrlHydration.paint) || state.paintName);
     var ext=currentBike().supportsExtender && !currentBuild().defaults.frameOnly && state.bottles["2"];
     return "/preview/b/assets/gallery/"+state.buildId+"-"+row[0]+"-"+(ext?1:0)+"-0.webp?v=1230b";
   }
@@ -2932,7 +2945,10 @@
         $("custom-paint-panel").hidden = true;
         var presets = bridge.getPaintPresets();
         var match = presets.find(function (p) { return p.name === snap.paintName; });
-        if (match) {
+        if (!bridge.ready) {
+          applyStillPaint(snap.paintName);
+          pendingUrlHydration = { paint: state.paintName };
+        } else if (match) {
           state.paintIndex = match.index;
           bridge.selectPaintPreset(match.index);
           updatePaintActiveUI(match.index, match.name, match.finish, match.background);
@@ -3256,6 +3272,7 @@
     state.customPaintOpen = false;
     state.customPaintHex = null;
     state.customForkHex = null;
+    applyStillPaint(state.paintName);
     $("custom-paint-panel").hidden = true;
     state.exploded = false;
     state.fullBags = false;
@@ -3619,6 +3636,7 @@
   /* =========================================================================
    * 9. Boot & Event Bindings
    * ========================================================================= */
+  applyStillPaint(qPaint);
   var bridge = new StudioBridge($("studio-frame"), {
     onReady: function () {
       var currentDoc=bridge._doc();
