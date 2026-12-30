@@ -3345,6 +3345,15 @@
       }
       bridge.setFullBags(false, nextBike.bagIds);
       selectBuild(state.buildId, true, false);
+      // fitAfterModel31: align the settled configuration with its full-bike label before uncovering it.
+      // This is confined to the configurator. The standalone studio keeps its matched close-up.
+      if (state.view === "default" && !state.manualOrbit && !state.weighing && !state.exploded && !state.turntable && !state.kinetic) {
+        var viewer31 = bridge._win();
+        if (viewer31 && viewer31.ready && typeof viewer31.view === "function") {
+          viewer31.view();
+          state.lastCameraZone = "reset";
+        }
+      }
       var liveBottles = bridge.readBottleStates();
       if (liveBottles) {
         state.bottles["0"] = liveBottles["0"];

@@ -13,6 +13,11 @@
   <link rel="canonical" href="https://cosmosebike.com/configurator/">
   <script>(function(){
   if(!window.WebGL2RenderingContext || !window.AbortController || !window.fetch) return;
+  const engine=document.createElement('link');
+  engine.rel='preload';
+  engine.as='script';
+  engine.href='/products/vapor/studio/studio.js?v=77f7aae585ad905';
+  document.head.appendChild(engine);
   const bike=(new URLSearchParams(location.search).get('bike')||'').trim().toLowerCase();
   const id=bike==='nomad'||bike==='2'?2:bike==='oi'||bike==='3'?3:1;
   const url='/products/vapor/studio/'+["vapor-bcccfc9b911bf28.bin", "nomad-453597f4f519dfe.bin", "oi-53d8ee018f66bbc.bin"][id-1];
@@ -26,7 +31,7 @@
 </script>
   <link rel="stylesheet" href="./configurator.css?v=8">
   <link rel="stylesheet" href="/assets/customer-support/widget.css?v=9">
-  <script defer fetchpriority="high" src="./configurator.js?v=6cbabb6cdb12ca3"></script>
+  <script defer fetchpriority="high" src="./configurator.js?v=3bd986c74925e83"></script>
   <script type="module" src="/assets/customer-support/widget.js?v=8"></script>
   <script defer src="/cosmos-metrics.js" data-cosmos-id="420d6c79-e56e-413c-af86-231d7c8f3c70" data-cosmos-qa-id="4d2210ee-ab11-4992-8c25-e6be51e2c9bc"></script>
 </head>
