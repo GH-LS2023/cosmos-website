@@ -541,9 +541,16 @@ function render(reset=true){
  const config=get();
  const {b,s,v,size,total}=config,i=state.step,frame=v.defaults.frameOnly;
  document.body.dataset.step=i;
- const studioQs=new URLSearchParams({bike:b.id,lang:'zh'});
- if(v.barType==='flat'||v.barType==='drop')studioQs.set('bar',v.barType);
- $('#view').href='/products/vapor/studio/?'+studioQs;
+ const qs=new URLSearchParams({bike:b.id,build:v.id,paint:s.paint,ext:Number(b.supportsExtender&&!frame&&s.ext)});
+ if(size)qs.set('size',size.key);
+ $('#view').href='/configurator/?'+qs;
+ // Restore the chosen build on Back even if the browser discarded this page.
+ $('#view').onclick=()=>{
+  const back=new URL(location.href);
+  back.search=qs.toString();
+  back.searchParams.set('step',i);
+  history.replaceState(history.state,'',back);
+ };
  $('#view').textContent=i===4?'看 3D 实车 ↗':'看 3D ↗';
  if(i!==2){focus=null;clearGuide();hideStageHint()}
  else if(showSpots&&!focus){triggerFirstGuide(config)}
