@@ -717,7 +717,7 @@
     initialBike.builds.find(function (b) { return b.id === initialBike.defaultBuildId; }) ||
     initialBike.builds[0];
 
-  var qExt = urlParams && urlParams.get("ext") === "1" && initialBike.supportsExtender;
+  var qExt = urlParams && urlParams.get("ext") === "1" && initialBike.supportsExtender && !initialBuild.defaults.frameOnly;
   var qSize = urlParams && urlParams.get("size");
   var initialSizeObj = qSize && initialBike.sizes.find(function (s) { return s.key === qSize; });
 
@@ -840,6 +840,7 @@
 
   function StudioBridge(iframeEl, hooks) {
     this.iframe = iframeEl;
+    $("studio-frame").dataset.saddle77 = /^vapor-(max|master)$/.test(state.buildId) ? "l3" : "base";
     this.hooks = hooks || {};
     this.ready = false;
     this.queue = [];
@@ -929,8 +930,19 @@
     }
 
     this.iframe.addEventListener("load", onLoad);
+    this.iframe.addEventListener("load", function () {
+      var win=self._win();
+      if(win)win.addEventListener("studio-ready-27",function(){if(!self.ready)self._startReadyPoll();},{once:true});
+    });
     coverStage();
     $("retry-preview").addEventListener("click", function () {
+      var win=self._win();
+      if(win && typeof win.retryModel30==="function"){
+        coverStage();
+        win.retryModel30();
+        self._startReadyPoll();
+        return;
+      }
       window.location.replace(buildShareUrl());
     });
 
@@ -1008,11 +1020,27 @@
       var win = self._win();
       if (!doc || !win) return;
 
+      var status=doc.getElementById("status");
+      var progress=status && status.dataset.modelLoad;
+      if (progress && progress!==self.lastProgress) {
+        self.lastProgress=progress;
+        $("cover-message").textContent=progress;
+        clearTimeout(coverTimeout);
+        coverTimeout=setTimeout(showUnavailable,45000);
+        attempts=0;
+      }
       var paintCount = doc.querySelectorAll("#paints button").length;
       var noGL = doc.body && doc.body.classList.contains("noGL");
       if (noGL || doc.querySelector("#status .retry40")) {
         clearInterval(self.pollTimer);
         showUnavailable();
+        if (win.retryModel30) {
+          $("cover-message").textContent="模型下载中断，已保留下载完成的部分";
+          $("retry-preview").textContent="继续载入";
+        } else if(noGL && doc.body.dataset.basic39!=="1"){
+          $("cover-message").textContent="当前浏览器未启用 WebGL 2，可用静态图选配";
+          $("retry-preview").hidden=true;
+        }
         return;
       }
       if (win.ready && paintCount > 0 && doc.querySelector("canvas")) {
@@ -1449,8 +1477,15 @@
   };
 
   StudioBridge.prototype.setFrameOnly = function (isFrameOnly) {
-    this.enqueue(function (doc) {
+    this.enqueue(function (doc, win) {
       if (!doc) return;
+      // Clear an inherited extender before switching to a bare frame. A bottle click can exit raw mode.
+      if (isFrameOnly) {
+        var ext77 = doc.querySelector('[data-bottle="2"][aria-pressed="true"]');
+        if (ext77 && !ext77.hidden && !ext77.disabled) ext77.click();
+      }
+      // frameGuard76: a frameset must not inherit a previously selected flat cockpit.
+      if (isFrameOnly && win && typeof win.setBar58 === "function" && doc.body.dataset.bar==="flat") win.setBar58("drop");
       var el = doc.getElementById(isFrameOnly ? "raw" : "bike");
       if (el && el.getAttribute("aria-pressed") !== "true") el.click();
     });
@@ -1467,6 +1502,7 @@
   StudioBridge.prototype.setToggleAttr = function (attr, val, desired) {
     this.enqueue(function (doc) {
       if (!doc) return;
+      if (attr === "data-bottle" && val === "2" && currentBuild().defaults.frameOnly) return;
       var el = doc.querySelector("[" + attr + '="' + val + '"]');
       if (!el || el.hidden) return;
       var current = el.getAttribute("aria-pressed") === "true";
@@ -1740,6 +1776,13 @@
     toastTimer = setTimeout(function () { el.hidden = true; }, 2400);
   }
 
+  function stillPhoto30(){
+    var rows={"vapor": [[0, "夜空"], [1, "冰川"], [2, "海洋"], [3, "月光"], [4, "恒星"], [5, "镜面银"], [6, "银流"], [7, "金银"], [8, "冲刷"], [9, "错位"], [10, "收束"], [11, "藏蓝"], [12, "甲壳虫"]], "nomad": [[11, "冰川"], [12, "夜空"]], "oi": [[9, "夜空"], [10, "冰川"], [11, "月光"], [12, "甲壳虫"]]}[state.bikeId];
+    var paint=(pendingUrlHydration && pendingUrlHydration.paint)||state.paintName;
+    var row=rows.find(function(x){return x[1]===paint;})||rows[0];
+    var ext=currentBike().supportsExtender && !currentBuild().defaults.frameOnly && state.bottles["2"];
+    return "/preview/b/assets/gallery/"+state.buildId+"-"+row[0]+"-"+(ext?1:0)+"-0.webp?v=1230b";
+  }
   var coverTimeout;
   function coverStage() {
     var stage = $("cfg-stage");
@@ -1748,7 +1791,7 @@
     stage.setAttribute("aria-busy", "true");
     $("stage-cover").hidden = false;
     $("retry-preview").hidden = true;
-    $("stage-placeholder").src = FALLBACK_HERO_IMAGES[state.bikeId];
+    $("stage-placeholder").src = stillPhoto30();
     $("cover-message").textContent = "正在载入 " + currentBike().name + " 3D 预览…";
     clearTimeout(coverTimeout);
     coverTimeout = setTimeout(showUnavailable, 45000);
@@ -1761,7 +1804,7 @@
     stage.classList.add("no-preview");
     stage.setAttribute("aria-busy", "false");
     $("stage-cover").hidden = false;
-    $("stage-placeholder").src = FALLBACK_HERO_IMAGES[state.bikeId];
+    $("stage-placeholder").src = stillPhoto30();
     $("cover-message").textContent = "3D 暂未载入，当前为车型示意图，可继续选配";
     $("retry-preview").hidden = false;
     $("bar-3d-note").hidden = true;
@@ -2225,6 +2268,7 @@
     var build = currentBuild();
     var extenderOn = bike.supportsExtender && !!state.bottles["2"];
 
+    $("btn-extender").hidden = !bike.supportsExtender || build.defaults.frameOnly;
     $("btn-extender").setAttribute("aria-pressed", String(extenderOn));
     if (bike.supportsExtender) {
       $("extender-desc").textContent = extenderOn
@@ -2310,11 +2354,12 @@
       });
     } else if (state.mobTrayMode === "view") {
       VIEW_ORDER.forEach(function (id) {
+        if(currentBuild().defaults.frameOnly && id==="drivetrain") return;
         var b = document.createElement("button");
         b.type = "button";
         b.className = "cfg-mob-tray__btn";
         b.setAttribute("aria-pressed", String(!state.turntable && state.view === id));
-        b.textContent = LABELS.view[id];
+        b.textContent = currentBuild().defaults.frameOnly && id==="default"?"车架":LABELS.view[id];
         b.addEventListener("click", function () {
           selectView(id);
           state.mobTrayMode = null;
@@ -2380,6 +2425,8 @@
 
   function renderStageControls() {
     document.querySelectorAll("[data-view]").forEach(function (btn) {
+      if(btn.dataset.view==="drivetrain") {btn.hidden=!!currentBuild().defaults.frameOnly;btn.style.display=btn.hidden?"none":"";}
+      if(btn.dataset.view==="default") btn.textContent=currentBuild().defaults.frameOnly?"车架":"整车";
       btn.setAttribute("aria-pressed", String(!state.turntable && btn.dataset.view === state.view));
     });
 
@@ -2425,11 +2472,12 @@
     $("weigh-btn-label").textContent = state.weighing ? "退出 3D 称重预览" : "在 3D 舞台中开启称重预览";
 
     $("mob-scene-label").textContent = state.weighing ? "称重" : LABELS.scene[state.scene] || "白棚";
-    $("mob-view-label").textContent = state.turntable ? "360°" : (LABELS.view[state.view] || "整车");
+    $("mob-view-label").textContent = state.turntable ? "360°" : (currentBuild().defaults.frameOnly && state.view==="default"?"车架":LABELS.view[state.view] || "整车");
     renderMobTray();
   }
 
   function renderSummaryAndPills(animatePrice) {
+    if (!$("stage-cover").hidden && $("stage-placeholder").getAttribute("src")!==stillPhoto30()) $("stage-placeholder").src=stillPhoto30();
     var bike = currentBike();
     var build = currentBuild();
     var dualOn = bike.supportsExtender && !!state.bottles["2"];
@@ -2594,7 +2642,7 @@
       : state.paintName + "（" + state.paintFinish + "）";
 
     var lines = [
-      "【宇宙E-BIKE 选配清单】",
+      "【我的梦中情车 · 宇宙E-BIKE】",
       "配置编号：" + generateConfigCode(),
       "车型：" + bike.name,
       "版本：" + build.name + " · " + formatPrice(build.price),
@@ -2650,7 +2698,7 @@
         heroTag.textContent = "3D 实时快照 · " + (LABELS.scene[state.scene] || "白棚");
         heroStrip.classList.remove("is-fallback");
       } else {
-        heroImg.src = FALLBACK_HERO_IMAGES[bike.id] || FALLBACK_HERO_IMAGES.vapor;
+        heroImg.src = stillPhoto30();
         heroTag.textContent = "棚拍官图预览";
         heroStrip.classList.add("is-fallback");
       }
@@ -2855,7 +2903,7 @@
       state.tireId = TIRES[snap.tireId] ? snap.tireId : currentBuild().defaults.tireId;
       state.wall = snap.wall === "1" && currentTire().allowTanWall ? "1" : "0";
       state.drive = snap.drive === "1" ? "1" : "0";
-      state.bottles["2"] = !!(currentBike().supportsExtender && snap.extender);
+      state.bottles["2"] = !!(currentBike().supportsExtender && !currentBuild().defaults.frameOnly && snap.extender);
       state.fullBags = !!snap.fullBags;
       state.pedals = !currentBuild().defaults.frameOnly && !!snap.pedals;
       bridge.setPedals(state.pedals);
@@ -2898,6 +2946,7 @@
       renderSizes();
       renderSummaryAndPills(true);
 
+      $("studio-frame").dataset.saddle77 = /^vapor-(max|master)$/.test(state.buildId) ? "l3" : "base";
       var b = currentBuild();
       bridge.setFrameOnly(!!b.defaults.frameOnly);
       if (currentBike().id === "nomad") bridge.setNomadFork(isSuspForkBuild(currentBike(), b) ? "susp" : "rigid");
@@ -3114,6 +3163,7 @@
     var barTypeChanged = prevBuild && prevBuild.barType !== build.barType && build.barType !== "frame";
 
     state.buildId = build.id;
+    $("studio-frame").dataset.saddle77 = /^vapor-(max|master)$/.test(state.buildId) ? "l3" : "base";
     if (isUserClick || !prevBuild || prevBuild.id !== build.id) {
       state.wheelId = build.defaults.wheelId;
       state.tireId = build.defaults.tireId;
@@ -3122,6 +3172,7 @@
     }
 
     if (build.defaults.frameOnly) {
+      state.bottles["2"] = false;
       state.pedals = false;
       if (sync3D) bridge.setPedals(false);
     }
@@ -3200,6 +3251,7 @@
 
     state.bikeId = bikeId;
     state.buildId = targetBuild.id;
+    $("studio-frame").dataset.saddle77 = /^vapor-(max|master)$/.test(state.buildId) ? "l3" : "base";
     state.barFilter = "all";
     state.customPaintOpen = false;
     state.customPaintHex = null;
@@ -3269,7 +3321,7 @@
       if (liveBottles) {
         state.bottles["0"] = liveBottles["0"];
         state.bottles["1"] = liveBottles["1"];
-        state.bottles["2"] = nextBike.supportsExtender && liveBottles["2"];
+        state.bottles["2"] = nextBike.supportsExtender && !currentBuild().defaults.frameOnly && liveBottles["2"];
         renderAccessoriesUI();
         renderSummaryAndPills(false);
       }
@@ -3401,6 +3453,7 @@
   }
 
   function selectView(viewId) {
+    if(currentBuild().defaults.frameOnly && viewId==="drivetrain")return;
     state.view = viewId;
     state.turntable = false;
     state.lastCameraZone = viewId === "default" ? "reset" : viewId;
@@ -3568,6 +3621,11 @@
    * ========================================================================= */
   var bridge = new StudioBridge($("studio-frame"), {
     onReady: function () {
+      var currentDoc=bridge._doc();
+      if(currentDoc && currentDoc.body.dataset.bike!==currentBike().studioIndex){
+        bridge.switchBike(state.bikeId,bridge.hooks.onReady);
+        return;
+      }
       setStageLoading("");
       renderPaintSwatches();
       renderStageControls();
@@ -3674,6 +3732,7 @@
 
         window.CosmosPoster.generate(state, $("studio-frame"), {
           buildCode: generateConfigCode(),
+          fallbackImageUrl: stillPhoto30(),
           shareUrl: buildShareUrl(),
           theme: isDarkStage() ? "dark" : "light"
         }).then(function () {
@@ -3928,7 +3987,7 @@
 
     // Step 04: Dual Battery (+¥1,999, down-tube mounted) & Full Bags
     $("btn-extender").addEventListener("click", function () {
-      if (!currentBike().supportsExtender) return;
+      if (!currentBike().supportsExtender || currentBuild().defaults.frameOnly) return;
       var next = !state.bottles["2"];
       state.bottles["2"] = next;
       var build = currentBuild();

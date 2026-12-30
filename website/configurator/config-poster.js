@@ -365,7 +365,7 @@
       shareUrl: shareUrl,
       qrUrl: opts.qrUrl || st.qrUrl || DEFAULT_ASSETS.qrUrl,
       fallbackImageUrl: opts.fallbackImageUrl || st.fallbackImageUrl || DEFAULT_ASSETS.fallbackImages[bikeId] || DEFAULT_ASSETS.fallbackImages.vapor,
-      filename: "COSMOS-" + sanitizeFilenamePart(bike.name) + "-" + sanitizeFilenamePart(paintName) + ".png"
+      filename: "我的梦中情车-COSMOS-" + sanitizeFilenamePart(bike.name) + "-" + sanitizeFilenamePart(paintName) + ".png"
     };
   }
 
@@ -811,7 +811,7 @@
 
     ctx.fillStyle = theme.ink3;
     ctx.font = "500 22px " + FONT_SANS;
-    drawTrackedText(ctx, cfg.kicker, M, 188, 1.5, "left");
+    drawTrackedText(ctx, "我的梦中情车  ·  " + cfg.kicker, M, 188, 1.5, "left");
 
     var titleFontSize = cfg.bikeName.length > 14 ? 64 : 74;
     ctx.fillStyle = theme.ink;
@@ -1318,14 +1318,14 @@
     backdrop.className = "cp-backdrop";
     backdrop.setAttribute("role", "dialog");
     backdrop.setAttribute("aria-modal", "true");
-    backdrop.setAttribute("aria-label", "高清配置海报预览");
+    backdrop.setAttribute("aria-label", "我的梦中情车");
 
     var isDark = current.theme === "dark";
     backdrop.innerHTML = [
       '<div class="cp-dialog">',
       '  <div class="cp-head">',
       '    <div class="cp-head-left">',
-      '      <h3 class="cp-title">专属配置海报已生成</h3>',
+      '      <h3 class="cp-title">我的梦中情车</h3>',
       '      <p class="cp-sub">1080×1920 高清竖版 · 适配微信与小红书分享</p>',
       '    </div>',
       '    <div class="cp-head-right">',
@@ -1335,7 +1335,7 @@
       '  </div>',
       '  <div class="cp-body">',
       '    <div class="cp-preview-wrap">',
-      '      <img class="cp-preview-img" id="cp-preview-img" alt="宇宙E-BIKE 专属配置海报">',
+      '      <img class="cp-preview-img" id="cp-preview-img" alt="我的梦中情车 · 宇宙E-BIKE">',
       '    </div>',
       '    <p class="cp-tip">手机端可直接长按海报保存，或点击下方按钮下载原图</p>',
       '  </div>',

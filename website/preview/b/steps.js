@@ -194,7 +194,8 @@ function componentView({b,s,v,im},key){
  if(key==='seat'){
   if(b.id==='vapor'){
    const group=index<7?0:1,rows=group?6:7,row=group?index-7:index;
-   return ['assets/focus/vapor-seat-'+group+'.webp',rows,row,'碳纤维减震座管（带孔）· 标配',pin('碳纤维减震座管',49,40,92,38)];
+   const l3=v.id==='vapor-max'||v.id==='vapor-master';
+   return ['assets/focus/vapor-seat-'+(l3?'l3-':'')+group+'.webp',rows,row,l3?'3D打印坐垫 · 带孔碳纤维减震座管':'碳纤维减震座管（带孔）· 标配',pin('碳纤维减震座管',49,40,92,38)];
   }
   const pro=isPro(v);
   return pro?['assets/focus/nomad-seat-pro.webp',2,index,'ZOOM SP-442 四连杆避震座管 · Selle Italia 越野坐垫',pin('四连杆避震座管',51,48,93,45)]:
@@ -285,6 +286,7 @@ function showPhoto(){
  $('#pins').innerHTML=marks;
  renderHotspots(config);
  $('#exception').textContent=isPro(v)&&state.step===2&&!focus?'Pro 升级四连杆避震座管，点坐垫光点查看特写':'';
+ path+='?v=1230b';
  if(hero.getAttribute('src')===path)return;
  gallery.dataset.photo='loading';
  hero.onload=()=>{if(hero.getAttribute('src')===path&&hero.naturalWidth)gallery.dataset.photo='ready'};
@@ -297,7 +299,7 @@ function buildShareText(config){
  const {b,s,v,size,total}=config;
  const frame=v.defaults.frameOnly;
  const lines=[
-  '【我的梦中情车配置单 · 宇宙E-BIKE】',
+  '【我的梦中情车 · 宇宙E-BIKE】',
   '车型：'+b.name+'（'+b.kicker+'）',
   '涂装：'+s.paint+'（'+paintMeta(b.id,s.paint).tag+'）',
   (frame?'车架组：':'配置：')+displayName(v)+'（'+money(v.price)+'）',
@@ -340,7 +342,7 @@ async function copyShareText(config,btn,silent=false){
   btn.textContent=ok?'✓ 已复制配置':'请手动复制';
   setTimeout(()=>{btn.textContent=prev},2200);
  }
- if(!silent)showToast(ok?'已复制配置单，可直接发给淘宝客服或产品经理':'当前环境限制自动复制，可保存配置卡片转发');
+ if(!silent)showToast(ok?'已复制配置，可直接发给淘宝客服或产品经理':'当前环境限制自动复制，可保存配置卡片转发');
  return ok;
 }
 
@@ -369,150 +371,105 @@ function wrapText(ctx,text,maxW){
 }
 
 let lastCardDataUrl='',lastCardFilename='cosmos-ebike-config.png';
+let cardRequest=0;
 async function openConfigCard(config){
- const {b,s,v,size,im,total}=config;
+ const request=++cardRequest;
+ const {b,v,size,im,total}=config,s={...config.s};
+ const trigger=$('[data-card]');
  const frame=v.defaults.frameOnly;
  const meta=paintMeta(b.id,s.paint);
  const bikeSrc='assets/gallery/'+v.id+'-'+im[0]+'-'+Number(s.ext)+'-0.webp';
  const [logoImg,bikeImg,qrImg]=await Promise.all([
   loadImg('/assets/figma/brand-logo.svg'),
-  loadImg(bikeSrc),
+  loadImg(bikeSrc+'?v=1230b'),
   loadImg('/assets/customer-support/qr-wechat.svg')
  ]);
 
+ if(request!==cardRequest||!trigger?.isConnected||document.querySelector('dialog[open]'))return;
+ if(!bikeImg?.naturalWidth||!qrImg?.naturalWidth){
+  showToast('图片加载失败，请重试或复制配置发客服');
+  return;
+ }
  const W=1080,H=1560;
  const cv=document.createElement('canvas');
  cv.width=W;cv.height=H;
  const ctx=cv.getContext('2d');
  const fontSans='"Helvetica Neue",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';
 
- ctx.fillStyle='#f1f2f5';
+ // Keep a full 8:5 image and a fixed footer across trims.
+ const px=84, right=W-px, span=right-px, ink='#111315', muted='#555c64';
+ function text(str,x,y,sz,weight=500,color=ink,align='left',limit=span){
+  ctx.textAlign=align;
+  ctx.fillStyle=color;
+  ctx.font=weight+' '+sz+'px '+fontSans;
+  ctx.fillText(str,x,y,limit);
+ }
+ function rule(y){
+  ctx.fillStyle='#e0e3e6';
+  ctx.fillRect(px,y,span,2);
+ }
+ ctx.fillStyle='#fff';
  ctx.fillRect(0,0,W,H);
- ctx.save();
- ctx.shadowColor='rgba(17,19,21,0.08)';
- ctx.shadowBlur=36;ctx.shadowOffsetY=12;
- rrect(ctx,36,36,W-72,H-72,34);
- ctx.fillStyle='#ffffff';
- ctx.fill();
- ctx.restore();
-
- const px=84;
  if(logoImg&&logoImg.naturalWidth){
-  const lw=246,lh=Math.round(lw*(logoImg.naturalHeight/logoImg.naturalWidth));
-  const lc=document.createElement('canvas');lc.width=lw;lc.height=lh;
-  const lctx=lc.getContext('2d');
-  lctx.drawImage(logoImg,0,0,lw,lh);
-  lctx.globalCompositeOperation='source-in';
-  lctx.fillStyle='#111315';lctx.fillRect(0,0,lw,lh);
-  ctx.drawImage(lc,px,82);
- }else{
-  ctx.fillStyle='#111315';ctx.font='700 32px '+fontSans;
-  ctx.fillText('COSMOSWORKS',px,112);
- }
- ctx.fillStyle='#60646b';
- ctx.font='500 24px '+fontSans;
- ctx.textAlign='right';
- ctx.fillText('我的梦中情车配置单 · 宇宙E-BIKE',W-px,110);
- ctx.textAlign='left';
-
- const sx=px,sy=154,sw=W-px*2,sh=530;
+  const lw=260,lh=Math.round(lw*logoImg.naturalHeight/logoImg.naturalWidth);
+  const mark=document.createElement('canvas');
+  mark.width=lw*2;mark.height=lh*2;
+  const m=mark.getContext('2d');
+  m.drawImage(logoImg,0,0,mark.width,mark.height);
+  m.globalCompositeOperation='source-in';
+  m.fillStyle=ink;m.fillRect(0,0,mark.width,mark.height);
+  ctx.drawImage(mark,px,Math.round(79-lh/2),lw,lh);
+ }else text('COSMOSWORKS',px,91,32,700);
+ text('我的梦中情车 · 宇宙E-BIKE',right,90,32,650,ink,'right');
  ctx.save();
- rrect(ctx,sx,sy,sw,sh,24);
+ rrect(ctx,px,139,span,570,22);
  ctx.clip();
- const sg=ctx.createLinearGradient(0,sy,0,sy+sh);
- sg.addColorStop(0,'#c7c9cd');sg.addColorStop(0.62,'#dcdee1');sg.addColorStop(1,'#cfd1d6');
- ctx.fillStyle=sg;
- ctx.fillRect(sx,sy,sw,sh);
- if(bikeImg&&bikeImg.naturalWidth){
-  const scale=Math.max(sw/bikeImg.naturalWidth,sh/bikeImg.naturalHeight);
-  const dw=bikeImg.naturalWidth*scale,dh=bikeImg.naturalHeight*scale;
-  ctx.drawImage(bikeImg,sx+(sw-dw)/2,sy+(sh-dh)/2,dw,dh);
- }
- const pillText=s.paint+' · '+meta.tag;
- ctx.font='500 22px '+fontSans;
- const tw=ctx.measureText(pillText).width;
- rrect(ctx,sx+22,sy+22,tw+40,44,22);
- ctx.fillStyle='rgba(255,255,255,0.88)';
- ctx.fill();
- ctx.fillStyle='#111315';
- ctx.fillText(pillText,sx+42,sy+52);
+ ctx.drawImage(bikeImg,px,139,span,570);
  ctx.restore();
 
- let y=sy+sh+62;
- ctx.fillStyle='#111315';
- ctx.font='600 48px '+fontSans;
- ctx.fillText(b.name,px,y);
- ctx.fillStyle='#60646b';
- ctx.font='400 25px '+fontSans;
- ctx.fillText(b.kicker+'  ·  '+displayName(v),px,y+40);
-
- y+=68;
- ctx.strokeStyle='#e8eaed';ctx.lineWidth=2;
- ctx.beginPath();ctx.moveTo(px,y);ctx.lineTo(W-px,y);ctx.stroke();
-
- y+=44;
- const col2=px+470;
- const drawField=(cx,cy,label,val)=>{
-  ctx.fillStyle='#72767e';ctx.font='400 22px '+fontSans;ctx.fillText(label,cx,cy);
-  ctx.fillStyle='#111315';ctx.font='500 29px '+fontSans;ctx.fillText(val,cx,cy+38);
+ text(b.name,px,781,53,650,ink,'left',600);
+ text(displayName(v),right,779,32,600,ink,'right',300);
+ text(b.kicker,px,823,26,400,muted);
+ text(frame?'车架组':'整车',right,823,24,500,muted,'right');
+ rule(850);
+ const field=(x,w,label,value)=>{
+  text(label,x,898,24,400,muted);
+  text(value,x,940,30,600,ink,'left',w);
  };
- drawField(px,y,'涂装',s.paint+'（'+meta.tag+'）');
- drawField(col2,y,frame?'车架组':'配置',displayName(v));
- y+=96;
- drawField(px,y,'车架尺码',size?size.label+'（'+size.range+'）':'尺码待确认');
+ field(px,265,'涂装',s.paint+' · '+meta.tag);
+ field(371,302,'车架尺码',size?size.label+' · '+size.range:'尺码待确认');
  if(b.supportsExtender&&!frame){
-  drawField(col2,y,'水壶增程电池',s.ext?'已加装（+¥1,999）':'未加装');
- }else{
-  drawField(col2,y,'车型特点',frame?'原厂车架组':'纯人力 · 预留加电接口');
- }
- y+=96;
- ctx.fillStyle='#72767e';ctx.font='400 22px '+fontSans;ctx.fillText('核心配置',px,y);
- ctx.fillStyle='#111315';ctx.font='500 26px '+fontSans;
- const specLines=wrapText(ctx,v.spec,W-px*2);
- specLines.slice(0,2).forEach((ln,idx)=>ctx.fillText(ln,px,y+36+idx*34));
- y+=36+Math.min(2,specLines.length)*34+16;
-
- if(isMaster(v)){
-  ctx.fillStyle='#4b5058';ctx.font='400 23px '+fontSans;
-  ctx.fillText('标配：已含碳纤维曲柄、48T碳面铝齿牙盘',px,y);
-  y+=38;
- }
+  field(697,299,'水壶增程电池',s.ext?'已加装（+¥1,999）':'未加装');
+ }else field(697,299,'车型特点',frame?'原厂车架组':'纯人力 · 预留加电接口');
+ rule(974);
+ text('核心配置',px,1021,24,400,muted);
+ ctx.font='500 28px '+fontSans;
+ const specs=wrapText(ctx,v.spec,span);
+ const details=[];
+ if(isMaster(v))details.push('已含碳纤维曲柄和48T碳面铝齿牙盘');
  if(b.supportsExtender&&!frame&&v.rangeSingle){
-  ctx.fillStyle='#60646b';ctx.font='400 21px '+fontSans;
-  const rtxt=s.ext?'参考续航：'+v.rangeSingle+' / '+b.rangeDual+'（以65kg体重平路低档实测为参考）':'参考续航：'+v.rangeSingle+'（以65kg体重平路低档实测为参考）';
-  ctx.fillText(rtxt,px,y);
-  y+=34;
+  details.push('参考续航  '+v.rangeSingle+(s.ext?' / '+b.rangeDual:'')+'（65kg专业车手，平坦铺装路面，均速25km/h，1档助力）');
  }
+ const rows=specs.length+details.length;
+ const gap=Math.min(46,Math.floor(122/rows));
+ specs.forEach((line,i)=>text(line,px,1064+i*gap,Math.min(28,gap-2)));
+ details.forEach((line,i)=>text(line,px,1064+(specs.length+i)*gap,24,400,muted));
 
- const priceY=Math.max(y+14,1158);
- rrect(ctx,px,priceY,W-px*2,112,20);
- ctx.fillStyle='#f6f7f9';ctx.fill();
- ctx.fillStyle='#60646b';ctx.font='400 23px '+fontSans;
- ctx.fillText('合计',px+30,priceY+42);
- ctx.fillStyle='#111315';ctx.font='600 46px '+fontSans;
- ctx.fillText(money(total),px+30,priceY+92);
- ctx.textAlign='right';
- ctx.fillStyle='#60646b';ctx.font='400 22px '+fontSans;
- ctx.fillText('支持官方分期',W-px-30,priceY+52);
- ctx.fillText('以店铺结算页为准',W-px-30,priceY+84);
- ctx.textAlign='left';
-
- const footY=priceY+136;
- ctx.strokeStyle='#eceef0';ctx.lineWidth=2;
- ctx.beginPath();ctx.moveTo(px,footY);ctx.lineTo(W-px,footY);ctx.stroke();
- const qrSize=144;
- if(qrImg&&qrImg.naturalWidth){
-  ctx.drawImage(qrImg,W-px-qrSize,footY+22,qrSize,qrSize);
- }
- ctx.fillStyle='#111315';ctx.font='600 28px '+fontSans;
- ctx.fillText('发给客服或扫码加产品经理微信',px,footY+64);
- ctx.fillStyle='#60646b';ctx.font='400 23px '+fontSans;
- ctx.fillText('核对当前尺码现货、排产交期与个性化搭配建议',px,footY+104);
- ctx.fillStyle='#8c9199';ctx.font='400 20px '+fontSans;
- ctx.fillText('cosmosebike.com  ·  库存、价格及分期政策以官方店铺为准',px,footY+152);
+ const priceY=1196;
+ rrect(ctx,px,priceY,span,110,18);
+ ctx.fillStyle='#151719';ctx.fill();
+ text('合计',px+30,priceY+65,26,500,'#fff');
+ text(money(total),px+112,priceY+73,50,600,'#fff');
+ text('支持官方分期',right-30,priceY+47,25,500,'#fff','right');
+ text('以店铺结算页为准',right-30,priceY+81,22,400,'#d6d9dc','right');
+ const qrSize=172;
+ ctx.drawImage(qrImg,right-qrSize,1342,qrSize,qrSize);
+ text('发给客服或扫码加产品经理微信',px,1392,30,600);
+ text('核对尺码、现货和交期，咨询个性化搭配',px,1435,25,400,muted);
+ text('cosmosebike.com  ·  库存、价格及分期以官方店铺为准',px,1492,22,400,muted,'left',span-qrSize-18);
 
  lastCardDataUrl=cv.toDataURL('image/png');
- lastCardFilename='宇宙E-BIKE_'+b.code+'_'+v.shortCode+'_'+s.paint+(size?'_'+size.key:'')+'.png';
+ lastCardFilename='我的梦中情车_宇宙E-BIKE_'+b.code+'_'+v.shortCode+'_'+s.paint+(size?'_'+size.key:'')+'.png';
  $('#card-preview').src=lastCardDataUrl;
  $('#card-dialog').showModal();
 }
@@ -596,7 +553,13 @@ function render(reset=true){
  let html='',next=['选颜色','选配置','选尺码','看清单',isWeChat?'发客服下单':'去淘宝选购'][i];
  if(i===0){
   html='<h1>选择你的宇宙E-BIKE</h1>';
-  for(let x of Object.values(bikes))html+=radio('bike',x.id,x.name,x.kicker,money(Math.min(...x.builds.filter(y=>!y.defaults.frameOnly).map(y=>y.price)))+'<small>整车起</small>',x===b);
+  for(const x of Object.values(bikes)){
+   const chosen=x.builds.find(y=>y.id===cache[x.id].build);
+   const priceLabel=chosen?.defaults.frameOnly
+    ? money(chosen.price)+'<small>'+chosen.shortName+'</small>'
+    : money(Math.min(...x.builds.filter(y=>!y.defaults.frameOnly).map(y=>y.price)))+'<small>整车起</small>';
+   html+=radio('bike',x.id,x.name,x.kicker,priceLabel,x===b);
+  }
  }else if(i===1){
   const curMeta=paintMeta(b.id,s.paint);
   html='<div class="line"><div><small>'+b.name+' · 涂装</small><h1>'+s.paint+'</h1></div><button data-step="0">换车型</button></div><div class="paint-bar"><em class="ptag" data-tone="'+curMeta.tone+'">'+curMeta.tag+'</em><span>'+curMeta.note+'</span></div><div class="palette">'+images[b.id].map(([,name])=>{const m=paintMeta(b.id,name);return '<button class="paint" data-paint="'+name+'" aria-pressed="'+(name===s.paint)+'"><i style="background:'+colors[name]+'"></i><b>'+name+'</b><em class="ptag" data-tone="'+m.tone+'">'+m.tag+'</em></button>'}).join('')+'</div><p class="note">左右滑车图看不同角度，选好颜色下一步看细节配置。</p>';
@@ -615,7 +578,7 @@ function render(reset=true){
  }else{
   const edit=(j,name,val)=>'<button class="edit" data-edit="'+j+'"><span>'+name+'</span><b>'+val+'</b> ›</button>';
   const pMeta=paintMeta(b.id,s.paint);
-  html='<h1>我的梦中情车配置单</h1>'+edit(0,'车型',b.name)+edit(1,'涂装',s.paint+' · '+pMeta.tag)+edit(2,frame?'车架组':'配置',displayName(v)+'　'+money(v.price))+'<p class="note">'+v.spec+'</p>'+edit(3,'尺码',size.label)+(s.ext?edit(2,'水壶增程电池','+¥1,999'):'')+(isMaster(v)?'<p class="note">已含碳纤维曲柄和48T碳面铝齿牙盘</p>':'')+'<div class="total">合计<b>'+money(total)+'</b></div><div id="share-row"><button type="button" class="action outline" data-card="1">生成梦中情车卡片</button><button type="button" class="action outline" data-copy="1">复制配置发客服</button></div><div id="more"><a class="action quiet" href="'+$('#view').getAttribute('href')+'">查看 3D</a><button class="action quiet wx" data-contact>微信咨询</button></div><p class="note">库存、价格与分期以店铺结算页为准，下单前可发卡片或文字给客服核实尺码。</p>';
+  html='<h1>我的梦中情车</h1>'+edit(0,'车型',b.name)+edit(1,'涂装',s.paint+' · '+pMeta.tag)+edit(2,frame?'车架组':'配置',displayName(v)+'　'+money(v.price))+'<p class="note">'+v.spec+'</p>'+edit(3,'尺码',size.label)+(s.ext?edit(2,'水壶增程电池','+¥1,999'):'')+(isMaster(v)?'<p class="note">已含碳纤维曲柄和48T碳面铝齿牙盘</p>':'')+'<div class="total">合计<b>'+money(total)+'</b></div><div id="share-row"><button type="button" class="action outline" data-card="1">看看我的梦中情车</button><button type="button" class="action outline" data-copy="1">复制配置发客服</button></div><div id="more"><a class="action quiet" href="'+$('#view').getAttribute('href')+'">查看 3D</a><button class="action quiet wx" data-contact>微信咨询</button></div><p class="note">库存、价格与分期以店铺结算页为准，下单前可发卡片或文字给客服核实尺码。</p>';
  }
  const scroll=$('main').scrollTop;
  $('section').innerHTML=html;
@@ -632,7 +595,7 @@ function contact(mode){
   $('#wx-dialog p').textContent='定制涂装和零件搭配需单独确认方案与周期，长按下方二维码联系产品经理。';
  }else if(mode==='wx-buy'){
   copyShareText(config,null,true);
-  $('#wx-dialog h2').textContent='已复制配置单';
+  $('#wx-dialog h2').textContent='已复制配置';
   $('#wx-dialog p').textContent='微信内暂不支持直接跳转淘宝。请打开淘宝搜索「宇宙E-BIKE官方店」粘贴发给客服，或长按下方二维码加产品经理微信核对现货。';
  }else{
   $('#wx-dialog h2').textContent='微信咨询产品经理';
@@ -652,7 +615,7 @@ $('#card-save').onclick=()=>{
  document.body.appendChild(a);
  a.click();
  a.remove();
- showToast('已开始保存配置卡片（微信内可长按图片直接保存）');
+ showToast('已请求保存，微信里也可长按图片保存。');
 };
 
 document.addEventListener('click',e=>{
