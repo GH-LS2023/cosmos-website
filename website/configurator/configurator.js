@@ -2992,7 +2992,7 @@
     };
 
     if (snap.bikeId !== state.bikeId) {
-      selectBike(snap.bikeId, snap.buildId, applyDetails);
+      selectBike(snap.bikeId, snap.buildId, applyDetails, snap);
     } else {
       applyDetails();
     }
@@ -3257,7 +3257,31 @@
     }
   }
 
-  function selectBike(bikeId, overrideBuildId, afterSettled) {
+  // switchPaint31: the studio remembers each bike's preset independently.
+  // Save only a settled model. A pending thumbnail is not a paint choice.
+  var lastStudioPaint31 = Object.create(null);
+  function nextStudioPaint31(bikeId, build, saved) {
+    if ($("cfg-stage").classList.contains("no-preview")) return state.paintName;
+    var doc = bridge._doc();
+    if (bridge.ready && $("stage-cover").hidden && doc && doc.body &&
+        doc.body.dataset.bike === currentBike().studioIndex &&
+        !state.customPaintOpen && !state.customPaintHex) {
+      var active = bridge.getPaintPresets().find(function (p) { return p.active; });
+      if (active) lastStudioPaint31[state.bikeId] = active.name;
+    }
+    if (saved && saved.paintName && !saved.customPaintHex) {
+      if (saved.paintName === "错位") return "分裂";
+      if (saved.paintName === "变色龙") return "甲壳虫";
+      return saved.paintName;
+    }
+    var paint = lastStudioPaint31[bikeId];
+    // Match selectBuild's Limited / regular Oi! rule without clicking a preset.
+    if (build.id === "oi-limited") return "甲壳虫";
+    if (bikeId === "oi" && paint === "甲壳虫") return build.id === "oi-elite" ? "夜空" : "冰川";
+    return paint; // stillPaintRow supplies the first preset on a new bike.
+  }
+
+  function selectBike(bikeId, overrideBuildId, afterSettled, saved31) {
     if (!BIKES[bikeId]) return;
     if (bikeId === state.bikeId) {
       if (overrideBuildId) {
@@ -3276,6 +3300,7 @@
       nextBike.builds.find(function (b) { return b.id === nextBike.defaultBuildId; }) ||
       nextBike.builds[0];
 
+    var targetPaint31 = nextStudioPaint31(bikeId, targetBuild, saved31);
     state.bikeId = bikeId;
     state.buildId = targetBuild.id;
     $("studio-frame").dataset.saddle77 = /^vapor-(max|master)$/.test(state.buildId) ? "l3" : "base";
@@ -3283,7 +3308,7 @@
     state.customPaintOpen = false;
     state.customPaintHex = null;
     state.customForkHex = null;
-    applyStillPaint(state.paintName);
+    applyStillPaint(targetPaint31);
     $("custom-paint-panel").hidden = true;
     state.exploded = false;
     state.fullBags = false;
