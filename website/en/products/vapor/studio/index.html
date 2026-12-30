@@ -24,8 +24,8 @@
 <link rel="apple-touch-icon" href="/assets/c26/icon-180.png?v=2">
 <link rel="preconnect" href="https://static.cosmosworks.cn" crossorigin>
 <link rel="preload" as="fetch" href="/products/vapor/studio/" crossorigin>
-<link rel="preload" as="fetch" href="/products/vapor/studio/studio.js?v=1bc03e7f9cee929" crossorigin>
-<script>(function(){var b=new URL(location.href).searchParams.get('bike'),p='/products/vapor/studio/'+(innerWidth<=820?({nomad:'start2-m.webp?v=732a6cc5752bd47',oi:'start3-m.webp?v=a23d381052177af'}[b]||'start1-m.webp?v=645f0d5280d6583'):({nomad:'start2.webp?v=4bdf3a444677d8f',oi:'start3.webp?v=0b74751d15fbda2'}[b]||'start1.webp?v=c7eebc40093135f'));document.documentElement.style.setProperty('--poster','url("'+p+'")');var l=document.createElement('link');l.rel='preload';l.as='image';l.href=p;l.fetchPriority='high';document.head.appendChild(l)})()</script>
+<link rel="preload" as="fetch" href="/products/vapor/studio/studio.js?v=d296dad7a4ec6b3" crossorigin>
+<script>(function(){var b=new URL(location.href).searchParams.get('bike'),p='/products/vapor/studio/'+(innerWidth<=820?({nomad:'start2-m.webp?v=732a6cc5752bd47',oi:'start3-m.webp?v=a5fe8d04aebfe67'}[b]||'start1-m.webp?v=bf2555708f6afe8'):({nomad:'start2.webp?v=4bdf3a444677d8f',oi:'start3.webp?v=301b2a55953fc41'}[b]||'start1.webp?v=cec2892a54ac2bb'));document.documentElement.style.setProperty('--poster','url("'+p+'")');var l=document.createElement('link');l.rel='preload';l.as='image';l.href=p;l.fetchPriority='high';document.head.appendChild(l)})()</script>
 <style>
 /*MSQ_MOBILE_PATCH_V1*/html,body{margin:0;height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#050608;color:#f6f6f5;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
 main{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;gap:clamp(6px,2dvh,17px);padding:0 16px;overflow:hidden;text-align:center;font-size:12px;line-height:1.8;letter-spacing:.4px;color:#dce0e8db;background:radial-gradient(ellipse at 50% 59%,#1a1c20,#030406 65%,#000)}
@@ -37,7 +37,19 @@ small{font-size:clamp(11px,1.45vw,13px);letter-spacing:.02em;color:#c4c8ce;max-w
 #sorry a,#sorry button{display:inline-block;margin:0 5px 10px;padding:9px 20px;border:1px solid #fff5;border-radius:30px;background:#ffffff1c;color:#fff;font:inherit;font-size:14px;line-height:1.5;text-decoration:none;cursor:pointer}
 @media(max-height:470px){main:before{width:min(98vw,94dvh)}}
 </style>
-</head>
+<script>(function(){
+  if(!window.WebGL2RenderingContext || !window.AbortController || !window.fetch) return;
+  const bike=(new URLSearchParams(location.search).get('bike')||'').trim().toLowerCase();
+  const id=bike==='nomad'||bike==='2'?2:bike==='oi'||bike==='3'?3:1;
+  const url='/products/vapor/studio/'+["vapor-bcccfc9b911bf28.bin", "nomad-453597f4f519dfe.bin", "oi-53d8ee018f66bbc.bin"][id-1];
+  try{if(window.parent!==window && window.parent.prepared31?.url===url)return}catch{}
+  if(window.prepared31?.url===url)return;
+  const ctrl=new AbortController();
+  const timeout=setTimeout(()=>ctrl.abort(),18000);
+  const response=fetch(url,{signal:ctrl.signal}).catch(()=>null);
+  window.prepared31={url,ctrl,response,timeout};
+})();
+</script></head>
 <body>
 <main id="main">
 <h1>Paint studio</h1>

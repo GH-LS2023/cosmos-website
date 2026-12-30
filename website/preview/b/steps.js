@@ -40,6 +40,7 @@ function paintMeta(bikeId,paintName){
 }
 
 const q=new URLSearchParams(location.search), state={bike:'vapor',step:0}, cache={};
+if(q.get('paint')==='错位')q.set('paint','分裂');
 for(const b of Object.values(bikes)) cache[b.id]={build:b.builds.find(x=>!x.defaults.frameOnly).id,paint:images[b.id][0][1],size:'',ext:false};
 if(Object.hasOwn(bikes,q.get('bike'))){
  const b=bikes[state.bike=q.get('bike')],s=cache[b.id];
@@ -286,7 +287,7 @@ function showPhoto(){
  $('#pins').innerHTML=marks;
  renderHotspots(config);
  $('#exception').textContent=isPro(v)&&state.step===2&&!focus?'Pro 升级四连杆避震座管，点坐垫光点查看特写':'';
- path+='?v=1230b';
+ path+='?v=1231c';
  if(hero.getAttribute('src')===path)return;
  gallery.dataset.photo='loading';
  hero.onload=()=>{if(hero.getAttribute('src')===path&&hero.naturalWidth)gallery.dataset.photo='ready'};
@@ -381,7 +382,7 @@ async function openConfigCard(config){
  const bikeSrc='assets/gallery/'+v.id+'-'+im[0]+'-'+Number(s.ext)+'-0.webp';
  const [logoImg,bikeImg,qrImg]=await Promise.all([
   loadImg('/assets/figma/brand-logo.svg'),
-  loadImg(bikeSrc+'?v=1230b'),
+  loadImg(bikeSrc+'?v=1231c'),
   loadImg('/assets/customer-support/qr-wechat.svg')
  ]);
 

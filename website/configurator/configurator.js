@@ -90,7 +90,7 @@
     "银流": "YL",
     "金银": "JY",
     "冲刷": "CS",
-    "错位": "CW",
+    "分裂": "CW",
     "收束": "SS",
     "藏蓝": "ZL",
     "甲壳虫": "BTL"
@@ -103,7 +103,7 @@
     "海洋": "浅蓝白标 · 手工烤漆",
     "恒星": "黑金配色 · 手工烤漆",
     "镜面银": "镜面银蓝标 · 金属漆",
-    "错位": "激流碎冰 · 限定工艺",
+    "分裂": "激流碎冰 · 限定工艺",
     "收束": "激流碎冰 · 限定工艺",
     "银流": "激流银黑 · 限定工艺",
     "金银": "左金右银 · 双色手工",
@@ -120,7 +120,7 @@
     "海洋": "radial-gradient(circle at 34% 26%, #cde9ff 0%, #7cb4dc 50%, #4b7da3 100%)",
     "恒星": "linear-gradient(135deg, #2b2d33 0%, #111215 47%, #eab15c 50%, #c58833 58%, #15161a 62%)",
     "镜面银": "linear-gradient(135deg, #9fa4ab 0%, #f7fbff 32%, #aeb4bd 54%, #5c6169 72%, #d5dbe4 100%)",
-    "错位": "linear-gradient(135deg, #1b1d20 0%, #2a2c30 34%, #dfe2e6 37%, #eef0f3 48%, #1c1e21 51%, #cdd1d6 56%, #9da2a9 100%)",
+    "分裂": "linear-gradient(135deg, #1b1d20 0%, #2a2c30 34%, #dfe2e6 37%, #eef0f3 48%, #1c1e21 51%, #cdd1d6 56%, #9da2a9 100%)",
     "收束": "linear-gradient(140deg, #181a1e 0%, #181a1e 31%, #b2b6bc 34%, #1a1c20 39%, #dce0e5 44%, #a8adb4 100%)",
     "银流": "linear-gradient(135deg, #16181c 0%, #474a50 26%, #d9dce0 46%, #f5f6f8 56%, #2e3035 78%, #0d0e11 100%)",
     "金银": "linear-gradient(135deg, #7f6030 0%, #f1d18d 45%, #232222 49%, #f7f8fa 54%, #9aa0a8 100%)",
@@ -722,6 +722,7 @@
   var initialSizeObj = qSize && initialBike.sizes.find(function (s) { return s.key === qSize; });
 
   var qPaint = urlParams && urlParams.get("paint");
+  if (qPaint === "错位") qPaint = "分裂";
   if (qPaint === "变色龙") qPaint = "甲壳虫";
   var qHex = normalizeHex(urlParams && urlParams.get("hex"));
   var qFork = normalizeHex(urlParams && urlParams.get("fork"));
@@ -1035,7 +1036,7 @@
         clearInterval(self.pollTimer);
         showUnavailable();
         if (win.retryModel30) {
-          $("cover-message").textContent="模型下载中断，已保留下载完成的部分";
+          $("cover-message").textContent="模型下载中断，请继续载入";
           $("retry-preview").textContent="继续载入";
         } else if(noGL && doc.body.dataset.basic39!=="1"){
           $("cover-message").textContent="当前浏览器未启用 WebGL 2，可用静态图选配";
@@ -1439,8 +1440,18 @@
     var bike = BIKES[bikeId];
     if (!bike) return;
     this.setTurntable(false, true);
-    this.enqueue(function (doc) {
-      if (!doc || state.bikeId !== bikeId) return;
+    var turn = this.bikeTurn = (this.bikeTurn || 0) + 1;
+    this.enqueue(async function (doc, win) {
+      if (!doc || state.bikeId !== bikeId || turn !== self.bikeTurn) return;
+      // Fetch first. A late response must not replace a newer user selection.
+      if (win && win.ensureBike58) {
+        try { await win.ensureBike58(Number(bike.studioIndex)); }
+        catch (err) {
+          if (turn === self.bikeTurn) showUnavailable();
+          return;
+        }
+        if (turn !== self.bikeTurn || state.bikeId !== bikeId) return;
+      }
       var targetBtn = doc.getElementById(bike.studioBtn);
       if (!targetBtn) return;
 
@@ -1465,7 +1476,7 @@
         ticks++;
         var notice = doc.getElementById("switchNotice");
         var busy = notice && !notice.hidden && notice.textContent.trim() !== "";
-        if (state.bikeId !== bikeId) { clearInterval(waitTimer); return; }
+        if (turn !== self.bikeTurn || state.bikeId !== bikeId) { clearInterval(waitTimer); return; }
         if (doc.body && doc.body.dataset.bike === bike.studioIndex && !busy) {
           done();
         } else if (ticks > 350) {
@@ -1777,7 +1788,7 @@
   }
 
   function stillPaintRow(name) {
-    var rows={"vapor": [[0, "夜空"], [1, "冰川"], [2, "海洋"], [3, "月光"], [4, "恒星"], [5, "镜面银"], [6, "银流"], [7, "金银"], [8, "冲刷"], [9, "错位"], [10, "收束"], [11, "藏蓝"], [12, "甲壳虫"]], "nomad": [[11, "冰川"], [12, "夜空"]], "oi": [[9, "夜空"], [10, "冰川"], [11, "月光"], [12, "甲壳虫"]]}[state.bikeId];
+    var rows={"vapor": [[0, "夜空"], [1, "冰川"], [2, "海洋"], [3, "月光"], [4, "恒星"], [5, "镜面银"], [6, "银流"], [7, "金银"], [8, "冲刷"], [9, "分裂"], [10, "收束"], [11, "藏蓝"], [12, "甲壳虫"]], "nomad": [[11, "冰川"], [12, "夜空"]], "oi": [[9, "夜空"], [10, "冰川"], [11, "月光"], [12, "甲壳虫"]]}[state.bikeId];
     var fallback = state.buildId === "oi-limited" ? "甲壳虫" : rows[0][1];
     return rows.find(function (row) { return row[1] === name; }) ||
       rows.find(function (row) { return row[1] === fallback; });
@@ -1794,7 +1805,7 @@
   function stillPhoto30(){
     var row = stillPaintRow((pendingUrlHydration && pendingUrlHydration.paint) || state.paintName);
     var ext=currentBike().supportsExtender && !currentBuild().defaults.frameOnly && state.bottles["2"];
-    return "/preview/b/assets/gallery/"+state.buildId+"-"+row[0]+"-"+(ext?1:0)+"-0.webp?v=1230b";
+    return "/preview/b/assets/gallery/"+state.buildId+"-"+row[0]+"-"+(ext?1:0)+"-0.webp?v=1231c";
   }
   var coverTimeout;
   function coverStage() {
