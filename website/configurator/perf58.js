@@ -2,9 +2,9 @@
    只报时间、体积和设备档次，不含任何个人信息、不读 cookie、不带网址参数。
    走站里已有的统计（cosmos-metrics.js 的 umami.track），事件名 perf_3d；客人没等到 3D 就走的也报一条（ok=0）。 */
 (function () {
-  var P = window.performance, stage = document.getElementById('cfg-stage');
-  if (!P || !P.now || !stage || !window.MutationObserver) return;
-  var sent = false, hidden = document.visibilityState === 'hidden' ? 1 : 0, ltMax = 0, ltSum = 0, lcp = 0;
+  var P = window.performance, stage = document.getElementById('cfg-stage'), cover = document.getElementById('stage-cover');
+  if (!P || !P.now || !stage || !cover || !window.MutationObserver) return;
+  var sent = false, hadFail = 0, hidden = document.visibilityState === 'hidden' ? 1 : 0, ltMax = 0, ltSum = 0, lcp = 0;
   var R = function (x) { return Math.round(x || 0); };
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') hidden = 1; });
   try { new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) { ltSum += e.duration; if (e.duration > ltMax) ltMax = e.duration; }); }).observe({ type: 'longtask', buffered: true }); } catch (e) {}
@@ -33,13 +33,22 @@
       lt_max: R(ltMax), lt_sum: R(ltSum),            // 最长一次卡顿、卡顿合计（只有安卓/Chrome 内核有）
       hid: hidden, bike: bike, dev: device(),
       mem: navigator.deviceMemory || 0, cpu: navigator.hardwareConcurrency || 0, dpr: R((window.devicePixelRatio || 1) * 10) / 10, w: screen.width,
-      net: c.effectiveType || '', dl: c.downlink || 0, rtt: c.rtt || 0, back: nav.type === 'back_forward' ? 1 : 0
+      net: c.effectiveType || '', dl: c.downlink || 0, rtt: c.rtt || 0, back: nav.type === 'back_forward' ? 1 : 0,
+      fail: hadFail
     };
     var go = function (n) { if (window.umami && umami.track) { try { umami.track('perf_3d', d); } catch (e) {} } else if (n > 0) setTimeout(function () { go(n - 1); }, 400); };
     go(ok ? 10 : 0);
   }
-  var mo = new MutationObserver(function () { if (!stage.classList.contains('is-loading')) { mo.disconnect(); send(1); } });
+  function isReady() {
+    return !stage.classList.contains('is-loading') && !stage.classList.contains('no-preview') && cover.hidden === true;
+  }
+  function check() {
+    if (stage.classList.contains('no-preview')) hadFail = 1;
+    if (isReady()) { mo.disconnect(); send(1); }
+  }
+  var mo = new MutationObserver(check);
   mo.observe(stage, { attributes: true, attributeFilter: ['class'] });
-  if (!stage.classList.contains('is-loading')) { mo.disconnect(); send(1); }
+  mo.observe(cover, { attributes: true, attributeFilter: ['hidden'] });
+  check();
   window.addEventListener('pagehide', function () { send(0); });
 })();
