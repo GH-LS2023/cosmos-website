@@ -18,35 +18,45 @@
   #verdict.warn{display:block;background:#fff3d6;color:#7a5200}
   table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
   td,th{border-bottom:1px solid #e3e3e6;padding:6px 4px;text-align:left;vertical-align:top}
+  #res{display:none}
+  #res td:last-child{white-space:nowrap;font-weight:700}
+  .y{color:#0b6b2b}.n{color:#a11212}
   #ua{word-break:break-all}
-  @media (prefers-color-scheme:dark){body{background:#111;color:#f2f2f2}.dim{color:#a0a0a6}button{background:#f2f2f2;color:#111}td,th{border-color:#333}}
+  @media (prefers-color-scheme:dark){body{background:#111;color:#f2f2f2}.dim{color:#a0a0a6}button{background:#f2f2f2;color:#111}td,th{border-color:#333}.y{color:#6fdc8c}.n{color:#ff8a8a}}
 </style>
 </head>
 <body>
-<h1>3D 文件缓存自检</h1>
+<h1>3D 文件缓存自检 <span class="dim">第 2 版</span></h1>
 <p class="dim">内部测试页，不对客人开放。它检查一件事：在这个浏览器里，上一个页面先取好的 3D 文件，下一个页面能不能直接从缓存里用。</p>
-<p class="dim">每测一次会下载约 8MB，请连着 Wi-Fi 测。测完把整屏截图发回。</p>
+<p class="dim">每测一次会下载约 13MB（引擎和两台车的模型），请连着 Wi-Fi 测。测完把整屏截图发回。</p>
 <div id="verdict"></div>
 <div id="log"></div>
+<table id="res">
+  <tr><th>文件</th><th>第一步：先下载</th><th>第二步：换页后再要</th><th>结论</th></tr>
+</table>
 <button id="go" type="button">开始检查</button>
 <table>
   <tr><th>这台设备</th><td id="ua"></td></tr>
   <tr><th>脚本的判断</th><td id="rule"></td></tr>
 </table>
 <script>
-/* pf58-check：prefetch58 上线前的真机自检页。不发统计，不写 cookie。
-   第一步（本页）：和 prefetch58.js 用同样的方式取引擎和 VAPOR 的模型（fetch，credentials:'omit'，把内容读完）。
-   第二步（换一个页面，和客人点进选配页一样）：用选配页的方式要同样的两个文件
+/* pf58-check 第 2 版：prefetch58 上线前的真机自检页。不发统计，不写 cookie。
+   第一步（本页）：和 prefetch58.js 用同样的方式取三个文件（fetch，credentials:'omit'，把内容读完）：
+            引擎、VAPOR 的模型（4.7MB）、NOMAD 的模型（5.3MB，三台里最大；有的浏览器缓存不收 5MB 以上的文件，所以单独测）。
+   第二步（换一个页面，和客人点进选配页一样）：用选配页的方式要同样的文件
             （引擎：<link rel=preload as=script>；模型：fetch(url)），看它们是从缓存来的还是重新下载的。
+   每个文件有三样证据：用时、浏览器自己记的传输量、直接问缓存里有没有（fetch 的 only-if-cached）。
    两步用的地址都带同一个随机尾巴，所以这台设备以前开没开过 3D 都不影响结果，可以反复测。 */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var q = new URLSearchParams(location.search), tag = q.get('tag') || '';
   var nav = navigator, c = nav.connection || nav.mozConnection || nav.webkitConnection, ua = nav.userAgent || '';
+  var NAMES = ['引擎', 'VAPOR 的模型', 'NOMAD 的模型'];
   function line(html) { var p = document.createElement('p'); p.innerHTML = html; $('log').appendChild(p); return p; }
   function verdict(cls, text) { var v = $('verdict'); v.className = cls; v.textContent = text; }
-  function mb(n) { return (n / 1048576).toFixed(2) + 'MB'; }
+  function mb(n) { return (n / 1e6).toFixed(1) + 'MB'; }
+  function sec(ms) { return (ms / 1000).toFixed(1) + ' 秒'; }
 
   // 这台设备按 prefetch58 的规则会不会取（和 prefetch58.js 里的判断逐条相同）
   (function () {
@@ -64,9 +74,9 @@
 
   function discover() {                                   // 和 prefetch58 一样，从选配页 HTML 里读地址
     return fetch('/configurator/', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
-      var e = /\/products\/vapor\/studio\/studio\.js\?v=[0-9a-f]+/.exec(t), m = /["'](vapor-[0-9a-f]{8,}\.bin)["']/.exec(t);
-      if (!e || !m) throw new Error('没在选配页里找到引擎或模型的地址');
-      return { engine: e[0], model: '/products/vapor/studio/' + m[1] };
+      var e = /\/products\/vapor\/studio\/studio\.js\?v=[0-9a-f]+/.exec(t), v = /["'](vapor-[0-9a-f]{8,}\.bin)["']/.exec(t), n = /["'](nomad-[0-9a-f]{8,}\.bin)["']/.exec(t);
+      if (!e || !v || !n) throw new Error('没在选配页里找到引擎或模型的地址');
+      return [e[0], '/products/vapor/studio/' + v[1], '/products/vapor/studio/' + n[1]];
     });
   }
   function withTag(u, t) { return u + (u.indexOf('?') < 0 ? '?' : '&') + 'pf58check=' + t; }
@@ -79,27 +89,32 @@
       return (function next() { return rd.read().then(function (x) { if (x.done) return { bytes: got, ms: Date.now() - t0 }; got += x.value ? x.value.length : 0; return next(); }); })();
     });
   }
-  function timing(url) {                                  // 浏览器自己记的：这次请求实际从网上传了多少
+  function timing(url, since) {                           // 浏览器自己记的：这次请求实际从网上传了多少（只看 since 之后发起的那一次）
     var abs = new URL(url, location.href).href, list = performance.getEntriesByName ? performance.getEntriesByName(abs) : [];
+    list = Array.prototype.filter.call(list, function (e) { return e.startTime >= since - 1; });
     var e = list.length ? list[list.length - 1] : null;
     return e ? { transfer: e.transferSize, decoded: e.decodedBodySize, ms: Math.round(e.duration) } : null;
+  }
+  function inCache(url) {                                 // 直接问缓存：有就给，没有就报错，不会上网取
+    return fetch(url, { cache: 'only-if-cached', mode: 'same-origin' }).then(function (r) { if (r.body && r.body.cancel) { try { r.body.cancel(); } catch (e) {} } return r.ok; }, function () { return false; });
   }
 
   if (!tag) {                                             // ===== 第一步 =====
     $('go').onclick = function () {
       $('go').disabled = true; $('log').innerHTML = ''; verdict('', '');
-      var t = Date.now().toString(36), urls;
+      var t = Date.now().toString(36), urls, got = [];
       var p1 = line('第一步：先取文件（和入口页上的脚本一样的取法）…');
       discover().then(function (u) {
-        urls = { engine: withTag(u.engine, t), model: withTag(u.model, t) };
-        return drain(urls.engine);
-      }).then(function (a) {
-        p1.innerHTML = '第一步：引擎取完，' + mb(a.bytes) + '（解压后），' + (a.ms / 1000).toFixed(1) + ' 秒。正在取模型…';
-        return drain(urls.model).then(function (b) { return [a, b]; });
-      }).then(function (ab) {
-        p1.innerHTML = '第一步完成：引擎 ' + (ab[0].ms / 1000).toFixed(1) + ' 秒，模型 ' + mb(ab[1].bytes) + ' ' + (ab[1].ms / 1000).toFixed(1) + ' 秒。马上换页做第二步…';
+        urls = u.map(function (x) { return withTag(x, t); });
+        return (function next(i) {
+          if (i >= urls.length) return null;
+          p1.innerHTML = '第一步：正在取' + NAMES[i] + '（' + (i + 1) + '/3）…' + got.map(function (g, k) { return NAMES[k] + ' ' + sec(g.ms); }).join('，');
+          return drain(urls[i]).then(function (g) { got.push(g); return next(i + 1); });
+        })(0);
+      }).then(function () {
+        p1.innerHTML = '第一步完成：' + got.map(function (g, k) { return NAMES[k] + ' ' + sec(g.ms); }).join('，') + '。马上换页做第二步…';
         setTimeout(function () {
-          location.href = location.pathname + '?tag=' + t + '&e=' + encodeURIComponent(urls.engine) + '&m=' + encodeURIComponent(urls.model) + '&s1=' + ab[0].ms + ',' + ab[1].ms;
+          location.href = location.pathname + '?tag=' + t + '&u=' + encodeURIComponent(urls.join('|')) + '&s1=' + got.map(function (g) { return g.ms; }).join(',') + '&b1=' + got.map(function (g) { return g.bytes; }).join(',');
         }, 1200);
       }).then(null, function (err) { verdict('warn', '没测成：' + (err && err.message || err)); $('go').disabled = false; });
     };
@@ -109,32 +124,60 @@
   // ===== 第二步：新的页面，用选配页的方式要同样的文件 =====
   $('go').textContent = '再测一次';
   $('go').onclick = function () { location.href = location.pathname; };
-  var engine = q.get('e'), model = q.get('m'), s1 = (q.get('s1') || '').split(',');
-  if (!/^\/products\/vapor\/studio\/[\w.\-]+\?[\w=&.\-]+$/.test(engine || '') || !/^\/products\/vapor\/studio\/[\w.\-]+\?[\w=&.\-]+$/.test(model || '')) { verdict('warn', '地址不对，请点「再测一次」从头来'); return; }
-  line('第一步用时：引擎 ' + (s1[0] / 1000).toFixed(1) + ' 秒，模型 ' + (s1[1] / 1000).toFixed(1) + ' 秒（那是从网上下载的时间）。');
-  var p2 = line('第二步：换了页面，正在用选配页的方式要同样的两个文件…');
-  var tE = Date.now();
-  var pe = new Promise(function (ok) {
-    var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = engine;
-    l.onload = function () { ok({ ms: Date.now() - tE, failed: false }); }; l.onerror = function () { ok({ ms: Date.now() - tE, failed: true }); };
-    document.head.appendChild(l);
-  });
-  var tM = Date.now();
-  var pm = fetch(model).then(function (r) { return r.arrayBuffer(); }).then(function (b) { return { ms: Date.now() - tM, bytes: b.byteLength, failed: false }; }, function () { return { ms: Date.now() - tM, failed: true }; });
-  Promise.all([pe, pm]).then(function (r) {
+  var urls = (q.get('u') || '').split('|'), s1 = (q.get('s1') || '').split(',').map(Number), b1 = (q.get('b1') || '').split(',').map(Number);
+  var okUrl = /^\/products\/vapor\/studio\/[\w.\-]+\?[\w=&.\-]+$/;
+  if (urls.length !== 3 || !urls.every(function (u) { return okUrl.test(u); })) { verdict('warn', '地址不对，请点「再测一次」从头来'); return; }
+  var p2 = line('第二步：换了页面，正在用选配页的方式要同样的三个文件…');
+  var askWorks = false, has = [], res = [], tReal = 0, calUrl = location.pathname + '?cal=' + Date.now().toString(36);
+  function getEngine() {
+    var t = Date.now();
+    return new Promise(function (ok) {
+      var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = urls[0];
+      l.onload = function () { ok({ ms: Date.now() - t, failed: false }); }; l.onerror = function () { ok({ ms: Date.now() - t, failed: true }); };
+      document.head.appendChild(l);
+    });
+  }
+  function getModel(u) { var t = Date.now(); return fetch(u).then(function (r) { return r.arrayBuffer(); }).then(function (b) { return { ms: Date.now() - t, bytes: b.byteLength, failed: false }; }, function () { return { ms: Date.now() - t, failed: true }; }); }
+  // 顺序有讲究：先直接问缓存（这时候缓存里只可能有第一步留下的东西），再像选配页那样真的要一遍。
+  // 问之前先问一个从没取过的地址当对照：它必须答「没有」，这种问法在这个浏览器里才算数。
+  inCache(withTag(urls[1], 'never' + Date.now().toString(36))).then(function (ctl) {
+    askWorks = ctl === false;
+    return Promise.all(urls.map(inCache));
+  }).then(function (h) {
+    has = h; tReal = performance.now();
+    return Promise.all([getEngine(), getModel(urls[1]), getModel(urls[2])]);
+  }).then(function (r) {
+    res = r;                                              // 再真的上网取一个小文件，看这个浏览器对走网络的请求报不报传输量
+    return fetch(calUrl, { cache: 'no-store' }).then(function (x) { return x.text(); }).then(null, function () { return ''; });
+  }).then(function () {
     setTimeout(function () {
-      function judge(name, res, url, firstMs) {
-        var t = timing(url), hit, how;
-        if (res.failed) { hit = null; how = '请求失败'; }
-        else if (t && typeof t.transfer === 'number' && typeof t.decoded === 'number' && t.decoded > 0) { hit = t.transfer === 0; how = '浏览器记录：从网上传了 ' + (t.transfer / 1024).toFixed(0) + 'KB'; }
-        else { hit = res.ms < Math.max(150, firstMs * 0.2); how = '这个浏览器不报传输量，按用时判断'; }   // 老浏览器：比第一步快五倍以上才算命中
-        return { name: name, hit: hit, text: name + '：' + (hit === null ? '请求失败' : hit ? '从缓存来 ✓' : '重新下载了 ✗') + '，用时 ' + res.ms + ' 毫秒。' + how + '。' };
-      }
-      var a = judge('引擎', r[0], engine, Number(s1[0]) || 0), b = judge('模型', r[1], model, Number(s1[1]) || 0);
-      p2.innerHTML = '第二步完成。'; line(a.text); line(b.text);
-      if (a.hit === null || b.hit === null) verdict('warn', '没测成：有请求失败了，请再测一次');
-      else if (a.hit && b.hit) verdict('ok', '通过：两个文件都从缓存来');
-      else verdict('bad', '不通过：' + [a, b].filter(function (x) { return !x.hit; }).map(function (x) { return x.name; }).join('和') + '重新下载了');
+      var cal = timing(calUrl, 0), netReports = !!(cal && typeof cal.transfer === 'number' && cal.transfer > 0);
+      var rows = urls.map(function (u, i) {
+        var r = res[i], t = timing(u, tReal), firstMs = s1[i] || 0, hit, how, parts = [], note = '';
+        var reports = !!(t && typeof t.transfer === 'number' && typeof t.decoded === 'number');
+        parts.push(askWorks ? (has[i] ? '缓存里查得到' : '缓存里查不到') : '没法直接查缓存');
+        parts.push('再要一遍 ' + r.ms + ' 毫秒');
+        parts.push(!reports ? '浏览器不报传输量' : t.decoded > 0 ? '传输 ' + (t.transfer / 1024).toFixed(0) + 'KB' : '传输量记成 0');
+        if (r.failed) { hit = null; how = '请求失败'; }
+        else if (reports && t.decoded > 0) { hit = t.transfer === 0; how = '按浏览器记的传输量'; if (askWorks && has[i] !== hit) note = '（和直接查缓存的结果不一致）'; }
+        else if (askWorks) { hit = has[i]; how = '按直接查缓存'; }
+        else if (reports && netReports) { hit = true; how = '按传输量为 0（这个浏览器走网络时会报数）'; }
+        else { hit = r.ms < Math.max(150, firstMs * 0.2); how = '按用时（比第一步快五倍以上才算）'; }
+        return { name: NAMES[i], hit: hit, how: how + note, first: sec(firstMs) + (b1[i] ? '（' + (i ? '' : '解压后 ') + mb(b1[i]) + '）' : ''), second: parts.join(' · '), odd: !!note };
+      });
+      p2.innerHTML = '第二步完成。判断依据：' + rows.map(function (w) { return w.name + w.how; }).join('；') + '。';
+      var tb = $('res'); tb.style.display = 'table';
+      rows.forEach(function (w) {
+        var tr = document.createElement('tr');
+        [w.name, w.first, w.second, w.hit === null ? '失败' : w.hit ? '从缓存来 ✓' : '重新下载 ✗'].forEach(function (s, k) { var td = document.createElement('td'); td.textContent = s; if (k === 3) td.className = w.hit ? 'y' : 'n'; tr.appendChild(td); });
+        tb.appendChild(tr);
+      });
+      var bad = rows.filter(function (w) { return w.hit === false; }), fail = rows.filter(function (w) { return w.hit === null; }), odd = rows.filter(function (w) { return w.odd; });
+      if (fail.length) verdict('warn', '没测成：有请求失败了，请再测一次');
+      else if (odd.length) verdict('warn', '结果要人工看：' + odd.map(function (w) { return w.name; }).join('和') + '的两样证据不一致');
+      else if (!bad.length) verdict('ok', '通过：三个文件都从缓存来');
+      else if (bad.length === 3) verdict('bad', '不通过：三个文件都重新下载了');
+      else verdict('bad', '部分通过：' + bad.map(function (w) { return w.name; }).join('和') + '重新下载了，其余从缓存来');
     }, 300);
   });
 })();
