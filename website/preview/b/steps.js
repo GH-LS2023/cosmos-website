@@ -52,6 +52,35 @@ if(Object.hasOwn(bikes,q.get('bike'))){
  if(!s.size&&state.step===4)state.step=3;
 }
 let editing=false;
+// Keep choices in this history entry only. A fresh link uses its own query.
+// Resolve against the current catalogue, never restore prices or contact data.
+function restoreChoices(){
+ let saved;
+ try{saved=history.state?.cosmosSteps1}catch{return}
+ if(typeof saved?.bike!=='string'||!Object.hasOwn(bikes,saved.bike)||!Number.isInteger(saved.step)||saved.step<0||saved.step>4)return;
+ const valid={};
+ for(const b of Object.values(bikes)){
+  const item=saved.choices?.[b.id];
+  if(!item)continue;
+  const v=b.builds.find(x=>x.id===item.build);
+  if(!v||!images[b.id].some(x=>x[1]===item.paint))continue;
+  const size=b.sizes.some(x=>x.key===item.size)?item.size:'';
+  valid[b.id]={build:v.id,paint:item.paint,size,ext:!!b.supportsExtender&&!v.defaults.frameOnly&&item.ext===true};
+ }
+ if(!valid[saved.bike])return;
+ Object.assign(cache,valid);
+ state.bike=saved.bike;
+ const hasSize=!!cache[state.bike].size;
+ state.step=saved.step===4&&!hasSize?3:saved.step;
+ editing=saved.editing===true&&hasSize&&state.step<4;
+}
+function rememberChoices(){
+ try{
+  const cosmosSteps1={bike:state.bike,step:state.step,editing,choices:cache};
+  history.replaceState({...history.state,cosmosSteps1},'');
+ }catch{} // Restricted history must not block configuration.
+}
+restoreChoices();
 const titles=['车型','颜色','配置','尺码','清单'];
 const radio=(k,key,text,desc,right,on)=>'<button class="opt" data-'+k+'="'+key+'" aria-pressed="'+on+'"><i></i><span><b>'+text+'</b><small>'+desc+'</small></span><strong>'+right+'</strong></button>';
 function sizesFor(b,v){
@@ -594,6 +623,7 @@ function render(reset=true){
  const cta=i===4?(isWeChat?'<button type="button" class="action orange" data-wx-buy="1">'+next+'</button>':'<a class="action orange" href="'+v.taobaoUrl+'" target="_blank" rel="noopener">'+next+'</a>'):'<button id="next" class="action" '+(i===3&&!size?'disabled':'')+'>'+(editing&&size?'回到清单':next)+'</button>';
  $('footer').innerHTML='<div aria-live="polite"><small>'+(i===0?(s.ext?'含水壶增程电池':v.shortName):frame?'车架组合计':'合计')+'</small><b>'+money(total)+'</b></div>'+(i?'<button id="back">上一步</button>':'')+cta;
  $('main').scrollTop=reset?0:scroll;
+ rememberChoices();
 }
 
 function contact(mode){
