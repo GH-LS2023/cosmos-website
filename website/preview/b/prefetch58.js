@@ -7,7 +7,8 @@
    1. 省流模式、浏览器报 2g 档的不取。
    2. 只在不花客人流量的网络上取：电脑；或手机连着 Wi-Fi（浏览器报 wifi/ethernet，或微信 UA 里的 NetType/WIFI）。
       判断不出网络类型的（比如 iPhone 上的 Safari）不取。
-      第 1、2 两条不只在页面装进来时看：真要开始下载之前每次都再看一遍（页面开着的时候换成了流量、开了省流，就不取了）。
+      第 1、2 两条不只在页面装进来时看：真要开始下载之前每次都再看一遍（页面开着的时候换成了流量、开了省流，就不取了）；
+      量网速要花一两秒，量完、开下之前还要再看一遍。
       浏览器实时报的是流量时以它为准，不看微信 UA 里的那个字（那是页面装进来时的）。只有 UA 那个字可看的手机（iPhone 上的微信），
       页面切到后台、或者离开去了别的页面，超过一分钟再回来，就当作不知道现在连的是什么，不取。
    3. 客人在页面上有过一次操作之后才开始，纯路过的不取。
@@ -38,6 +39,9 @@
    7. 客人一点通往 3D 的链接就停手并取消正在取的文件，把网络让给选配页，不和它抢。
       客人离开这个页面去别处（pagehide）也一样停手并取消：网络让给下一个页面，浏览器也才能把这一页原样留着给「返回」用。
       按「返回」回到这一页时（页面被原样恢复），脚本重新开始：等客人下一次操作，再从问缓存开始，已经在缓存里的不重下。
+      取到一半浏览器报网络变了（navigator.connection 的 change 事件；安卓上的 Chrome 会报，微信里没在真机上验过）：换成了流量或开了省流，
+      同样马上停手并取消正在取的。2g 档只在开下之前看，取到一半不据它取消：那是浏览器按近期请求的快慢估的，
+      中途取消，已经下的就白下了；下完手上这个文件、开下一个之前会再看。
    8. 取文件另开一条连接（credentials: 'omit'），不和页面自己的图片排同一条队。
    9. 不改页面上任何东西，不读 cookie，不发统计。只写两处，键名都是 prefetch58：sessionStorage 里一个词
       （pre / ok / slow / no-range / no-cache），后面可能跟着「:数字」（这次浏览里已经开始过几次大文件下载）；
@@ -65,12 +69,14 @@
     if (!document.querySelector || !document.querySelector(SEL) || !window.fetch || !window.Promise || !window.URL || !window.WebGL2RenderingContext || !window.AbortController) { S.why = 'unsupported'; return; }
     var nav = navigator, ua = nav.userAgent || '', wx = /NetType\/([\w+]+)/i.exec(ua);
     var mobile = /Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(ua) || (/Macintosh/.test(ua) && nav.maxTouchPoints > 1);
-    function net() {                                        // 按网络规则现在能不能取：能返回 ''，不能返回原因。装进来时看一次，真要下载之前每次再看
+    function net(mid) {                                     // 按网络规则现在能不能取：能返回 ''，不能返回原因。装进来时看一次，真要下载之前每次再看。
+                                                            // mid：取到一半时问的（浏览器报网络变了）。这时只认浏览器明说的两件事：换成了流量、开了省流
       var c = nav.connection || nav.mozConnection || nav.webkitConnection, t = (c && c.type) || '', live = t === 'wifi' || t === 'ethernet';
       // 浏览器的「3g」档和它报的下行速度主要是按延迟估的（隔得远或挂着 VPN 也会被归进去），不代表真的下得慢。
       // 所以这里只挡掉省流模式和 2g 档；真慢不慢，开始前自己量（见 probe）。
-      if (c && (c.saveData === true || /^(slow-2g|2g)$/.test(c.effectiveType || ''))) return 'saver-or-slow';
+      if (c && (c.saveData === true || (!mid && /^(slow-2g|2g)$/.test(c.effectiveType || '')))) return 'saver-or-slow';
       if (/^(cellular|bluetooth|wimax)$/.test(t)) return 'metered-or-unknown';   // 浏览器实时报的是流量：以它为准
+      if (mid) return '';
       // 微信：UA 里的字是页面装进来时的。浏览器实时也报 Wi-Fi、或者是电脑、或者页面没有长时间切走过，才信它
       return (wx ? /^wifi$/i.test(wx[1]) && (live || !mobile || !stale) : t ? live : !mobile) ? '' : 'metered-or-unknown';
     }
@@ -210,6 +216,8 @@
         if (why) { giveUp(why); throw new Error(why); }
         return fastEnough().then(function (ok) {
           if (!ok || stopped) throw new Error('stopped');   // 网太慢或量不了：probe 里已经停手并记下了
+          var late = net();                                 // 量网速花了一两秒，这期间网络也可能变（换成流量、开了省流、掉到 2g 档）：开下之前再看一遍
+          if (late) { giveUp(late); throw new Error(late); }
           starts++; note();
           return drain(url).then(function () { return inCache(url); }).then(function (kept) {
             if (kept && !stopped) remember('had', url);
@@ -285,6 +293,12 @@
     // 客人离开这个页面去别处：同样停手。手里没有没做完的请求，浏览器才能把这一页原样留着，按「返回」时立刻回来
     addEventListener('pagehide', function () { if (my === gen) away = away || Date.now(); halt('stopped'); });
     addEventListener('pageshow', function (e) { if (e.persisted && my === gen) { back(); boot(); } });   // 按「返回」回来了：重新跑一轮
+    // 取到一半浏览器报网络变了：换成了流量或开了省流就停手，取消正在取的（见 net 的 mid）。手上没有在取的东西时不管：下次真要下载之前本来就会再看
+    var conn = nav.connection || nav.mozConnection || nav.webkitConnection;
+    if (conn && conn.addEventListener) conn.addEventListener('change', function () {
+      var why = !stopped && /^(discover|probe|engine|model)$/.test(S.state) && net(true);
+      if (why) giveUp(why);
+    });
     var evs = ['pointerdown', 'touchstart', 'keydown', 'wheel'], fired = false;
     function first() {
       if (fired) return; fired = true;
