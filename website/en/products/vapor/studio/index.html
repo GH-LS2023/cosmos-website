@@ -24,8 +24,27 @@
 <link rel="apple-touch-icon" href="/assets/c26/icon-180.png?v=2">
 <link rel="preconnect" href="https://static.cosmosworks.cn" crossorigin>
 <link rel="preload" as="fetch" href="/products/vapor/studio/" crossorigin>
-<link rel="preload" as="fetch" href="/products/vapor/studio/studio.js?v=e34b5fc2dbbd68b" crossorigin>
-<script>(function(){var b=new URL(location.href).searchParams.get('bike'),p='/products/vapor/studio/'+(innerWidth<=820?({nomad:'start2-m.webp?v=732a6cc5752bd47',oi:'start3-m.webp?v=a5fe8d04aebfe67'}[b]||'start1-m.webp?v=bf2555708f6afe8'):({nomad:'start2.webp?v=4bdf3a444677d8f',oi:'start3.webp?v=301b2a55953fc41'}[b]||'start1.webp?v=cec2892a54ac2bb'));document.documentElement.style.setProperty('--poster','url("'+p+'")');var l=document.createElement('link');l.rel='preload';l.as='image';l.href=p;l.fetchPriority='high';document.head.appendChild(l)})()</script>
+<template id="studio-hints58">
+<link rel="preload" as="script" href="/products/vapor/studio/studio-data-d845cb372b55f8a.js" integrity="sha256-2EXLNytV+KEeZa73/mgPhkOQN3i7m0Fmvp0lwSH/6VQ=">
+<link rel="preload" as="fetch" href="/products/vapor/studio/studio.js?v=e9c1599d057e042" crossorigin>
+</template>
+<script>
+(function () {
+  var hints = document.getElementById("studio-hints58");
+  var ua = navigator.userAgent;
+  // Safari on macOS restarts these downloads when the English page replaces its document.
+  var macSafari = /Macintosh/.test(ua) && /Version\/[0-9.]+ Safari\//.test(ua) && !(navigator.maxTouchPoints > 1);
+  if (!macSafari && hints.content) document.head.appendChild(hints.content);
+  hints.remove();
+})();
+</script>
+<script>(function(){var b=new URL(location.href).searchParams.get('bike'),p='/products/vapor/studio/'+(innerWidth<=820?({nomad:'start2-m.webp?v=732a6cc5752bd47',oi:'start3-m.webp?v=a5fe8d04aebfe67'}[b]||'start1-m.webp?v=bf2555708f6afe8'):({nomad:'start2.webp?v=4bdf3a444677d8f',oi:'start3.webp?v=301b2a55953fc41'}[b]||'start1.webp?v=cec2892a54ac2bb'));var l=document.createElement('link'),root=document.documentElement;
+  // An unfinished CSS image can make document.open() cancel Firefox's model and data requests.
+  function showPoster58(){root.style.setProperty('--poster','url("'+p+'")')}
+  if(/Macintosh/.test(navigator.userAgent)&&/Firefox\/[0-9]+/.test(navigator.userAgent)&&l.relList&&l.relList.supports&&l.relList.supports('preload')){
+    l.onload=showPoster58;
+  }else showPoster58();
+  l.rel='preload';l.as='image';l.href=p;l.fetchPriority='high';document.head.appendChild(l)})()</script>
 <style>
 /*MSQ_MOBILE_PATCH_V1*/html,body{margin:0;height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#050608;color:#f6f6f5;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
 main{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;gap:clamp(6px,2dvh,17px);padding:0 16px;overflow:hidden;text-align:center;font-size:12px;line-height:1.8;letter-spacing:.4px;color:#dce0e8db;background:radial-gradient(ellipse at 50% 59%,#1a1c20,#030406 65%,#000)}

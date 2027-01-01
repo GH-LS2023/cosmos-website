@@ -933,7 +933,18 @@
     this.iframe.addEventListener("load", onLoad);
     this.iframe.addEventListener("load", function () {
       var win=self._win();
-      if(win)win.addEventListener("studio-ready-27",function(){if(!self.ready)self._startReadyPoll();},{once:true});
+      if (win) win.addEventListener("studio-ready-27", function () {
+        var doc = self._doc();
+        if (self.ready) return;
+        // The first studio opening moves the camera. Keep its original timing.
+        if (!win.k1Intro || win.k1Intro.active !== false) {
+          self._startReadyPoll();
+          return;
+        }
+        Promise.resolve().then(function () {
+          if (doc && !self.ready && self._doc() === doc) self._startReadyPoll(true);
+        });
+      }, { once: true });
     });
     coverStage();
     $("retry-preview").addEventListener("click", function () {
@@ -1009,12 +1020,12 @@
     }, { passive: true, capture: true });
   };
 
-  StudioBridge.prototype._startReadyPoll = function () {
+  StudioBridge.prototype._startReadyPoll = function (checkNow) {
     var self = this;
     clearInterval(this.pollTimer);
     var attempts = 0;
 
-    this.pollTimer = setInterval(function () {
+    function checkReady() {
       attempts++;
       self._injectEmbedCSS();
       var doc = self._doc();
@@ -1073,7 +1084,10 @@
         clearInterval(self.pollTimer);
         showUnavailable();
       }
-    }, 150);
+    }
+
+    this.pollTimer = setInterval(checkReady, 150);
+    if (checkNow) checkReady();
   };
 
   StudioBridge.prototype._attachObservers = function () {

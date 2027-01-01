@@ -45,10 +45,15 @@
     document.head.appendChild(still);
   }catch{}
   if(!window.WebGL2RenderingContext || !window.AbortController || !window.fetch) return;
+  const data58=document.createElement('link');
+  data58.rel='preload';
+  data58.as='script';
+  data58.href='/products/vapor/studio/studio-data-d845cb372b55f8a.js';
+  document.head.appendChild(data58);
   const engine=document.createElement('link');
   engine.rel='preload';
   engine.as='script';
-  engine.href='/products/vapor/studio/studio.js?v=e34b5fc2dbbd68b';
+  engine.href='/products/vapor/studio/studio.js?v=e9c1599d057e042';
   document.head.appendChild(engine);
   const bike=(qs.get('bike')||'').trim().toLowerCase();
   const id=bike==='nomad'||bike==='2'?2:bike==='oi'||bike==='3'?3:1;
@@ -63,7 +68,7 @@
 </script>
   <link rel="stylesheet" href="./configurator.css?v=8">
   <link rel="stylesheet" href="/assets/customer-support/widget.css?v=9">
-  <script defer fetchpriority="high" src="./configurator.js?v=c5551ad7d449b4a"></script>
+  <script defer fetchpriority="high" src="./configurator.js?v=5156edf4900af6b"></script>
   <script type="module" src="/assets/customer-support/widget.js?v=8"></script>
   <script defer src="/cosmos-metrics.js" data-cosmos-id="420d6c79-e56e-413c-af86-231d7c8f3c70" data-cosmos-qa-id="4d2210ee-ab11-4992-8c25-e6be51e2c9bc"></script>
 </head>
@@ -771,6 +776,6 @@
 
   <script defer src="./config-poster.js?v=138a07cd29bda42"></script>
   <script defer src="./config-advisor.js?v=6"></script>
-  <script defer src="./perf58.js?v=2"></script>
+  <script defer src="./perf58.js?v=5cff7d43d132428"></script>
 </body>
 </html>

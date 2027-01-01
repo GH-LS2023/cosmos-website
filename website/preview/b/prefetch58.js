@@ -19,14 +19,16 @@
       - 缓存里已经有它（以前来过）：再问一个从没取过的地址，应该答没有。答有，说明这种问法在这个浏览器里不算数：同样停手。
       这一步停手只记到这次浏览结束（sessionStorage），下次来再试一遍，花的只是这几 KB。
       浏览器连事都记不住的（localStorage 或 sessionStorage 写不进去），一开始就不取：万一大文件取了用不上，下次还会再白取。
-   5. 先引擎，后模型。以前来过的设备，每个文件先问缓存，已经有就不取（也不用把几 MB 从磁盘读一遍）。
+   5. 先引擎，后模型。引擎拆成「固定数据」和「代码」两个文件的站点（选配页 HTML 里有 studio-data-<摘要>.js），
+      先数据、后代码，两个都在缓存里才算引擎取完；没拆的站点和以前一模一样。以前来过的设备，每个文件先问缓存，已经有就不取（也不用把几 MB 从磁盘读一遍）。
       真要下载之前先量一次网速：按段取一个模型文件开头的 192KB（服务器只发这一段，量完不留尾巴；这一段不进缓存），
       后 128KB 的速度不到 1.5 兆就不取。结果记在 sessionStorage 里：太慢的，这次浏览期间换了页面也不再试；够快的，换了页面不重量。
       不在大文件上边下边量，是因为慢网上下到一半再取消，服务器已经发出的部分（实测约 0.4–0.75MB）还得走完，反而拖慢客人接下来的页面。
       每取完一个文件都再问缓存「存住了没有」（立刻问，没有就过 0.3 秒、再过 1.2 秒各再问一次，三次都没有才算）：
       引擎没存住（缓存太小），停手，这台设备记 30 天不再取；模型没存住（有的浏览器单个文件超过 5MB 不存），记下这个地址，
       这台设备 30 天内不再取它。这样存不住东西的浏览器，每个大文件最多白下一次。
-      一次浏览（一个标签页）里最多开始 4 次大文件下载（引擎加三台车正好 4 个文件）。客人在取完之前连着换页、引擎一次次从头取，
+      一次浏览（一个标签页）里最多开始 4 次大文件下载（引擎加三台车正好 4 个文件）。数据文件取完并且存住了的那一次不占这个数
+      （它以后每次发版都还用得上，不算白下；被打断的、没存住的照算）。客人在取完之前连着换页、引擎一次次从头取，
       或者缓存转眼就把文件丢掉的设备，到这个数就停，这次浏览不再取。
       存住了的文件也在这台设备上记一笔。下次来发现它不在缓存里了（缓存被清过，或者这个浏览器留不住东西），照样再取，
       但 30 天里这样的事超过 4 次（大约两轮）就停手，这台设备 30 天不再取。
@@ -35,7 +37,7 @@
         「看 3D」链接上是哪台（取引擎期间换过车，取的就是最后选的那台）；模型开始取以后再换车型不多取。
       - 其他页面：页面上带 bike 参数的 3D 链接只指向同一台车（车型页）就取那台；指向好几台（首页）或都不带（目录页）就只取引擎，
         除非脚本标签上写了 data-bike。
-   6. 地址不写死：现读选配页 HTML 里的引擎和模型地址，和选配页自己要请求的逐字相同，发版后不用改这个文件。读不出来就什么都不做。
+   6. 地址不写死：现读选配页 HTML 里的引擎（和数据文件，若有）和模型地址，和选配页自己要请求的逐字相同，发版后不用改这个文件。读不出来就什么都不做。
    7. 客人一点通往 3D 的链接就停手并取消正在取的文件，把网络让给选配页，不和它抢。
       客人离开这个页面去别处（pagehide）也一样停手并取消：网络让给下一个页面，浏览器也才能把这一页原样留着给「返回」用。
       按「返回」回到这一页时（页面被原样恢复），脚本重新开始：等客人下一次操作，再从问缓存开始，已经在缓存里的不重下。
@@ -62,7 +64,7 @@
   // 等客人下一次操作，再从问缓存开始，已经在缓存里的不会重下。每一轮的东西都关在这个函数里，上一轮没走完的步骤碰不到新一轮。
   function boot() {
     var my = ++gen;
-    var S = window.prefetch58 = { state: 'off', engine: '', model: '', bike: '', why: '', kb: 0, mbps: 0 };
+    var S = window.prefetch58 = { state: 'off', engine: '', data: '', model: '', bike: '', why: '', kb: 0, mbps: 0 };
     var SEL = 'a[href*="/configurator/"]', view = document.getElementById('view');
     var attr = function (k) { return (me && me.getAttribute && me.getAttribute(k)) || ''; };
     var wait = Math.max(0, Number(attr('data-wait')) || 0), fallbackBike = attr('data-bike');
@@ -221,6 +223,7 @@
           starts++; note();
           return drain(url).then(function () { return inCache(url); }).then(function (kept) {
             if (kept && !stopped) remember('had', url);
+            if (kept && urls && url === urls.data && starts > 0) { starts--; note(); }   // 数据文件存住了：不占「最多 4 次」的名额
             return kept;
           });
         });
@@ -229,8 +232,9 @@
     function discover() {                                   // 从选配页 HTML 读出它要用的引擎和模型地址
       return fetch('/configurator/', { credentials: 'same-origin', signal: ctrl.signal }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
         var e = /\/products\/vapor\/studio\/studio\.js\?v=[0-9a-f]+/.exec(t), m = {}, re = /["']((vapor|nomad|oi)-[0-9a-f]{8,}\.bin)["']/g, x;
+        var d = /\/products\/vapor\/studio\/studio-data-[0-9a-f]+\.js(\?v=[0-9a-f]+)?/.exec(t);   // 引擎拆出来的固定数据（没拆的站点没有这一项）
         while ((x = re.exec(t))) m[x[2]] = '/products/vapor/studio/' + x[1];
-        return e ? { engine: e[0], models: m } : null;
+        return e ? { engine: e[0], data: d ? d[0] : '', models: m } : null;
       });
     }
     var engineDone = false, modelStarted = false;
@@ -238,7 +242,7 @@
       if (!urls || stopped) return;
       if (!engineAsked) {
         engineAsked = true; S.state = 'engine';
-        ensure(urls.engine).then(function (has) {
+        (urls.data ? ensure(urls.data).then(function (has) { S.data = has ? 'done' : 'not-cached'; return has && ensure(urls.engine); }) : ensure(urls.engine)).then(function (has) {
           if (!has) {                                       // 取完了却没存住：这台设备存不下大文件，停手并记住，以后不再白下
             S.engine = 'not-cached';
             if (!stopped) { remember('off', 'engine-not-cached'); giveUp('engine-not-cached', 'no-cache'); }
@@ -248,6 +252,7 @@
           if (!stopped) { S.state = 'engine-done'; step(); }
         }, function () {                                    // 引擎没取成：整件事停手，不再去取模型
           if (stopped) return;                              // 是被打断的（客人点了 3D、离开了页面，或者网太慢、换了流量没开始）：状态已经记过了
+          if (urls.data && !S.data) S.data = 'failed';
           S.engine = 'failed'; halt('off', 'engine-failed');
         });
         return;
